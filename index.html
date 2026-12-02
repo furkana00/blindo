@@ -2434,7 +2434,7 @@ function gCoord(d,o){if(d===2)o=pick(['w','b']);const sq=pick(ALL);
 const KINGS={e1:'wK',e8:'bK'};
 let START_POS=null;const startPos=()=>START_POS||(START_POS=fenPos('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'));
 const MEM=[{n:3,t:5000},{n:4,t:4000},{n:6,t:3000}];
-function gMem(d,o){
+function gMem(d,o){o=pick(['w','b']);/* hafızada tahta yönü her soruda rastgele */
   const combos=shuffle(['w','b'].flatMap(c=>[...'QRBNP'].map(x=>c+x))).slice(0,MEM[d].n);
   const pos={},free=shuffle(ALL.filter(s=>!KINGS[s]));
   for(const p of combos){const s=free.find(s=>!pos[s]&&(p[1]!=='P'||(s[1]!=='1'&&s[1]!=='8')));pos[s]=p}
