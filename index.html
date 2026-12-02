@@ -92,7 +92,7 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 .best{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 0;font-variant-numeric:tabular-nums}
 /* koyu petrol kapanış alanı */
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#home>.row2{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px calc(50% - 50vw) 0;padding:54px max(16px,calc(50vw - 234px)) max(40px,env(safe-area-inset-bottom));background:var(--petrol);color:var(--ivory)}
+#home>.row2{position:relative;display:grid;grid-template-columns:1fr;gap:10px;margin:28px calc(50% - 50vw) 0;padding:54px max(16px,calc(50vw - 234px)) max(40px,env(safe-area-inset-bottom));background:var(--petrol);color:var(--ivory)}
 #home>.row2::before{content:"a b c d e f g h";text-align:justify;text-align-last:justify;position:absolute;top:18px;left:max(16px,calc(50vw - 234px));right:max(16px,calc(50vw - 234px));font:500 11px var(--mono);color:#F4EFE78C;border-bottom:1px solid #F4EFE740;padding-bottom:8px}
 #home>.row2::after{content:"";position:absolute;top:0;right:max(16px,calc(50vw - 234px));width:14px;height:14px;background:var(--copper)}
 #home>.row2 .btn,#home>.row2 .btn.sec{margin-top:0;font-size:15px;min-height:50px;background:none;color:var(--ivory);border-color:#F4EFE7A6}
@@ -101,6 +101,12 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 .top{display:flex;align-items:center;gap:10px;padding-bottom:12px}
 .x{border:1px solid var(--line);background:none;color:var(--ink);min-width:44px;min-height:40px;font-weight:600;font-size:14.5px;cursor:pointer;padding:0 12px}
 .stat{margin-left:auto;display:flex;gap:14px;font:500 15px var(--mono);white-space:nowrap}
+.modal{position:fixed;inset:0;z-index:20;background:#1F2120B3;display:grid;place-items:center;padding:16px}
+.modal .card{width:min(100%,420px);margin:0;text-align:center;padding:24px 18px 18px}
+.modal .hint{margin:0 0 18px}.modal .row2 .btn{min-height:50px;font-size:15px}
+.vic{font-size:30px;line-height:1;margin-bottom:6px}
+.vq{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vq .x{font-size:14px;min-height:38px}
 .stat .st{color:var(--gold)}
 .prog{height:3px;background:var(--ink);overflow:hidden;margin-bottom:16px}
 .prog i{display:block;height:100%;background:var(--copper);transition:width .3s}
@@ -207,7 +213,6 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 
   <div class="row2">
     <button class="btn sec" id="toStats" data-i="stats"></button>
-    <button class="btn sec" id="voiceBtn"></button>
   </div>
 </section>
 
@@ -238,6 +243,15 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
   <button class="btn" id="again" data-i="again"></button>
   <button class="btn sec" id="menu" data-i="menu"></button>
 </section>
+
+<div class="modal hide" id="vAsk" role="dialog" aria-modal="true" aria-labelledby="vAskQ">
+  <div class="card">
+    <div class="vic">🔊</div>
+    <h2 id="vAskQ" data-i="vAskQ"></h2>
+    <p class="hint" data-i="vAskHint"></p>
+    <div class="row2"><button class="btn sec" id="vNo" data-i="vNo"></button><button class="btn" id="vYes" data-i="vYes"></button></div>
+  </div>
+</div>
 
 <section id="stats" class="hide">
   <div class="top"><button class="x" id="stBack"></button></div>
@@ -2280,9 +2294,9 @@ function nearWrongs(origin,exclude,k,spread){
 const mkOpts=(correct,wrongs)=>{const opts=shuffle([correct,...wrongs]);return{opts,ans:opts.indexOf(correct)}};
 
 /* ---------- kayıt ---------- */
-const DEF=()=>({lang:(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en',voice:false,cfg:{types:['coord','read','mem'],d:1,n:20},best:{},mist:[],st:{days:{},types:{},heat:{w:{},b:{}}},daily:{last:'',streak:0},speed:0});
+const DEF=()=>({lang:(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en',cfg:{types:['coord','read','mem'],d:1,n:20},best:{},mist:[],st:{days:{},types:{},heat:{w:{},b:{}}},daily:{last:'',streak:0},speed:0});
 let DB=DEF();
-try{const s=JSON.parse(localStorage.getItem('blindo')||'null');if(s){DB=Object.assign(DEF(),s);DB.st=Object.assign(DEF().st,s.st||{});DB.st.heat=Object.assign({w:{},b:{}},DB.st.heat);DB.daily=Object.assign(DEF().daily,s.daily||{})}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('blindo')||'null');if(s){DB=Object.assign(DEF(),s);DB.st=Object.assign(DEF().st,s.st||{});DB.st.heat=Object.assign({w:{},b:{}},DB.st.heat);DB.daily=Object.assign(DEF().daily,s.daily||{});delete DB.voice}}catch(e){}
 const save=()=>{try{localStorage.setItem('blindo',JSON.stringify(DB))}catch(e){}};
 
 /* ---------- dil ---------- */
@@ -2304,10 +2318,10 @@ function sayMove(s){const tr=lg==='tr';if(s.startsWith('O-O-O'))return tr?'uzun 
 
 const I={tr:{
  sub:'körebe satranç',daily:'Günlük antrenman',speed:'Hız modu',mistakes:'Hatalarım',free:'Serbest antrenman',difficulty:'Zorluk',count:'Soru sayısı',start:'Başla',stats:'İstatistikler',
- voiceOn:'Ses: açık',voiceOff:'Ses: kapalı',quit:'← Çık',back:'← Geri',streakS:'Seri',blind:'Tahta kapalı, kafandan düşün',finished:'Antrenman bitti',again:'Tekrar oyna',menu:'Ana menü',
+ vAskQ:'Sesli soru ister misiniz?',vAskHint:'Evet dersen bazı sorular sesli okunur. O sorularda tahta ve soru yazısı görünmez, sadece şıklar görünür.',vYes:'Evet, sesli olsun',vNo:'Hayır',vOn:'Sesli sorular açık',vTag:'🔊 Sesli',vListen:'🔊 Soruyu dinle',vMoves:'🔊 Hamleleri dinle…',vReplay:'↻ Tekrar dinle',quit:'← Çık',back:'← Geri',streakS:'Seri',blind:'Tahta kapalı, kafandan düşün',finished:'Antrenman bitti',again:'Tekrar oyna',menu:'Ana menü',
  diffs:['Kolay','Orta','Zor'],
- hints:['Tahta yönü sabit · temel hareketler · 3 taş 4 sn · 4 hamle (liste açık) · 1 hamlede mat, az taş','Vezir, piyon, şah çekme soruları · 5 taş 3 sn · 8 hamle tek tek · 1 hamlede mat, kalabalık','Tahta yönü her soruda değişir · engelli hatlar, çift tehdit · 7 taş 2 sn · 12 hamle, sadece son hamle görünür · 2 hamlede mat'],
- types:{coord:['Koordinat','Kareye dokun ya da işaretli kareyi bil'],read:['Okuma','Tahtasız: hangi kareye gider, neyi tehdit eder'],mem:['Hafıza','Pozisyon kaybolur: taş hangi karedeydi?'],seq:['Hamle takibi','Açılış hamlelerini kafandan takip et'],famous:['Ünlü oyunlar','Klasik oyunları kafandan takip et'],puzzle:['Tahtasız bulmaca','Pozisyon yazıyla verilir, matı bul']},
+ hints:['Tahta yönü sabit · taş hareketlerinde tahta açık · 3 taş 5 sn · 4 hamle (liste açık) · bulmacada tahta açık, 1 hamlede mat','Vezir, piyon, şah çekme soruları · 4 taş 4 sn · 6 hamle tek tek · bulmacada tahta 10 sn görünür, sonra 1 hamlede mat','Tahta yönü her soruda değişir · engelli hatlar, çift tehdit · 6 taş 3 sn · 10 hamle, sadece son hamle görünür · tahtasız bulmaca, 2 hamlede mat'],
+ types:{coord:['Koordinat','Kareye dokun ya da işaretli kareyi bil'],read:['Okuma','Hangi kareye gider, neyi tehdit eder (kolayda tahta açık)'],mem:['Hafıza','Pozisyon kaybolur: taş hangi karedeydi?'],seq:['Hamle takibi','Açılış hamlelerini kafandan takip et'],famous:['Ünlü oyunlar','Klasik oyunları kafandan takip et'],puzzle:['Mat bulmacası','Matı bul: kolayda tahta açık, zorda pozisyon sadece yazıyla']},
  dailyNew:'15 soru, hepsi karışık',dailyDone:n=>`Bugün tamam ✓ · ${n} gün seri`,dailyStreak:n=>n?`${n} gün seri · bugün bekliyor`:'15 soru, hepsi karışık',
  speedS:b=>b?`60 sn · rekor ${b}`:'60 saniyede kaç kare?',mistS:n=>n?`${n} soru bekliyor`:'Henüz hata yok',
  bestLine:(s,n,t)=>`Bu ayarlarla rekorun: ${s}/${n} · ${t} sn/soru`,
@@ -2323,10 +2337,10 @@ const I={tr:{
  white:'Beyaz',black:'Siyah',pawns:'piyonlar',pawn:'piyon',mateIn:n=>`Beyaz oynar, ${n} hamlede mat.`,first:'İlk hamle hangisi?',sol:'Çözüm',sampleDef:'(örnek savunma)',finalPos:'Son pozisyon tahtada.'
 },en:{
  sub:'blindfold chess trainer',daily:'Daily workout',speed:'Speed mode',mistakes:'My mistakes',free:'Free practice',difficulty:'Difficulty',count:'Questions',start:'Start',stats:'Statistics',
- voiceOn:'Voice: on',voiceOff:'Voice: off',quit:'← Quit',back:'← Back',streakS:'Streak',blind:'Board hidden, think in your head',finished:'Session complete',again:'Play again',menu:'Main menu',
+ vAskQ:'Would you like spoken questions?',vAskHint:'If yes, some questions are read aloud. On those, the board and question text are hidden and only the answer options are shown.',vYes:'Yes, read them',vNo:'No',vOn:'Spoken questions on',vTag:'🔊 Spoken',vListen:'🔊 Listen to the question',vMoves:'🔊 Listen to the moves…',vReplay:'↻ Replay',quit:'← Quit',back:'← Back',streakS:'Streak',blind:'Board hidden, think in your head',finished:'Session complete',again:'Play again',menu:'Main menu',
  diffs:['Easy','Medium','Hard'],
- hints:['Fixed board side · basic moves · 3 pieces 4 s · 4 moves (list visible) · mate in 1, few pieces','Queen, pawn and check questions · 5 pieces 3 s · 8 moves one by one · mate in 1, busier','Board side changes every question · blocked lines, double attacks · 7 pieces 2 s · 12 moves, only the last one shown · mate in 2'],
- types:{coord:['Coordinates','Tap the square or name the highlighted one'],read:['Reading','No board: where can it go, what does it attack'],mem:['Memory','The position vanishes: where was the piece?'],seq:['Move tracking','Follow opening moves in your head'],famous:['Famous games','Follow classic games in your head'],puzzle:['Blind puzzles','Position given as text, find the mate']},
+ hints:['Fixed board side · board shown for piece moves · 3 pieces 5 s · 4 moves (list visible) · puzzles with the board, mate in 1','Queen, pawn and check questions · 4 pieces 4 s · 6 moves one by one · puzzle board shown for 10 s, then mate in 1','Board side changes every question · blocked lines, double attacks · 6 pieces 3 s · 10 moves, only the last one shown · board-free puzzles, mate in 2'],
+ types:{coord:['Coordinates','Tap the square or name the highlighted one'],read:['Reading','Where can it go, what does it attack (board shown on easy)'],mem:['Memory','The position vanishes: where was the piece?'],seq:['Move tracking','Follow opening moves in your head'],famous:['Famous games','Follow classic games in your head'],puzzle:['Mate puzzles','Find the mate: board shown on easy, text only on hard']},
  dailyNew:'15 mixed questions',dailyDone:n=>`Done today ✓ · ${n}-day streak`,dailyStreak:n=>n?`${n}-day streak · today waiting`:'15 mixed questions',
  speedS:b=>b?`60 s · best ${b}`:'How many squares in 60 s?',mistS:n=>n?`${n} waiting`:'No mistakes yet',
  bestLine:(s,n,t)=>`Your best with these settings: ${s}/${n} · ${t} s/question`,
@@ -2348,7 +2362,7 @@ const TYPES=['coord','read','mem','seq','famous','puzzle'];
 function gMove(d,m){const types=d===0?['N','R','B','K']:['N','R','B','Q','K'];
   for(;;){const tp=pick(types),sq=pick(ALL),leg=targets(tp,'w',sq);
     if(m==='cannot'){if(leg.length<4)continue;return{g:'rMove',t:tp,sq,m,...mkOpts(nearWrongs(sq,leg,1,SPREAD[d])[0],shuffle(leg).slice(0,3))}}
-    return{g:'rMove',t:tp,sq,m,...mkOpts(pick(leg),nearWrongs(sq,leg,3,SPREAD[d]))}}}
+    return{g:'rMove',t:tp,sq,m,...(d===0?{bd:1}:{}),...mkOpts(pick(leg),nearWrongs(sq,leg,3,SPREAD[d]))}}}
 const gColor=()=>{const sq=pick(ALL);return{g:'rColor',sq,opts:['light','dark'],ans:lightSq(sq)?0:1}};
 const gSameColor=()=>{const a=pick(ALL);let b;do b=pick(ALL);while(b===a);return{g:'rSameColor',a,b,opts:['yes','no'],ans:lightSq(a)===lightSq(b)?0:1}};
 function gDiag(){const a=pick(ALL),dg=targets('B','w',a);let b;
@@ -2395,7 +2409,7 @@ function gCoord(d,o){if(d===2)o=pick(['w','b']);const sq=pick(ALL);
   const pool=uniq([N(7-f,r),N(f,7-r),...shuffle(ALL.filter(s=>dist(s,sq)===1))]).filter(s=>s!==sq&&s!==mir);
   return{g:'cName',sq,o,...mkOpts(sq,(mir!==sq?[mir]:[]).concat(shuffle(pool)).slice(0,3))}}
 const KINGS={e1:'wK',e8:'bK'};
-const MEM=[{n:3,t:4000},{n:5,t:3000},{n:7,t:2000}];
+const MEM=[{n:3,t:5000},{n:4,t:4000},{n:6,t:3000}];
 function gMem(d,o){
   const combos=shuffle(['w','b'].flatMap(c=>[...'QRBNP'].map(x=>c+x))).slice(0,MEM[d].n);
   const pos={},free=shuffle(ALL.filter(s=>!KINGS[s]));
@@ -2410,12 +2424,13 @@ function boardPos(c){const pos={};c.board().forEach((row,ri)=>row.forEach((x,fi)
 function randMove(c){const ms=c.moves({verbose:true});if(!ms.length)return null;
   const w=ms.map(m=>(m.captured?3:1)*(m.san.includes('+')?2:1)*(m.piece==='k'&&!m.flags.includes('k')&&!m.flags.includes('q')?.15:m.piece==='p'?1:2));
   let r=R()*w.reduce((a,b)=>a+b,0);for(let i=0;i<ms.length;i++)if((r-=w[i])<0)return ms[i].san;return ms[0].san}
+const SEQL=[4,6,10];
 function gSeq(d,famous){
   const c=new Chess();let mv,gi=null;
-  if(famous){gi=rnd(GAMES.length);const all=GAMES[gi].m,L=all.length,rg=[[4,10],[6,18],[8,99]][d];const lo=Math.min(rg[0],L),hi=Math.min(rg[1],L);mv=all.slice(0,lo+rnd(hi-lo+1))}
-  else{const L=[4,8,12][d],line=pick(OPEN).split(' ');const k=d===0?L:L-rnd(Math.floor(L/2)+1);mv=line.slice(0,k)}
+  if(famous){gi=rnd(GAMES.length);const all=GAMES[gi].m,L=all.length,rg=[[4,8],[6,14],[8,99]][d];const lo=Math.min(rg[0],L),hi=Math.min(rg[1],L);mv=all.slice(0,lo+rnd(hi-lo+1))}
+  else{const L=SEQL[d],line=pick(OPEN).split(' ');const k=d===0?L:L-rnd(Math.floor(L/2)+1);mv=line.slice(0,k)}
   mv.forEach(m=>c.move(m));
-  if(!famous){const L=[4,8,12][d];while(mv.length<L&&!c.game_over()){const m=randMove(c);if(!m)break;c.move(m);mv.push(m)}}
+  if(!famous){const L=SEQL[d];while(mv.length<L&&!c.game_over()){const m=randMove(c);if(!m)break;c.move(m);mv.push(m)}}
   const pos=boardPos(c),start=boardPos(new Chess()),cnt={};Object.values(pos).forEach(x=>cnt[x]=(cnt[x]||0)+1);
   const ent=Object.entries(pos);
   const cand=ent.filter(([s,x])=>cnt[x]===1&&start[s]!==x);
@@ -2433,7 +2448,7 @@ function gPuz(d){const[fen,sol]=pick(PUZ['emh'[d]]);const c=new Chess(fen);
   const ms=c.moves({verbose:true}).filter(m=>m.san!==sol[0]);
   const ch=shuffle(ms.filter(m=>m.san.includes('+'))),cp=shuffle(ms.filter(m=>m.captured&&!m.san.includes('+'))),rs=shuffle(ms.filter(m=>!m.san.includes('+')&&!m.captured));
   const wr=uniq([...ch.slice(0,2),...cp.slice(0,1),...rs,...cp,...ch].map(m=>m.san)).slice(0,3);
-  return{g:'p',ty:'puzzle',fen,sol,...mkOpts(sol[0],wr)}}
+  return{g:'p',ty:'puzzle',d,fen,sol,...mkOpts(sol[0],wr)}}
 const GEN={coord:gCoord,read:d=>Object.assign(wp(RPOOL[d]),{ty:'read'}),mem:gMem,seq:d=>gSeq(d,false),famous:d=>gSeq(d,true),puzzle:gPuz};
 function gen(ty,d,o){const q=GEN[ty](d,o);q.ty=ty;return q}
 
@@ -2454,7 +2469,7 @@ function view(q){const tr=lg==='tr';
   case 'rMove':{const n=PN[lg][q.t],leg=sortSq(targets(q.t,'w',q.sq)).join(', ');
     const text=tr?`${locki(q.sq)} ${n}, aşağıdaki karelerden ${q.m==='threat'?'hangisini tehdit eder':q.m==='cannot'?'hangisine gidemez':'hangisine gidebilir'}?`
       :q.m==='threat'?`Which square does the ${n} on ${q.sq} attack?`:q.m==='cannot'?`Which square can the ${n} on ${q.sq} NOT move to?`:`Which square can the ${n} on ${q.sq} move to?`;
-    return mc(text,q.opts,tr?`${cap(n)} ${abl(q.sq)} şu karelere gidebilir: ${leg}.`:`From ${q.sq} the ${n} can go to: ${leg}.`)}
+    return mc(text,q.opts,tr?`${cap(n)} ${abl(q.sq)} şu karelere gidebilir: ${leg}.`:`From ${q.sq} the ${n} can go to: ${leg}.`,q.bd?{board:{pos:{[q.sq]:'w'+q.t},o:'w'},markHl:q.opts[q.ans]}:null)}
   case 'rColor':return mc(tr?`${q.sq} hangi renk kare?`:`What colour is ${q.sq}?`,q.opts,tr?'İpucu: a1 siyahtır. Harf sırası (a=1…h=8) + rakam çiftse kare siyah, tekse beyazdır.':'Tip: a1 is dark. File number (a=1…h=8) + rank: even is dark, odd is light.');
   case 'rSameColor':return mc(tr?`${q.a} ve ${q.b} aynı renk mi?`:`Are ${q.a} and ${q.b} the same colour?`,q.opts,`${q.a}: ${lightSq(q.a)?t('light'):t('dark')} · ${q.b}: ${lightSq(q.b)?t('light'):t('dark')}`);
   case 'rDiag':return mc(tr?`${q.a} ve ${q.b} aynı çapraz üzerinde mi?`:`Are ${q.a} and ${q.b} on the same diagonal?`,q.opts,(tr?`${abl(q.a)} geçen çaprazlar: `:`Diagonals through ${q.a}: `)+sortSq(targets('B','w',q.a)).join(', '));
@@ -2478,13 +2493,25 @@ function view(q){const tr=lg==='tr';
     const text=q.ask==='where'?(tr?`${pd(q.x)} şu an hangi karede?`:`Where is the ${pdl(q.x)} now?`):(tr?`${q.sq} karesinde şu an ne var?`:`What is on ${q.sq} now?`);
     const target=q.ask==='where'?q.opts[q.ans]:q.sq;
     return mc(text,opts,t('finalPos'),{seq:{mv:q.mv,d:q.d,title:q.gi!=null?GAMES[q.gi][lg]:''},reveal:{pos:fenPos(q.fen),o:'w',mark:target}})}
-  case 'p':{const pos=fenPos(q.fen),n=q.sol.length>1?2:1,c=new Chess(q.fen),m=c.move(q.sol[0]);
-    const text=`${t('white')}: ${listSide(pos,'w')}\n${t('black')}: ${listSide(pos,'b')}\n\n${t('mateIn',n)}${n===2?' '+t('first'):''}`;
-    return mc(text,q.opts.map(san),`${t('sol')}: ${solLine(q.sol)}${n===2?' '+t('sampleDef'):''}`,{blindBoard:true,reveal:{pos,o:'w',mark:m.to,from:m.from},say:text.replace(/\n/g,'. ')})}
+  case 'p':{const pos=fenPos(q.fen),n=q.sol.length>1?2:1,c=new Chess(q.fen),m=c.move(q.sol[0]),pdf=q.d!=null?q.d:n===2?2:1;
+    const list=`${t('white')}: ${listSide(pos,'w')}\n${t('black')}: ${listSide(pos,'b')}\n\n`,ask=`${t('mateIn',n)}${n===2?' '+t('first'):''}`;
+    const text=pdf===0?ask:list+ask,ex={reveal:{pos,o:'w',mark:m.to,from:m.from},say:(list+ask).replace(/\n+/g,'. ')};
+    if(pdf===0)ex.board={pos,o:'w'};else if(pdf===1)ex.peek={pos,o:'w',show:10000};
+    return mc(text,q.opts.map(san),`${t('sol')}: ${solLine(q.sol)}${n===2?' '+t('sampleDef'):''}`,ex)}
   }}
 
 /* ---------- ses ---------- */
-function speak(txt){if(!DB.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=lg==='tr'?'tr-TR':'en-US';speechSynthesis.speak(u)}catch(e){}}
+const TTS=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
+let spkGen=0;
+function speak(txt,done){const g=++spkGen;let fired=false;const fin=()=>{if(fired||g!==spkGen)return;fired=true;if(done)done()};
+  if(!TTS){if(done)later(fin,300);return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=lg==='tr'?'tr-TR':'en-US';u.rate=.95;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);
+    if(done)later(fin,2500+txt.length*110)}catch(e){fin()}}
+const stopSpeak=()=>{spkGen++;try{TTS&&speechSynthesis.cancel()}catch(e){}};
+/* sesli soru: tahtasız, sadece şıklı soru tipleri */
+const voiceable=v=>v.kind==='mc'&&!v.board&&!v.mem&&!v.peek;
+function askVoice(cb){if(!TTS)return cb(false);const m=$('#vAsk');m.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));m.classList.remove('hide');
+  const done=y=>{m.classList.add('hide');if(y)speak(t('vOn'));cb(y)};$('#vYes').onclick=()=>done(true);$('#vNo').onclick=()=>done(false);$('#vYes').focus()}
 
 /* ---------- ana ekran ---------- */
 const view_=id=>['home','game','result','stats'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id));
@@ -2503,7 +2530,6 @@ function renderHome(){
   $('#qDaily').classList.toggle('done',done);$('#qDailyS').textContent=done?t('dailyDone',DB.daily.streak):t('dailyStreak',liveDaily());
   $('#qSpeedS').textContent=t('speedS',DB.speed);
   $('#qMistS').textContent=t('mistS',DB.mist.length);$('#qMist').disabled=!DB.mist.length;
-  $('#voiceBtn').textContent=DB.voice?t('voiceOn'):t('voiceOff');
   $('#quit').textContent=t('quit');$('#stBack').textContent=t('back');
   save();
 }
@@ -2512,16 +2538,18 @@ $('#togs').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)r
 document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>{DB.cfg.d=+b.dataset.v;renderHome()});
 document.querySelectorAll('#cnt button').forEach(b=>b.onclick=()=>{DB.cfg.n=+b.dataset.v;renderHome()});
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lg=DB.lang=b.dataset.l;renderHome()});
-$('#voiceBtn').onclick=()=>{DB.voice=!DB.voice;renderHome();if(DB.voice)speak(lg==='tr'?'Ses açık':'Voice on')};
 
 /* ---------- oturum ---------- */
 let S=null,timers=[];
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
-const clearT=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clearT=()=>{timers.forEach(clearTimeout);timers=[];stopSpeak()};
 function build(types,d,n,o,mix){const qs=[];for(let i=0;i<n;i++){let q=null;
   if(mix&&R()<.2){const c=DB.mist.filter(m=>types.includes(m.q.ty));if(c.length)q=JSON.parse(JSON.stringify(pick(c).q))}
   qs.push(q||gen(pick(types),d,o))}return qs}
-function begin(mode,qs,d,o,types){S={mode,qs,d,o,types,total:qs.length,i:0,score:0,streak:0,maxStreak:0,log:[]};view_('game');next()}
+function begin(mode,qs,d,o,types){askVoice(voice=>{
+  S={mode,qs,d,o,types,total:qs.length,i:0,score:0,streak:0,maxStreak:0,log:[],voice,vq:{}};
+  if(voice){const el=qs.map((q,i)=>i).filter(i=>voiceable(view(qs[i])));shuffle(el).slice(0,Math.ceil(el.length*.4)).forEach(i=>S.vq[i]=1)}
+  view_('game');next()})}
 function startFree(){const c=DB.cfg,o=pick(['w','b']);begin('free',build(c.types,c.d,c.n,o,true),c.d,o,c.types.slice())}
 function startDaily(){const k=dayKey();let h=0;for(const ch of k)h=Math.imul(h^ch.charCodeAt(0),16777619);R=mulberry(h);
   const o=pick(['w','b']),qs=TYPES.flatMap(ty=>[0,1].map(()=>gen(ty,1,o))).concat(gen('read',1,o),gen('mem',1,o),gen('coord',1,o));
@@ -2546,37 +2574,45 @@ function next(){
   if(S.mode==='speed'){if(Date.now()>=S.end)return finish();S.q={g:'cTap',ty:'coord',sq:pick(ALL),o:S.o};S.i++}
   else{if(S.i>=S.total)return finish();S.q=S.qs[S.i];S.i++}
   S.locked=false;S.accept=false;const q=S.q,v=S.v=view(q);bar();
-  $('#tg').textContent=t('types')[q.ty][0];
-  const bo=v.board||v.mem;$('#or').textContent=bo?(bo.o==='w'?t('fromW'):t('fromB')):'';
+  if(S.mode!=='speed'&&S.vq[S.i-1])v.voice=true;
+  $('#tg').textContent=t('types')[q.ty][0]+(v.voice?' · '+t('vTag'):'');
+  const bo=v.board||v.mem||v.peek;$('#or').textContent=bo?(bo.o==='w'?t('fromW'):t('fromB')):'';
   show('#fb',false);$('#fb').innerHTML='';show('#tm',false);show('#mv',false);$('#op').innerHTML='';
   show('#bw',!!bo);show('#bl',!bo&&!v.seq);
   const pr=$('#pr');pr.classList.toggle('big',!!v.big);
   if(v.board){drawBoard(v.board.pos,v.board.o,v.board.hl)}
   if(v.mem){pr.textContent=t('memorize',v.mem.show/1000);drawBoard(v.mem.pos,v.mem.o);
-    const tm=$('#tm'),b=tm.firstElementChild;show('#tm',true);b.style.transition='none';b.style.width='100%';void b.offsetWidth;b.style.transition=`width ${v.mem.show}ms linear`;b.style.width='0%';
+    runTimer(v.mem.show);
     later(()=>{show('#tm',false);drawBoard(KINGS,v.mem.o,v.mem.hl);ask()},v.mem.show);return}
+  if(v.peek){pr.textContent=t('memorize',v.peek.show/1000);drawBoard(v.peek.pos,v.peek.o);runTimer(v.peek.show);
+    later(()=>{show('#tm',false);show('#bw',false);show('#bl',true);$('#or').textContent='';ask()},v.peek.show);return}
+  if(v.seq&&v.voice){pr.textContent=t('vMoves');show('#bl',true);speak(seqSay(v),()=>ask());return}
   if(v.seq){pr.textContent=t('follow');playSeq(v);return}
   ask();
 }
+function runTimer(ms){const tm=$('#tm'),b=tm.firstElementChild;show('#tm',true);b.style.transition='none';b.style.width='100%';void b.offsetWidth;b.style.transition=`width ${ms}ms linear`;b.style.width='0%'}
+const seqSay=v=>(v.seq.title?v.seq.title+'. ':'')+v.seq.mv.map(sayMove).join(', ');
 function playSeq(v){const{mv,d,title}=v.seq,box=$('#mv');show('#mv',true);const ttl=title?`<div class="ttl">${title}</div>`:'';
-  if(d===0){box.innerHTML=ttl+`<div class="list">${fmtMoves(mv)}</div>`;speak(mv.map(sayMove).join(', '));ask(true);return}
+  if(d===0){box.innerHTML=ttl+`<div class="list">${fmtMoves(mv)}</div>`;ask(true);return}
   let i=0;const step=d===1?1700:1300;
   const tick=()=>{if(i<mv.length){
       if(d===1)box.innerHTML=ttl+`<div class="list">${fmtMoves(mv.slice(0,i+1),true)}</div>`;
       else box.innerHTML=ttl+`<div class="one">${Math.floor(i/2)+1}.${i%2?'..':''} ${san(mv[i])}<small>${i+1} / ${mv.length}</small></div>`;
-      speak(sayMove(mv[i]));i++;later(tick,step)}
+      i++;later(tick,step)}
     else later(()=>{show('#mv',false);show('#bl',true);ask()},500)};
   tick()}
 function ask(keepMv){const v=S.v,pr=$('#pr');
-  if(v.big)pr.innerHTML=`${v.text}<small>${t('tap')}</small>`;else pr.textContent=v.text;
+  if(v.voice){const say=v.say||v.text;pr.innerHTML=`<span class="vq"><span>${t('vListen')}</span><button class="x" id="rep">${t('vReplay')}</button></span>`;show('#bl',true);
+    $('#rep').onclick=()=>speak(v.seq?seqSay(v)+'. '+say:say);speak(say)}
+  else if(v.big)pr.innerHTML=`${v.text}<small>${t('tap')}</small>`;else pr.textContent=v.text;
   if(v.kind==='mc'){const el=$('#op'),n=v.opts.length;el.className='opts'+(v.cols===5||n===5?' c5':v.cols===3||n===3?' c3':'');
     el.innerHTML=v.opts.map((o,i)=>`<button class="opt" data-i="${i}"></button>`).join('');[...el.children].forEach((b,i)=>b.textContent=v.opts[i])}
-  if(S.mode!=='speed')speak(v.say||v.text);
   S.accept=true;S.t0=performance.now()}
 function reveal(v,ok,picked){if(!v.reveal)return;show('#bl',false);show('#mv',false);show('#bw',true);$('#or').textContent=t('fromW');
   drawBoard(v.reveal.pos,v.reveal.o);if(v.reveal.from)markSq(v.reveal.from,'hl');markSq(v.reveal.mark,'ok')}
 $('#op').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||!S||S.locked||!S.accept)return;
   S.locked=true;const i=+b.dataset.i,v=S.v,ok=i===v.ans;
+  if(v.voice){stopSpeak();$('#pr').textContent=v.text}
   b.classList.add(ok?'ok':'no');$('#op').children[v.ans].classList.add('ok');
   if(v.mem){drawBoard(v.mem.pos,v.mem.o);markSq(v.markHl,ok?'ok':'no')}
   else if(v.markHl)markSq(v.markHl,'ok');
