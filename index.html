@@ -197,6 +197,8 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 </div></div>
 <script>(function(){const el=document.getElementById('intro');
 /* sadece oturumun ilk açılışında: sayfa yenilenince tekrar gösterme */
+/* yüklü uygulamada Android'in kendi açılış ekranı zaten var: ikinci bir giriş gösterme */
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){el.remove();return}
 try{if(sessionStorage.getItem('blindoIntro')){el.remove();return}sessionStorage.setItem('blindoIntro','1')}catch(e){}
 let tr=true;try{const s=JSON.parse(localStorage.getItem('blindo')||'null');tr=s&&s.lang?s.lang==='tr':(navigator.language||'tr').toLowerCase().startsWith('tr')}catch(e){}
 document.getElementById('introSub').textContent=tr?'körebe satranç':'blindfold chess trainer';
