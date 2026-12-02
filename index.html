@@ -2412,7 +2412,9 @@ function gMem(d,o){
   const pos={},free=shuffle(ALL.filter(s=>!KINGS[s]));
   for(const p of combos){const s=free.find(s=>!pos[s]&&(p[1]!=='P'||(s[1]!=='1'&&s[1]!=='8')));pos[s]=p}
   const ent=Object.entries(pos),[sq,p]=pick(ent),base={pos,o,show:MEM[d].t};
-  if(d===0||R()<.6)return{g:'mTap',sq,...base};
+  if(d===0||R()<.6){/* tahta gösterilmez: doğru kare + diğer taşların kareleri + yakın kareler */
+    const others=shuffle(ent.map(([s])=>s).filter(s=>s!==sq)),near=nearWrongs(sq,others,3,8);
+    return{g:'mTap',sq,...base,...mkOpts(sq,uniq(others.concat(near)).slice(0,3))}}
   let wr=shuffle(ent.filter(([s])=>s!==sq).map(([,q])=>q)).slice(0,3);
   const absent=shuffle(['w','b'].flatMap(c=>[...'QRBNP'].map(x=>c+x))).filter(x=>x!==p&&!wr.includes(x));
   while(wr.length<3)wr.push(absent.pop());
@@ -2461,7 +2463,8 @@ function view(q){const tr=lg==='tr';
   switch(q.g){
   case 'cTap':return{kind:'tap',big:true,text:q.sq,say:q.sq,target:q.sq,board:{pos:q.full?startPos():KINGS,o:q.o}};
   case 'cName':return mc(t('whichHl'),q.opts,'',{board:{pos:KINGS,o:q.o,hl:q.sq},markHl:q.sq});
-  case 'mTap':return{kind:'tap',text:tr?`${pd(q.pos[q.sq])} hangi karedeydi?`:`Where was the ${pdl(q.pos[q.sq])}?`,target:q.sq,mem:{pos:Object.assign({},q.pos,KINGS),o:q.o,show:q.show}};
+  case 'mTap':if(q.opts)return Object.assign(mc(tr?`${pd(q.pos[q.sq])} hangi karedeydi?`:`Where was the ${pdl(q.pos[q.sq])}?`,q.opts,''),{mem:{pos:Object.assign({},q.pos,KINGS),o:q.o,show:q.show,blind:true},memSq:q.sq});
+    return{kind:'tap',text:tr?`${pd(q.pos[q.sq])} hangi karedeydi?`:`Where was the ${pdl(q.pos[q.sq])}?`,target:q.sq,mem:{pos:Object.assign({},q.pos,KINGS),o:q.o,show:q.show}};
   case 'mWhat':return Object.assign(mc(tr?`${loc(q.sq)} hangi taş vardı?`:`Which piece was on ${q.sq}?`,q.opts.map(pd),''),{mem:{pos:Object.assign({},q.pos,KINGS),o:q.o,show:q.show,hl:q.sq},markHl:q.sq});
   case 'rMove':{const n=PN[lg][q.t],leg=sortSq(targets(q.t,'w',q.sq)).join(', ');
     const text=tr?`${locki(q.sq)} ${n}, aşağıdaki karelerden ${q.m==='threat'?'hangisini tehdit eder':q.m==='cannot'?'hangisine gidemez':'hangisine gidebilir'}?`
@@ -2588,7 +2591,7 @@ function next(){
   if(v.board){drawBoard(v.board.pos,v.board.o,v.board.hl)}
   if(v.mem){pr.textContent=t('memorize',v.mem.show/1000);drawBoard(v.mem.pos,v.mem.o);
     runTimer(v.mem.show);
-    later(()=>{show('#tm',false);drawBoard(KINGS,v.mem.o,v.mem.hl);ask()},v.mem.show);return}
+    later(()=>{show('#tm',false);if(v.mem.blind){show('#bw',false);show('#bl',true);$('#or').textContent=''}else drawBoard(KINGS,v.mem.o,v.mem.hl);ask()},v.mem.show);return}
   if(v.peek){pr.textContent=t('memorize',v.peek.show/1000);drawBoard(v.peek.pos,v.peek.o);runTimer(v.peek.show);
     later(()=>{show('#tm',false);show('#bw',false);show('#bl',true);$('#or').textContent='';ask()},v.peek.show);return}
   if(v.seq&&v.voice){pr.textContent=t('vMoves');show('#bl',true);speak(seqSay(v),()=>ask());return}
@@ -2619,10 +2622,11 @@ $('#op').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||!S
   S.locked=true;const i=+b.dataset.i,v=S.v,ok=i===v.ans;
   if(v.voice){stopSpeak();$('#pr').textContent=v.text}
   b.classList.add(ok?'ok':'no');$('#op').children[v.ans].classList.add('ok');
-  if(v.mem){drawBoard(v.mem.pos,v.mem.o);markSq(v.markHl,ok?'ok':'no')}
+  if(v.mem){show('#bl',false);show('#bw',true);drawBoard(v.mem.pos,v.mem.o);
+    if(v.memSq){markSq(v.memSq,'ok');if(!ok)markSq(S.q.opts[i],'no')}else markSq(v.markHl,ok?'ok':'no')}
   else if(v.markHl)markSq(v.markHl,'ok');
   reveal(v,ok);
-  record(ok,v.explain,null)});
+  record(ok,v.memSq&&!ok?t('rightSq',v.memSq,S.q.opts[i]):v.explain,null)});
 $('#board').addEventListener('click',e=>{const sq=e.target.closest('.sq');if(!sq||!S||S.locked||!S.accept||S.v.kind!=='tap')return;
   S.locked=true;const s=sq.dataset.s,v=S.v,ok=s===v.target;
   if(v.mem)drawBoard(v.mem.pos,v.mem.o);
