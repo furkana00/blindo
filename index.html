@@ -253,7 +253,6 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 .mgtok{text-align:center;font:700 44px/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 10px;min-height:48px}
 .mgtok small{display:block;font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:6px}
 .mgtok .gl{font-family:"Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",serif;font-weight:400;margin-right:6px}
-.mgseen{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:34px 0 30px;margin:8px 0 18px}
 #mgOp .opt{min-height:56px}
 #mgPan .score{margin:6px 0 4px}#mgPan .card{text-align:center}
 #mgPan .unit{color:var(--muted)}
@@ -2828,7 +2827,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
 $('#toStats').onclick=renderStats;$('#stBack').onclick=()=>{view_('home');renderHome()};
 
 /* ---------- hafıza oyunları ---------- */
-const MG_IDS=['chimp','seq','vis','knight','span','seen'];
+const MG_IDS=['chimp','seq','vis','knight','span'];
 const MI={tr:{
  title:'Hafıza oyunları',start:'Başla',again:'Tekrar oyna',menu:'Ana menü',newRec:'Yeni rekor',recWas:b=>`Rekorun: ${b}`,firstRec:'İlk skorun kaydedildi',
  bestS:b=>b?`Rekor ${b}`:'Henüz oynanmadı',lives:'Can',over:'Oyun bitti',
@@ -2836,15 +2835,13 @@ const MI={tr:{
     seq:['Kare sırası','Kareler sırayla yanar, aynı sırayla dokun. Her turda bir kare eklenir; ilk hatada biter.','tur'],
     vis:['Görsel hafıza','Birkaç kare kısa süre yanar, hepsini bul. Tahta seviyeyle 3×3’ten 8×8’e büyür.','seviye'],
     knight:['At görüşü','Atı hedef kareye en kısa yoldan götür. 60 saniyede kaç hedef?','hedef'],
-    span:['Koordinat dizisi','Kareler tek tek yazıyla gösterilir. Sonra tahtada aynı sırayla dokun.','kare'],
-    seen:['Gördün mü?','Taş ve kare gösterilir. Bu ikiliyi daha önce gördün mü, yoksa yeni mi?','puan']},
+    span:['Koordinat dizisi','Kareler tek tek yazıyla gösterilir. Sonra tahtada aynı sırayla dokun.','kare']},
  rules:{chimp:'Her turda bir sayı eklenir. 3 hata hakkın var.',seq:'Tahta yönü sabit, beyaz aşağıda.',vis:'Her seviyede 3 yanlış dokunuşta bir can gider. 3 can.',
-    knight:'Atın gidemeyeceği kareye dokunursan sayılmaz. Fazla hamle yaparsan hedef geçer.',span:'Beyaz aşağıda. 3 kareyle başlar, her turda bir kare eklenir. 3 can.',seen:'3 yanlışta oyun biter.'},
+    knight:'Atın gidemeyeceği kareye dokunursan sayılmaz. Fazla hamle yaparsan hedef geçer.',span:'Beyaz aşağıda. 3 kareyle başlar, her turda bir kare eklenir. 3 can.'},
  lvl:'Seviye',round:'Tur',num:'Sayı',len:'Uzunluk',pts:'Puan',
  pChimp:'1’den başla, sırayla dokun',pWatch:'İzle…',pRepeat:'Aynı sırayla dokun',pFind:n=>`${n} kareyi bul`,
  pKnight:(a,b,n)=>`${a} → ${b} · en az ${n} hamle`,kLeft:n=>`${n} hamle kaldı`,
- pSpanW:'Kareleri aklında tut…',pSpanT:'Şimdi tahtada sırayla dokun',
- pSeen:'Bu ikiliyi gördün mü?',seenY:'Gördüm',seenN:'Yeni',white:'Beyaz'
+ pSpanW:'Kareleri aklında tut…',pSpanT:'Şimdi tahtada sırayla dokun',white:'Beyaz'
 },en:{
  title:'Memory games',start:'Start',again:'Play again',menu:'Main menu',newRec:'New record',recWas:b=>`Your best: ${b}`,firstRec:'First score saved',
  bestS:b=>b?`Best ${b}`:'Not played yet',lives:'Lives',over:'Game over',
@@ -2852,24 +2849,21 @@ const MI={tr:{
     seq:['Square sequence','Squares light up in order; tap them back in the same order. One square is added each round; the first mistake ends it.','rounds'],
     vis:['Visual memory','A few squares flash briefly; find them all. The board grows from 3×3 to 8×8.','level'],
     knight:['Knight vision','Take the knight to the target by the shortest path. How many targets in 60 seconds?','targets'],
-    span:['Coordinate span','Squares are shown one by one as text. Then tap them on the board in the same order.','squares'],
-    seen:['Seen it?','A piece and a square appear. Have you seen this pair before, or is it new?','points']},
+    span:['Coordinate span','Squares are shown one by one as text. Then tap them on the board in the same order.','squares']},
  rules:{chimp:'One number is added each round. You have 3 strikes.',seq:'Fixed board side, White at the bottom.',vis:'3 wrong taps in a level cost a life. 3 lives.',
-    knight:'Taps the knight cannot reach are ignored. Too many moves and the target is lost.',span:'White at the bottom. Starts with 3 squares, one more each round. 3 lives.',seen:'3 mistakes and the game is over.'},
+    knight:'Taps the knight cannot reach are ignored. Too many moves and the target is lost.',span:'White at the bottom. Starts with 3 squares, one more each round. 3 lives.'},
  lvl:'Level',round:'Round',num:'Numbers',len:'Length',pts:'Points',
  pChimp:'Start at 1 and tap in order',pWatch:'Watch…',pRepeat:'Tap in the same order',pFind:n=>`Find ${n} squares`,
  pKnight:(a,b,n)=>`${a} → ${b} · at least ${n} moves`,kLeft:n=>`${n} moves left`,
- pSpanW:'Keep the squares in mind…',pSpanT:'Now tap them in order',
- pSeen:'Have you seen this pair?',seenY:'Seen',seenN:'New',white:'White'
+ pSpanW:'Keep the squares in mind…',pSpanT:'Now tap them in order',white:'White'
 }};
 const mt=(k,...a)=>{const v=MI[lg][k];return typeof v==='function'?v(...a):v};
-if(!DB.mg)DB.mg={};
+if(!DB.mg)DB.mg={};delete DB.mg.seen;
 let M=null,mT=[];
 const mLater=(f,ms)=>mT.push(setTimeout(f,ms));
 const mClear=()=>{mT.forEach(clearTimeout);mT=[];if(M&&M.iv){clearInterval(M.iv);M.iv=null}};
 const mSq=i=>N(i%8,7-Math.floor(i/8)),mIx=s=>{const[f,r]=P(s);return(7-r)*8+f};
 const mCell=i=>$('#mgB').children[i];
-const GL={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞'};
 
 function mgList(){
   $('#mgH').textContent=mt('title');
@@ -2882,7 +2876,7 @@ function mStat(a,life){$('#mgStat').innerHTML=`<span>${a}</span>`+(life!=null?`<
 function mBoard(n,fill){const b=$('#mgB');b.className='board mgb';b.style.gridTemplateColumns=b.style.gridTemplateRows=`repeat(${n},minmax(0,1fr))`;
   let h='';for(let i=0;i<n*n;i++){const f=i%n,r=Math.floor(i/n);h+=`<div class="sq ${(f+r)%2?'d':'l'}" data-i="${i}">${fill?fill(i):''}</div>`}b.innerHTML=h}
 function mPlay(o){$('#mgPan').classList.add('hide');$('#mgPlay').classList.remove('hide');
-  show('#mgW',!o.noBoard);show('#mgTok',!!o.tok);show('#mgOp',!!o.opts);show('#mgSd',!!o.side);$('#mgTok').classList.toggle('mgseen',!!o.seen);
+  show('#mgW',!o.noBoard);show('#mgTok',!!o.tok);show('#mgOp',!!o.opts);show('#mgSd',!!o.side);
   if(o.side)$('#mgSd').innerHTML=`<i class="w"></i>${mt('white')}`;
   $('#mgTg').textContent=mt('g')[M.id][0];$('#mgOr').textContent='';$('#mgPb').parentNode.style.visibility=o.timer?'visible':'hidden'}
 const mPr=s=>{$('#mgPr').textContent=s};
@@ -2970,22 +2964,7 @@ const MG={
     if(s===M.list[M.pos]){el.classList.add('ok');M.pos++;$('#mgTok').innerHTML=`${s}<small>${M.pos} / ${M.len}</small>`;
       if(M.pos===M.len){M.lock=true;M.score=M.len;M.len++;mLater(()=>this.round(),800)}}
     else{M.lock=true;mBuzz();el.classList.add('no');const c=M.list[M.pos];mCell(mIx(c)).classList.add('hl');$('#mgTok').innerHTML=`${c}<small>${M.pos+1} / ${M.len}</small>`;
-      M.life--;mStat(`${mt('len')} ${M.len}`,M.life);mLater(()=>M.life>0?this.round():mEnd(),1500)}}},
-
- /* gördün mü: taş + kare ikilisi daha önce çıktı mı */
- seen:{start(){M.life=3;M.seen=[];this.round()},
-  round(){let tok;const fresh=()=>{for(;;){let x;
-      if(M.seen.length&&R()<.4){const b=pick(M.seen),[f,r]=P(b.slice(2)),nb=[[1,0],[-1,0],[0,1],[0,-1]].map(([x,y])=>[f+x,r+y]).filter(([x,y])=>on(x,y));
-        x=R()<.5?b.slice(0,2)+N(...pick(nb)):(b[0]==='w'?'b':'w')+b.slice(1)}
-      else x=pick(['w','b'])+pick('KQRBN'.split(''))+pick(ALL);
-      if(!M.seen.includes(x))return x}};
-    tok=M.seen.length>=2&&R()<.45?pick(M.seen):fresh();M.cur=tok;M.lock=false;
-    mPlay({noBoard:1,tok:1,opts:1,seen:1});mStat(`${mt('pts')} ${M.score}`,M.life);mPr(mt('pSeen'));
-    const op=$('#mgOp');op.className='opts';op.innerHTML=`<button class="opt" data-v="1">${mt('seenY')}</button><button class="opt" data-v="0">${mt('seenN')}</button>`;
-    const el=$('#mgTok');el.innerHTML=`<span class="gl">${GL[tok[1]]}︎</span>${tok.slice(2)}<small></small>`;el.querySelector('small').textContent=pd(tok.slice(0,2))},
-  pick(v,b){M.lock=true;const was=M.seen.includes(M.cur),ok=(v===1)===was;b.classList.add(ok?'ok':'no');if(!ok){mBuzz();$('#mgOp').querySelector(`[data-v="${was?1:0}"]`).classList.add('ok')}
-    if(!was)M.seen.push(M.cur);if(ok)M.score++;else M.life--;mStat(`${mt('pts')} ${M.score}`,M.life);
-    mLater(()=>{if(M.life>0)this.round();else mEnd()},ok?450:1200)}}
+      M.life--;mStat(`${mt('len')} ${M.len}`,M.life);mLater(()=>M.life>0?this.round():mEnd(),1500)}}}
 };
 
 renderHome();
