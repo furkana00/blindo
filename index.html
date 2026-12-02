@@ -91,11 +91,12 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.
 button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 .best{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 0;font-variant-numeric:tabular-nums}
 /* koyu petrol kapanış alanı */
-.row2{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px calc(50% - 50vw) 0;padding:54px max(16px,calc(50vw - 234px)) max(40px,env(safe-area-inset-bottom));background:var(--petrol);color:var(--ivory)}
-.row2::before{content:"a b c d e f g h";text-align:justify;text-align-last:justify;position:absolute;top:18px;left:max(16px,calc(50vw - 234px));right:max(16px,calc(50vw - 234px));font:500 11px var(--mono);color:#F4EFE78C;border-bottom:1px solid #F4EFE740;padding-bottom:8px}
-.row2::after{content:"";position:absolute;top:0;right:max(16px,calc(50vw - 234px));width:14px;height:14px;background:var(--copper)}
-.row2 .btn,.row2 .btn.sec{margin-top:0;font-size:15px;min-height:50px;background:none;color:var(--ivory);border-color:#F4EFE7A6}
-.row2 .btn:first-child{background:var(--ivory);color:var(--petrol);border-color:var(--ivory)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#home>.row2{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px calc(50% - 50vw) 0;padding:54px max(16px,calc(50vw - 234px)) max(40px,env(safe-area-inset-bottom));background:var(--petrol);color:var(--ivory)}
+#home>.row2::before{content:"a b c d e f g h";text-align:justify;text-align-last:justify;position:absolute;top:18px;left:max(16px,calc(50vw - 234px));right:max(16px,calc(50vw - 234px));font:500 11px var(--mono);color:#F4EFE78C;border-bottom:1px solid #F4EFE740;padding-bottom:8px}
+#home>.row2::after{content:"";position:absolute;top:0;right:max(16px,calc(50vw - 234px));width:14px;height:14px;background:var(--copper)}
+#home>.row2 .btn,#home>.row2 .btn.sec{margin-top:0;font-size:15px;min-height:50px;background:none;color:var(--ivory);border-color:#F4EFE7A6}
+#home>.row2 .btn:first-child{background:var(--ivory);color:var(--petrol);border-color:var(--ivory)}
 /* oyun ekranı */
 .top{display:flex;align-items:center;gap:10px;padding-bottom:12px}
 .x{border:1px solid var(--line);background:none;color:var(--ink);min-width:44px;min-height:40px;font-weight:600;font-size:14.5px;cursor:pointer;padding:0 12px}
@@ -162,6 +163,9 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 .hcap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px}
 .hinfo{font-size:14px;margin-top:8px;min-height:21px;text-align:center}
 #game{padding-bottom:40px}
+.modal>.card{background:var(--bg);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--petrol)}
+.modal h2::before{display:none}.modal h2{justify-content:center;font:400 26px/1.1 var(--serif);letter-spacing:0;text-transform:none}
+.modal .row2 .btn{margin-top:0}
 #stBody>.btn.sec{margin-bottom:40px}
 #result>.btn.sec{margin:10px 0 40px}
 #result h1,#stats h1{font-size:40px!important;margin:18px 0 14px!important}
