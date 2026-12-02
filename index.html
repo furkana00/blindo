@@ -362,15 +362,6 @@ const imgs=[...el.querySelectorAll('img')];let n=0;imgs.forEach(i=>{if(i.complet
   <button class="btn sec" id="menu" data-i="menu"></button>
 </section>
 
-<div class="modal hide" id="vAsk" role="dialog" aria-modal="true" aria-labelledby="vAskQ">
-  <div class="card">
-    <div class="vic">🔊</div>
-    <h2 id="vAskQ" data-i="vAskQ"></h2>
-    <p class="hint" data-i="vAskHint"></p>
-    <div class="row2"><button class="btn sec" id="vNo" data-i="vNo"></button><button class="btn" id="vYes" data-i="vYes"></button></div>
-  </div>
-</div>
-
 <section id="mg" class="hide">
   <div class="top"><button class="x" id="mgBack"></button><div class="stat" id="mgStat"></div></div>
   <div class="prog"><i id="mgPb"></i></div>
@@ -2449,7 +2440,7 @@ function sayMove(s){const tr=lg==='tr';if(s.startsWith('O-O-O'))return tr?'uzun 
 
 const I={tr:{
  sub:'körebe satranç',tabC:'Satranç',tabM:'Hafıza',daily:'Günlük antrenman',speed:'Hız modu',mistakes:'Hatalarım',free:'Serbest antrenman',difficulty:'Zorluk',count:'Soru sayısı',start:'Başla',stats:'İstatistikler',
- vAskQ:'Sesli soru ister misiniz?',vAskHint:'Evet dersen bazı sorular sesli okunur. O sorularda tahta ve soru yazısı görünmez, sadece şıklar görünür.',vYes:'Evet, sesli olsun',vNo:'Hayır',vOn:'Sesli sorular açık',vTag:'🔊 Sesli',vListen:'🔊 Soruyu dinle',vMoves:'🔊 Hamleleri dinle…',vReplay:'↻ Tekrar dinle',quit:'← Çık',back:'← Geri',streakS:'Seri',blind:'Tahta kapalı, kafandan düşün',finished:'Antrenman bitti',again:'Tekrar oyna',menu:'Ana menü',
+ vTag:'🔊 Sesli',vListen:'🔊 Soruyu dinle',vMoves:'🔊 Hamleleri dinle…',vReplay:'↻ Tekrar dinle',vSwap:'⇄ Soru değiştir',quit:'← Çık',back:'← Geri',streakS:'Seri',blind:'Tahta kapalı, kafandan düşün',finished:'Antrenman bitti',again:'Tekrar oyna',menu:'Ana menü',
  diffs:['Kolay','Orta','Zor'],
  hints:['Tahta yönü sabit · taş hareketlerinde tahta açık · 3 taş 5 sn · 4 hamle (liste açık) · bulmacada tahta açık, 1 hamlede mat','Vezir, piyon, şah çekme soruları · 4 taş 4 sn · 6 hamle tek tek · bulmacada tahta 10 sn görünür, sonra 1 hamlede mat','Tahta yönü her soruda değişir · engelli hatlar, çift tehdit · 6 taş 3 sn · 10 hamle, sadece son hamle görünür · tahtasız bulmaca, 2 hamlede mat'],
  types:{coord:['Koordinat','Kareye dokun ya da işaretli kareyi bil'],read:['Okuma','Hangi kareye gider, neyi tehdit eder (kolayda tahta açık)'],mem:['Hafıza','Pozisyon kaybolur: taş hangi karedeydi?'],seq:['Hamle takibi','Açılış hamlelerini kafandan takip et'],famous:['Ünlü oyunlar','Klasik oyunları kafandan takip et'],puzzle:['Mat bulmacası','Matı bul: kolayda tahta açık, zorda pozisyon sadece yazıyla']},
@@ -2468,7 +2459,7 @@ const I={tr:{
  white:'Beyaz',black:'Siyah',pawns:'piyonlar',pawn:'piyon',mateIn:n=>`Beyaz oynar, ${n} hamlede mat.`,first:'İlk hamle hangisi?',sol:'Çözüm',sampleDef:'(örnek savunma)',finalPos:'Son pozisyon tahtada.'
 },en:{
  sub:'blindfold chess trainer',tabC:'Chess',tabM:'Memory',daily:'Daily workout',speed:'Speed mode',mistakes:'My mistakes',free:'Free practice',difficulty:'Difficulty',count:'Questions',start:'Start',stats:'Statistics',
- vAskQ:'Would you like spoken questions?',vAskHint:'If yes, some questions are read aloud. On those, the board and question text are hidden and only the answer options are shown.',vYes:'Yes, read them',vNo:'No',vOn:'Spoken questions on',vTag:'🔊 Spoken',vListen:'🔊 Listen to the question',vMoves:'🔊 Listen to the moves…',vReplay:'↻ Replay',quit:'← Quit',back:'← Back',streakS:'Streak',blind:'Board hidden, think in your head',finished:'Session complete',again:'Play again',menu:'Main menu',
+ vTag:'🔊 Spoken',vListen:'🔊 Listen to the question',vMoves:'🔊 Listen to the moves…',vReplay:'↻ Replay',vSwap:'⇄ Change question',quit:'← Quit',back:'← Back',streakS:'Streak',blind:'Board hidden, think in your head',finished:'Session complete',again:'Play again',menu:'Main menu',
  diffs:['Easy','Medium','Hard'],
  hints:['Fixed board side · board shown for piece moves · 3 pieces 5 s · 4 moves (list visible) · puzzles with the board, mate in 1','Queen, pawn and check questions · 4 pieces 4 s · 6 moves one by one · puzzle board shown for 10 s, then mate in 1','Board side changes every question · blocked lines, double attacks · 6 pieces 3 s · 10 moves, only the last one shown · board-free puzzles, mate in 2'],
  types:{coord:['Coordinates','Tap the square or name the highlighted one'],read:['Reading','Where can it go, what does it attack (board shown on easy)'],mem:['Memory','The position vanishes: where was the piece?'],seq:['Move tracking','Follow opening moves in your head'],famous:['Famous games','Follow classic games in your head'],puzzle:['Mate puzzles','Find the mate: board shown on easy, text only on hard']},
@@ -2645,8 +2636,6 @@ function speak(txt,done){const g=++spkGen;let fired=false;const fin=()=>{if(fire
 const stopSpeak=()=>{spkGen++;try{TTS&&speechSynthesis.cancel()}catch(e){}};
 /* sesli soru: tahtasız, sadece şıklı soru tipleri */
 const voiceable=v=>v.kind==='mc'&&!v.board&&!v.mem&&!v.peek;
-function askVoice(cb){if(!TTS)return cb(false);const m=$('#vAsk');m.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));m.classList.remove('hide');
-  const done=y=>{m.classList.add('hide');if(y)speak(t('vOn'));cb(y)};$('#vYes').onclick=()=>done(true);$('#vNo').onclick=()=>done(false);$('#vYes').focus()}
 
 /* ---------- ana ekran ---------- */
 const view_=id=>{['home','game','result','stats','mg'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id));window.scrollTo(0,0)};
@@ -2685,10 +2674,10 @@ const clearT=()=>{timers.forEach(clearTimeout);timers=[];stopSpeak()};
 function build(types,d,n,o,mix){const qs=[];for(let i=0;i<n;i++){let q=null;
   if(mix&&R()<.2){const c=DB.mist.filter(m=>types.includes(m.q.ty));if(c.length)q=JSON.parse(JSON.stringify(pick(c).q))}
   qs.push(q||gen(pick(types),d,o))}return qs}
-function begin(mode,qs,d,o,types){askVoice(voice=>{
-  S={mode,qs,d,o,types,total:qs.length,i:0,score:0,streak:0,maxStreak:0,log:[],voice,vq:{}};
-  if(voice){const el=qs.map((q,i)=>i).filter(i=>voiceable(view(qs[i])));shuffle(el).slice(0,Math.ceil(el.length*.4)).forEach(i=>S.vq[i]=1)}
-  view_('game');next()})}
+function begin(mode,qs,d,o,types){
+  S={mode,qs,d,o,types,total:qs.length,i:0,score:0,streak:0,maxStreak:0,log:[],vq:{}};
+  if(TTS){const el=qs.map((q,i)=>i).filter(i=>voiceable(view(qs[i])));shuffle(el).slice(0,Math.ceil(el.length*.4)).forEach(i=>S.vq[i]=1)}
+  view_('game');next()}
 function startFree(){const c=DB.cfg,o=pick(['w','b']);begin('free',build(c.types,c.d,c.n,o,true),c.d,o,c.types.slice())}
 function startDaily(){const k=dayKey();let h=0;for(const ch of k)h=Math.imul(h^ch.charCodeAt(0),16777619);R=mulberry(h);
   const o=pick(['w','b']),qs=TYPES.flatMap(ty=>[0,1].map(()=>gen(ty,1,o))).concat(gen('read',1,o),gen('mem',1,o),gen('coord',1,o));
@@ -2731,10 +2720,12 @@ function next(){
     later(()=>{show('#tm',false);if(v.mem.blind){show('#bw',false);show('#bl',true);$('#or').textContent=''}else drawBoard(KINGS,v.mem.o,v.mem.hl);ask()},v.mem.show);return}
   if(v.peek){pr.textContent=t('memorize',v.peek.show/1000);drawBoard(v.peek.pos,v.peek.o);runTimer(v.peek.show);
     later(()=>{show('#tm',false);show('#bw',false);show('#bl',true);$('#or').textContent='';ask()},v.peek.show);return}
-  if(v.seq&&v.voice){pr.textContent=t('vMoves');show('#bl',true);speak(seqSay(v),()=>ask());return}
+  if(v.seq&&v.voice){pr.innerHTML=`<span class="vq"><span>${t('vMoves')}</span><button class="x" id="swp">${t('vSwap')}</button></span>`;$('#swp').onclick=swapVoice;show('#bl',true);speak(seqSay(v),()=>ask());return}
   if(v.seq){pr.textContent=t('follow');playSeq(v);return}
   ask();
 }
+/* sesli soruyu atla: aynı türden yeni, yazılı bir soru getir */
+function swapVoice(){if(!S||S.locked||S.mode==='speed')return;const k=S.i-1;clearT();delete S.vq[k];S.qs[k]=gen(S.q.ty,S.d,S.o);S.i=k;next()}
 function runTimer(ms){const tm=$('#tm'),b=tm.firstElementChild;show('#tm',true);b.style.transition='none';b.style.width='100%';void b.offsetWidth;b.style.transition=`width ${ms}ms linear`;b.style.width='0%'}
 const seqSay=v=>(v.seq.title?v.seq.title+'. ':'')+v.seq.mv.map(sayMove).join(', ');
 function playSeq(v){const{mv,d,title}=v.seq,box=$('#mv');show('#mv',true);const ttl=title?`<div class="ttl">${title}</div>`:'';
@@ -2747,8 +2738,8 @@ function playSeq(v){const{mv,d,title}=v.seq,box=$('#mv');show('#mv',true);const 
     else later(()=>{show('#mv',false);show('#bl',true);ask()},500)};
   tick()}
 function ask(keepMv){const v=S.v,pr=$('#pr');
-  if(v.voice){const say=v.say||v.text;pr.innerHTML=`<span class="vq"><span>${t('vListen')}</span><button class="x" id="rep">${t('vReplay')}</button></span>`;show('#bl',true);
-    $('#rep').onclick=()=>speak(v.seq?seqSay(v)+'. '+say:say);speak(say)}
+  if(v.voice){const say=v.say||v.text;pr.innerHTML=`<span class="vq"><span>${t('vListen')}</span><button class="x" id="rep">${t('vReplay')}</button><button class="x" id="swp">${t('vSwap')}</button></span>`;show('#bl',true);
+    $('#rep').onclick=()=>speak(v.seq?seqSay(v)+'. '+say:say);$('#swp').onclick=swapVoice;speak(say)}
   else if(v.big)pr.innerHTML=`${v.text}<small>${t('tap')}</small>`;else pr.textContent=v.text;
   if(v.kind==='mc'){const el=$('#op'),n=v.opts.length;el.className='opts'+(v.cols===5||n===5?' c5':v.cols===3||n===3?' c3':'');
     el.innerHTML=v.opts.map((o,i)=>`<button class="opt" data-i="${i}" data-k="${i<9?i+1:''}"></button>`).join('');[...el.children].forEach((b,i)=>b.textContent=v.opts[i])}
