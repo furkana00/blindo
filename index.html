@@ -108,8 +108,13 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 .prompt{font-size:19px;font-weight:600;line-height:1.4;min-height:50px;margin:0 0 14px;white-space:pre-line;text-wrap:pretty}
 .prompt.big{font-family:var(--serif);font-size:76px;font-weight:400;text-align:center;line-height:1;margin:4px 0 14px;min-height:0}
 .prompt small{display:block;font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--muted);margin-top:6px}
-.bw{width:min(100%,440px);margin:0 auto 18px;padding:5px;border:1px solid var(--ink)}
-.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bw{width:min(100%,440px);margin:0 auto 14px;padding:0 5px}
+.board{outline:1px solid var(--ink);outline-offset:4px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.side{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);height:24px}
+#sdT{margin-bottom:9px}#sdB{margin-top:9px;color:var(--ink)}
+.side i{width:12px;height:12px;border:1px solid var(--ink);flex:none}.side i.w{background:#FBF8F3}.side i.b{background:#1F2120}
+.board.flip{animation:flip .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes flip{from{transform:rotate(180deg)}to{transform:none}}
 .sq{position:relative;overflow:hidden;min-height:0;cursor:pointer}
 .sq.l{background:var(--light)}.sq.d{background:var(--dark)}
 .pc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-size:calc(min(100vw - 44px,428px) * .095);line-height:1;pointer-events:none;font-family:"Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",serif}
@@ -169,7 +174,7 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 #stBody>.btn.sec{margin-bottom:40px}
 #result>.btn.sec{margin:10px 0 40px}
 #result h1,#stats h1{font-size:40px!important;margin:18px 0 14px!important}
-@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}.board.flip{animation:none}}
 </style>
 </head>
 <body>
@@ -215,7 +220,7 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
   <div class="prompt" id="pr"></div>
   <div class="timer hide" id="tm"><i></i></div>
   <div class="mv hide" id="mv"></div>
-  <div class="bw" id="bw"><div class="board" id="board"></div></div>
+  <div class="bw" id="bw"><div class="side" id="sdT"></div><div class="board" id="board"></div><div class="side" id="sdB"></div></div>
   <div class="blind hide" id="bl"><div><span>◐</span><span style="font-size:14px" data-i="blind"></span></div></div>
   <div class="opts" id="op"></div>
   <div class="fb hide" id="fb"></div>
@@ -2398,6 +2403,7 @@ function gCoord(d,o){if(d===2)o=pick(['w','b']);const sq=pick(ALL);
   const pool=uniq([N(7-f,r),N(f,7-r),...shuffle(ALL.filter(s=>dist(s,sq)===1))]).filter(s=>s!==sq&&s!==mir);
   return{g:'cName',sq,o,...mkOpts(sq,(mir!==sq?[mir]:[]).concat(shuffle(pool)).slice(0,3))}}
 const KINGS={e1:'wK',e8:'bK'};
+let START_POS=null;const startPos=()=>START_POS||(START_POS=fenPos('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'));
 const MEM=[{n:3,t:5000},{n:4,t:4000},{n:6,t:3000}];
 function gMem(d,o){
   const combos=shuffle(['w','b'].flatMap(c=>[...'QRBNP'].map(x=>c+x))).slice(0,MEM[d].n);
@@ -2451,7 +2457,7 @@ function solLine(sol){return sol.map((m,i)=>(i%2===0?(i/2+1)+'. ':'')+san(m)).jo
 function view(q){const tr=lg==='tr';
   const mc=(text,opts,explain,extra)=>Object.assign({kind:'mc',text,opts:opts.map(optL),ans:q.ans,explain},extra||{});
   switch(q.g){
-  case 'cTap':return{kind:'tap',big:true,text:q.sq,say:q.sq,target:q.sq,board:{pos:KINGS,o:q.o}};
+  case 'cTap':return{kind:'tap',big:true,text:q.sq,say:q.sq,target:q.sq,board:{pos:q.full?startPos():KINGS,o:q.o}};
   case 'cName':return mc(t('whichHl'),q.opts,'',{board:{pos:KINGS,o:q.o,hl:q.sq},markHl:q.sq});
   case 'mTap':return{kind:'tap',text:tr?`${pd(q.pos[q.sq])} hangi karedeydi?`:`Where was the ${pdl(q.pos[q.sq])}?`,target:q.sq,mem:{pos:Object.assign({},q.pos,KINGS),o:q.o,show:q.show}};
   case 'mWhat':return Object.assign(mc(tr?`${loc(q.sq)} hangi taş vardı?`:`Which piece was on ${q.sq}?`,q.opts.map(pd),''),{mem:{pos:Object.assign({},q.pos,KINGS),o:q.o,show:q.show,hl:q.sq},markHl:q.sq});
@@ -2549,7 +2555,13 @@ function startSpeed(){const o=pick(['w','b']);S={mode:'speed',qs:[],d:0,o,types:
   next();S.iv=setInterval(tick,250);tick()}
 $('#go').onclick=startFree;$('#qDaily').onclick=startDaily;$('#qMist').onclick=startMist;$('#qSpeed').onclick=startSpeed;
 
+let lastO=null;
 function drawBoard(pos,o,hl){
+  const bd=$('#board'),bw=$('#bw');bw.dataset.o=o;
+  $('#sdT').innerHTML=`<i class="${o==='w'?'b':'w'}"></i>${o==='w'?t('black'):t('white')}`;
+  $('#sdB').innerHTML=`<i class="${o}"></i>${o==='w'?t('white'):t('black')}`;
+  if(lastO&&lastO!==o&&S&&S.mode==='speed'){bd.classList.remove('flip');void bd.offsetWidth;bd.classList.add('flip')}
+  lastO=o;
   const rows=o==='w'?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],files=o==='w'?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];
   const G={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
   $('#board').innerHTML=rows.map(r=>files.map(f=>{const s=N(f,r),p=pos[s];
@@ -2560,7 +2572,7 @@ function bar(){if(S.mode!=='speed'){$('#pg').textContent=`${S.i}/${S.total}`;$('
 function show(id,v){$(id).classList.toggle('hide',!v)}
 function next(){
   clearT();
-  if(S.mode==='speed'){if(Date.now()>=S.end)return finish();S.q={g:'cTap',ty:'coord',sq:pick(ALL),o:S.o};S.i++}
+  if(S.mode==='speed'){if(Date.now()>=S.end)return finish();S.o=Math.random()<.5?'w':'b';S.q={g:'cTap',ty:'coord',sq:pick(ALL),o:S.o,...(Math.random()<.35?{full:1}:{})};S.i++}
   else{if(S.i>=S.total)return finish();S.q=S.qs[S.i];S.i++}
   S.locked=false;S.accept=false;const q=S.q,v=S.v=view(q);bar();
   if(S.mode!=='speed'&&S.vq[S.i-1])v.voice=true;
