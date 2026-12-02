@@ -10,6 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Blindo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dmserif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plexmono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -44,24 +47,14 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.
 .hide{display:none!important}
 /* gezinme çubuğu */
 .hd{display:flex;align-items:center;gap:10px;padding:4px 0 12px;border-bottom:1px solid var(--ink)}
-.mark{width:22px;height:22px;flex:none;color:var(--ink)}
-.mark .cu{fill:var(--copper)}
-.brand{font-family:var(--serif);font-size:22px;line-height:1;letter-spacing:.01em}
+.logo{width:48px;height:48px;flex:none;display:block}
+.brand{font-family:var(--serif);font-size:30px;line-height:1;letter-spacing:.01em}
+.tagline{color:var(--muted);font-size:13.5px;margin-top:3px}
 .lang{margin-left:auto;display:flex;border:1px solid var(--line)}
 .lang button{border:0;background:none;color:var(--muted);font:500 13px var(--mono);letter-spacing:.06em;min-width:44px;min-height:36px;cursor:pointer}
 .lang button.on{background:var(--ink);color:var(--bg)}
-/* hero */
-.hero{position:relative;min-height:292px;margin:0 -16px 8px 0}
-.hero-b{position:absolute;top:22px;right:0;width:62%;max-width:280px;display:block}
-.hero-b .l{fill:var(--light)}.hero-b .d{fill:var(--dark)}
-.hero-b .g,.hero-b .fr{fill:none;stroke:var(--ink);stroke-width:.35}
-.hero-b .cu{fill:var(--copper)}
-.hero-t{position:absolute;left:0;bottom:0;background:var(--bg);padding:14px 14px 6px 0;max-width:64%}
-.kicker{font:500 12px var(--mono);letter-spacing:.14em;color:var(--gold);margin:0 0 6px}
-.tagline{font-family:var(--serif);font-size:clamp(40px,12vw,54px);line-height:.98;letter-spacing:-.015em;text-wrap:balance}
-.tagline::after{content:"";display:block;width:56px;height:2px;background:var(--copper);margin-top:14px}
 /* hızlı modlar: numaralı liste */
-.quick{display:grid;grid-template-columns:1fr;margin:18px 0 28px;border-top:1px solid var(--ink);counter-reset:q}
+.quick{display:grid;grid-template-columns:1fr;margin:4px 0 28px;counter-reset:q}
 .qc{counter-increment:q;position:relative;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:14px 32px 14px 44px;text-align:left;cursor:pointer;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:0}
 .qc::before{content:"0" counter(q);position:absolute;left:0;top:16px;font:500 13px var(--mono);color:var(--gold);letter-spacing:.04em}
 .qc::after{content:"→";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--muted)}
@@ -127,6 +120,7 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 .sq.ok::after{background:rgba(36,67,74,.85)}.sq.no::after{background:rgba(165,64,43,.85)}
 .timer{height:3px;background:var(--line);overflow:hidden;margin:0 auto 12px;width:min(100%,440px)}
 .timer i{display:block;height:100%;background:var(--copper);width:100%}
+.timer.hide{display:block!important;visibility:hidden}
 .blind{width:min(100%,440px);margin:0 auto 18px;min-height:120px;border:1px solid var(--ink);display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:12px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M0 12L12 0' stroke='%23888' stroke-opacity='.35' stroke-width='.8'/%3E%3C/svg%3E")}
 .blind>div{background:var(--bg);padding:10px 14px;border:1px solid var(--line)}
 .blind span{font-size:28px;display:block;line-height:1;margin-bottom:6px}.blind span:first-child{color:var(--copper)}
@@ -183,15 +177,10 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 
 <section id="home">
   <header class="hd">
-    <svg class="mark" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="currentColor"/><rect class="cu" x="11" y="11" width="10" height="10"/><rect x=".5" y=".5" width="21" height="21" fill="none" stroke="currentColor"/></svg>
-    <div class="brand">Blindo</div>
+    <img class="logo" src="icon-192.png" width="48" height="48" alt="">
+    <div><div class="brand">Blindo</div><div class="tagline" data-i="sub"></div></div>
     <div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
   </header>
-
-  <div class="hero">
-    <svg class="hero-b" viewBox="0 0 80 80" aria-hidden="true"><rect x="0" y="0" width="10" height="10" class="l"/><rect x="10" y="0" width="10" height="10" class="d"/><rect x="20" y="0" width="10" height="10" class="l"/><rect x="30" y="0" width="10" height="10" class="d"/><rect x="0" y="10" width="10" height="10" class="d"/><rect x="10" y="10" width="10" height="10" class="l"/><rect x="20" y="10" width="10" height="10" class="d"/><rect x="30" y="10" width="10" height="10" class="l"/><rect x="0" y="20" width="10" height="10" class="l"/><rect x="10" y="20" width="10" height="10" class="d"/><rect x="20" y="20" width="10" height="10" class="l"/><rect x="30" y="20" width="10" height="10" class="d"/><rect x="0" y="30" width="10" height="10" class="d"/><rect x="10" y="30" width="10" height="10" class="l"/><rect x="20" y="30" width="10" height="10" class="d"/><rect x="30" y="30" width="10" height="10" class="l"/><rect x="0" y="40" width="10" height="10" class="l"/><rect x="10" y="40" width="10" height="10" class="d"/><rect x="20" y="40" width="10" height="10" class="l"/><rect x="30" y="40" width="10" height="10" class="d"/><rect x="0" y="50" width="10" height="10" class="d"/><rect x="10" y="50" width="10" height="10" class="l"/><rect x="20" y="50" width="10" height="10" class="d"/><rect x="30" y="50" width="10" height="10" class="l"/><rect x="0" y="60" width="10" height="10" class="l"/><rect x="10" y="60" width="10" height="10" class="d"/><rect x="20" y="60" width="10" height="10" class="l"/><rect x="30" y="60" width="10" height="10" class="d"/><rect x="0" y="70" width="10" height="10" class="d"/><rect x="10" y="70" width="10" height="10" class="l"/><rect x="20" y="70" width="10" height="10" class="d"/><rect x="30" y="70" width="10" height="10" class="l"/><path class="g" d="M40 0V80M50 0V80M60 0V80M70 0V80M80 0V80M40 0H80M40 10H80M40 20H80M40 30H80M40 40H80M40 50H80M40 60H80M40 70H80M40 80H80"/><rect x="40" y="40" width="10" height="10" class="cu"/><rect x=".25" y=".25" width="79.5" height="79.5" class="fr"/></svg>
-    <div class="hero-t"><p class="kicker">a–h · 1–8</p><div class="tagline" data-i="sub"></div></div>
-  </div>
 
   <div class="quick">
     <button class="qc" id="qDaily"><span class="ic">◆</span><b data-i="daily"></b><small id="qDailyS"></small></button>
