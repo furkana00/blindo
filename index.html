@@ -3,66 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Körleme Antrenörü</title>
+<title>Blindo</title>
 <meta name="theme-color" content="#14201a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Körleme">
+<meta name="apple-mobile-web-app-title" content="Blindo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-/* VOICE: sakin, odaklı bir antrenman salonu — dikkat dağıtmayan
+/* VOICE: sakin, odaklı bir antrenman salonu
    IDEA: kulüp masasındaki tahta ve skor kâğıdı
-   PICTURE: tahtanın kendisi; okuma sorularında tahtanın yerinde boş bir "kapalı göz" alanı
-   COLOUR and TYPE: ceviz/akçaağaç kareler, koyu yeşil keçe zemin, altın vurgu; Rubik
-   LAYOUT: tek sütun, telefona göre; üstte skor, ortada tahta, altta seçenekler */
+   PICTURE: tahtanın kendisi; tahtasız sorularda kapalı göz alanı
+   COLOUR and TYPE: koyu yeşil keçe, akçaağaç/ceviz kareler, altın vurgu; sistem yazı tipi
+   LAYOUT: tek sütun, telefon öncelikli */
 :root{color-scheme:light dark;
 --bg:light-dark(#eef0ea,#14201a);--panel:light-dark(#ffffff,#1d2c24);--panel2:light-dark(#f4f5f1,#243529);
 --ink:light-dark(#18231d,#e9eee9);--muted:light-dark(#5d6b62,#9fb0a5);--line:light-dark(#d9ddd5,#2f4437);
---acc:#2f7d4f;--accInk:#fff;--gold:#d9a531;--bad:#c4402f;--light:#efd9b4;--dark:#b0835a}
+--acc:#2f7d4f;--gold:#d9a531;--bad:#c4402f;--light:#efd9b4;--dark:#b0835a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.app{max-width:500px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 40px;min-height:100vh}
-h1{font-size:32px;line-height:1.05;font-weight:800;margin:6px 0 6px;text-wrap:balance}
-.sub{color:var(--muted);margin:0 0 20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.card h2{font-size:14px;font-weight:500;color:var(--muted);margin:0 0 10px}
-.tog{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;margin-bottom:8px;cursor:pointer;min-height:44px}
-.tog:last-child{margin-bottom:0}
-.tog .bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);display:grid;place-items:center;font-size:15px;color:transparent}
-.tog.on{border-color:var(--acc)}.tog.on .bx{background:var(--acc);border-color:var(--acc);color:#fff}
-.tog b{display:block;font-weight:500}.tog small{color:var(--muted);font-size:13px;line-height:1.35;display:block}
-.seg{display:flex;gap:6px}
-.seg button{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:500 15px Rubik,sans-serif;cursor:pointer}
-.seg button.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
-.hint{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.4}
-.btn{display:block;width:100%;min-height:52px;font:700 17px Rubik,sans-serif;border:0;border-radius:12px;background:var(--acc);color:var(--accInk);cursor:pointer}
-.btn:disabled{opacity:.4}.btn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.best{text-align:center;color:var(--muted);font-size:14px;margin:10px 0 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button{font-family:inherit}
+.app{max-width:500px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px;min-height:100vh}
 .hide{display:none!important}
-/* game */
+.hd{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+.logo{width:56px;height:56px;border-radius:14px;flex:none}
+.brand{font-size:30px;font-weight:800;line-height:1;letter-spacing:-.01em}
+.tagline{color:var(--muted);font-size:14px}
+.lang{margin-left:auto;display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.lang button{border:0;background:none;color:var(--muted);font-weight:700;font-size:14px;min-width:42px;min-height:36px;border-radius:8px;cursor:pointer}
+.lang button.on{background:var(--acc);color:#fff}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.qc{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:12px 10px;text-align:left;cursor:pointer;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.qc b{font-size:15px;line-height:1.2}.qc small{color:var(--muted);font-size:12.5px;line-height:1.3}
+.qc .ic{font-size:20px;line-height:1;color:var(--gold)}
+.qc.done{border-color:var(--acc)}.qc:disabled{opacity:.45}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 10px}
+.card h3{font-size:13px;font-weight:500;color:var(--muted);margin:14px 0 8px}
+.tog{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px;border-radius:10px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);margin-bottom:6px;cursor:pointer;min-height:44px}
+.tog .bx{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--muted);display:grid;place-items:center;font-size:14px;color:transparent}
+.tog.on{border-color:var(--acc)}.tog.on .bx{background:var(--acc);border-color:var(--acc);color:#fff}
+.tog b{display:block;font-weight:600;font-size:15px;line-height:1.25}.tog small{color:var(--muted);font-size:12.5px;line-height:1.3;display:block}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.4}
+.btn{display:block;width:100%;min-height:52px;font-weight:700;font-size:17px;border:0;border-radius:12px;background:var(--acc);color:#fff;cursor:pointer;margin-top:14px}
+.btn:disabled{opacity:.4}.btn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2 .btn{margin-top:0;font-size:15px;min-height:48px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.best{text-align:center;color:var(--muted);font-size:13.5px;margin:10px 0 0}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.x{border:0;background:var(--panel2);color:var(--ink);border-radius:10px;min-width:44px;min-height:40px;font:500 15px Rubik,sans-serif;cursor:pointer;padding:0 12px}
-.stat{margin-left:auto;display:flex;gap:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.x{border:0;background:var(--panel2);color:var(--ink);border-radius:10px;min-width:44px;min-height:40px;font-weight:600;font-size:15px;cursor:pointer;padding:0 12px}
+.stat{margin-left:auto;display:flex;gap:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat .st{color:var(--gold)}
 .prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
 .prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
 .tag{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-bottom:6px}
-.tag .or{font-weight:500;color:var(--ink);white-space:nowrap}
-.prompt{font-size:19px;font-weight:500;line-height:1.35;min-height:52px;margin:0 0 12px;text-wrap:balance}
+.tag .or{font-weight:600;color:var(--ink);white-space:nowrap}
+.prompt{font-size:18px;font-weight:600;line-height:1.4;min-height:50px;margin:0 0 12px;white-space:pre-line;text-wrap:pretty}
 .prompt.big{font-size:52px;font-weight:800;text-align:center;line-height:1;margin:4px 0 12px;min-height:0}
 .prompt small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:4px}
-.bw{position:relative;width:min(100%,440px);margin:0 auto 14px}
+.bw{width:min(100%,440px);margin:0 auto 14px}
 .board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 6px 20px #0003;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .sq{position:relative;overflow:hidden;min-height:0;cursor:pointer}
 .sq.l{background:var(--light)}.sq.d{background:var(--dark)}
-.sq .cf,.sq .cr{position:absolute;font-size:11px;font-weight:700;line-height:1;z-index:2}
-.sq .cf{right:3px;bottom:2px}.sq .cr{left:3px;top:3px}
-.sq.l .cf,.sq.l .cr{color:var(--dark)}.sq.d .cf,.sq.d .cr{color:var(--light)}
 .pc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-size:calc(min(100vw - 32px,440px) * .095);line-height:1;pointer-events:none;font-family:"Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",serif}
 .pc.w{color:#fff;text-shadow:1px 0 0 #222,-1px 0 0 #222,0 1px 0 #222,0 -1px 0 #222,1px 1px 0 #222,-1px -1px 0 #222,1px -1px 0 #222,-1px 1px 0 #222}
 .pc.b{color:#1b1b1b;text-shadow:0 0 2px #fff6}
@@ -71,21 +79,42 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sq.ok::after{background:rgba(47,125,79,.8)}.sq.no::after{background:rgba(196,64,47,.8)}
 .timer{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:0 auto 10px;width:min(100%,440px)}
 .timer i{display:block;height:100%;background:var(--gold);width:100%}
-.blind{width:min(100%,440px);margin:0 auto 14px;aspect-ratio:2.4;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:10px;background:repeating-linear-gradient(45deg,transparent 0 14px,color-mix(in srgb,var(--line) 35%,transparent) 14px 28px)}
-.blind span{font-size:34px;display:block;line-height:1;margin-bottom:4px}
+.blind{width:min(100%,440px);margin:0 auto 14px;min-height:110px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:10px;background:repeating-linear-gradient(45deg,transparent 0 14px,color-mix(in srgb,var(--line) 35%,transparent) 14px 28px)}
+.blind span{font-size:30px;display:block;line-height:1;margin-bottom:4px}
+.mv{width:min(100%,440px);margin:0 auto 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:110px}
+.mv .ttl{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.mv .list{font-size:19px;line-height:1.7;font-weight:500;word-spacing:2px}
+.mv .list .new{background:var(--gold);color:#241a00;border-radius:5px;padding:0 4px}
+.mv .one{font-size:44px;font-weight:800;text-align:center;line-height:1.2;padding:8px 0}
+.mv .one small{display:block;font-size:14px;color:var(--muted);font-weight:500}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.opts.c5{grid-template-columns:repeat(5,1fr)}
-.opt{min-height:54px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:500 18px Rubik,sans-serif;cursor:pointer;padding:6px}
+.opts.c3{grid-template-columns:repeat(3,1fr)}.opts.c5{grid-template-columns:repeat(5,1fr)}
+.opt{min-height:54px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:17px;cursor:pointer;padding:6px}
 .opt.ok{background:var(--acc);border-color:var(--acc);color:#fff}.opt.no{background:var(--bad);border-color:var(--bad);color:#fff}
 .fb{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:15px;line-height:1.45}
 .fb b{display:block;font-size:17px;margin-bottom:2px}.fb.ok b{color:var(--acc)}.fb.no b{color:var(--bad)}
 .fb .btn{margin-top:10px;min-height:46px}
-/* result */
 .score{font-size:64px;font-weight:800;line-height:1;margin:10px 0 4px;font-variant-numeric:tabular-nums}
-.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.row:last-child{border-bottom:0}.row span:last-child{font-weight:500;white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.row:last-child{border-bottom:0}.row span:last-child{font-weight:600;white-space:nowrap}
 .rec{display:inline-block;background:var(--gold);color:#241a00;border-radius:8px;padding:3px 10px;font-weight:700;font-size:14px}
 .gap{height:10px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi{background:var(--panel2);border-radius:10px;padding:10px}.kpi b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.kpi small{color:var(--muted);font-size:12.5px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:110px;border-bottom:1px solid var(--line)}
+.bars i{flex:1;background:var(--acc);border-radius:2px 2px 0 0;min-height:2px}
+.bars i.z{background:var(--line)}
+.bl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.tb{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}.tb i{display:block;height:100%;background:var(--acc)}
+.trow{padding:8px 0;border-bottom:1px solid var(--line)}.trow:last-child{border:0}
+.trow .h{display:flex;justify-content:space-between;font-size:14.5px}.trow .h span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+.heats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.heat{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:4px;overflow:hidden}
+.heat div{position:relative;cursor:pointer}.heat div.l{background:var(--light)}.heat div.d{background:var(--dark)}
+.heat div span{position:absolute;inset:0}
+.heat div.sel{outline:2px solid var(--ink);outline-offset:-2px}
+.hcap{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.hinfo{font-size:14px;margin-top:8px;min-height:21px;text-align:center}
 @media (prefers-reduced-motion:reduce){.prog i{transition:none}}
 </style>
 </head>
@@ -93,82 +122,2088 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <div class="app">
 
 <section id="home">
-  <h1>Körleme Antrenörü</h1>
-  <p class="sub">Tahtayı kafanda tutmayı öğren: koordinatlar, tahtasız okuma ve pozisyon hafızası.</p>
+  <header class="hd">
+    <img class="logo" src="data:image/png;base64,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" alt="">
+    <div><div class="brand">Blindo</div><div class="tagline" data-i="sub"></div></div>
+    <div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
+  </header>
 
-  <div class="card">
-    <h2>Egzersizler (birden fazla seçersen karışık gelir)</h2>
-    <button class="tog" data-t="coord"><span class="bx">✓</span><span><b>Koordinat</b><small>Tahta beyaz ya da siyah tarafından, rastgele. Yönü şahlardan anla: beyaz şah hep e1'de, siyah şah hep e8'de. Kareye dokun veya işaretli karenin adını bul.</small></span></button>
-    <button class="tog" data-t="read"><span class="bx">✓</span><span><b>Okuma</b><small>Tahta yok. "b5'teki at hangisine gidebilir?" tarzı sorular.</small></span></button>
-    <button class="tog" data-t="mem"><span class="bx">✓</span><span><b>Hafıza</b><small>Pozisyon kısa süre görünür, sonra kaybolur: "At hangi karedeydi?"</small></span></button>
+  <div class="quick">
+    <button class="qc" id="qDaily"><span class="ic">◆</span><b data-i="daily"></b><small id="qDailyS"></small></button>
+    <button class="qc" id="qSpeed"><span class="ic">◷</span><b data-i="speed"></b><small id="qSpeedS"></small></button>
+    <button class="qc" id="qMist"><span class="ic">↺</span><b data-i="mistakes"></b><small id="qMistS"></small></button>
   </div>
 
   <div class="card">
-    <h2>Zorluk</h2>
-    <div class="seg" id="diff"><button data-v="0">Kolay</button><button data-v="1">Orta</button><button data-v="2">Zor</button></div>
+    <h2 data-i="free"></h2>
+    <div id="togs"></div>
+    <h3 data-i="difficulty"></h3>
+    <div class="seg" id="diff"><button data-v="0"></button><button data-v="1"></button><button data-v="2"></button></div>
     <p class="hint" id="diffHint"></p>
-  </div>
-
-  <div class="card">
-    <h2>Soru sayısı</h2>
+    <h3 data-i="count"></h3>
     <div class="seg" id="cnt"><button data-v="10">10</button><button data-v="20">20</button><button data-v="30">30</button></div>
+    <button class="btn" id="go" data-i="start"></button>
+    <p class="best" id="best"></p>
   </div>
 
-  <button class="btn" id="go">Başla</button>
-  <p class="best" id="best"></p>
+  <div class="row2">
+    <button class="btn sec" id="toStats" data-i="stats"></button>
+    <button class="btn sec" id="voiceBtn"></button>
+  </div>
 </section>
 
 <section id="game" class="hide">
   <div class="top">
-    <button class="x" id="quit">← Çık</button>
-    <div class="stat"><span id="pg">1/20</span><span>✓ <span id="sc">0</span></span><span class="st">Seri <span id="sk">0</span></span></div>
+    <button class="x" id="quit"></button>
+    <div class="stat"><span id="pg"></span><span>✓ <span id="sc">0</span></span><span class="st"><span data-i="streakS"></span> <span id="sk">0</span></span></div>
   </div>
   <div class="prog"><i id="pb"></i></div>
   <div class="tag"><span id="tg"></span><span class="or" id="or"></span></div>
   <div class="prompt" id="pr"></div>
   <div class="timer hide" id="tm"><i></i></div>
+  <div class="mv hide" id="mv"></div>
   <div class="bw" id="bw"><div class="board" id="board"></div></div>
-  <div class="blind hide" id="bl"><div><span>◐</span>Tahta kapalı, kafandan düşün</div></div>
+  <div class="blind hide" id="bl"><div><span>◐</span><span style="font-size:14px" data-i="blind"></span></div></div>
   <div class="opts" id="op"></div>
   <div class="fb hide" id="fb"></div>
 </section>
 
 <section id="result" class="hide">
-  <h1>Antrenman bitti</h1>
+  <h1 style="font-size:30px;margin:8px 0 12px" data-i="finished"></h1>
   <div class="card" style="text-align:center">
     <div class="score" id="rs"></div>
     <div id="ra" style="color:var(--muted)"></div>
     <div id="rr" style="margin-top:8px"></div>
   </div>
   <div class="card" id="rb"></div>
-  <button class="btn" id="again">Tekrar oyna</button>
-  <div class="gap"></div>
-  <button class="btn sec" id="menu">Ana menü</button>
+  <button class="btn" id="again" data-i="again"></button>
+  <button class="btn sec" id="menu" data-i="menu"></button>
+</section>
+
+<section id="stats" class="hide">
+  <div class="top"><button class="x" id="stBack"></button></div>
+  <h1 style="font-size:30px;margin:4px 0 12px" data-i="stats"></h1>
+  <div id="stBody"></div>
 </section>
 
 </div>
 <script>
 {
+const Chess=(function(){/*
+ * Copyright (c) 2022, Jeff Hlywa (jhlywa@gmail.com)
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are met:
+ *
+ * 1. Redistributions of source code must retain the above copyright notice,
+ *    this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright notice,
+ *    this list of conditions and the following disclaimer in the documentation
+ *    and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ *
+ *----------------------------------------------------------------------------*/
+
+const SYMBOLS = 'pnbrqkPNBRQK'
+
+const DEFAULT_POSITION =
+  'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+
+const TERMINATION_MARKERS = ['1-0', '0-1', '1/2-1/2', '*']
+
+const PAWN_OFFSETS = {
+  b: [16, 32, 17, 15],
+  w: [-16, -32, -17, -15],
+}
+
+const PIECE_OFFSETS = {
+  n: [-18, -33, -31, -14, 18, 33, 31, 14],
+  b: [-17, -15, 17, 15],
+  r: [-16, 1, 16, -1],
+  q: [-17, -16, -15, 1, 17, 16, 15, -1],
+  k: [-17, -16, -15, 1, 17, 16, 15, -1],
+}
+
+// prettier-ignore
+const ATTACKS = [
+  20, 0, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0, 0,20, 0,
+   0,20, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0,20, 0, 0,
+   0, 0,20, 0, 0, 0, 0, 24,  0, 0, 0, 0,20, 0, 0, 0,
+   0, 0, 0,20, 0, 0, 0, 24,  0, 0, 0,20, 0, 0, 0, 0,
+   0, 0, 0, 0,20, 0, 0, 24,  0, 0,20, 0, 0, 0, 0, 0,
+   0, 0, 0, 0, 0,20, 2, 24,  2,20, 0, 0, 0, 0, 0, 0,
+   0, 0, 0, 0, 0, 2,53, 56, 53, 2, 0, 0, 0, 0, 0, 0,
+  24,24,24,24,24,24,56,  0, 56,24,24,24,24,24,24, 0,
+   0, 0, 0, 0, 0, 2,53, 56, 53, 2, 0, 0, 0, 0, 0, 0,
+   0, 0, 0, 0, 0,20, 2, 24,  2,20, 0, 0, 0, 0, 0, 0,
+   0, 0, 0, 0,20, 0, 0, 24,  0, 0,20, 0, 0, 0, 0, 0,
+   0, 0, 0,20, 0, 0, 0, 24,  0, 0, 0,20, 0, 0, 0, 0,
+   0, 0,20, 0, 0, 0, 0, 24,  0, 0, 0, 0,20, 0, 0, 0,
+   0,20, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0,20, 0, 0,
+  20, 0, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0, 0,20
+];
+
+// prettier-ignore
+const RAYS = [
+   17,  0,  0,  0,  0,  0,  0, 16,  0,  0,  0,  0,  0,  0, 15, 0,
+    0, 17,  0,  0,  0,  0,  0, 16,  0,  0,  0,  0,  0, 15,  0, 0,
+    0,  0, 17,  0,  0,  0,  0, 16,  0,  0,  0,  0, 15,  0,  0, 0,
+    0,  0,  0, 17,  0,  0,  0, 16,  0,  0,  0, 15,  0,  0,  0, 0,
+    0,  0,  0,  0, 17,  0,  0, 16,  0,  0, 15,  0,  0,  0,  0, 0,
+    0,  0,  0,  0,  0, 17,  0, 16,  0, 15,  0,  0,  0,  0,  0, 0,
+    0,  0,  0,  0,  0,  0, 17, 16, 15,  0,  0,  0,  0,  0,  0, 0,
+    1,  1,  1,  1,  1,  1,  1,  0, -1, -1,  -1,-1, -1, -1, -1, 0,
+    0,  0,  0,  0,  0,  0,-15,-16,-17,  0,  0,  0,  0,  0,  0, 0,
+    0,  0,  0,  0,  0,-15,  0,-16,  0,-17,  0,  0,  0,  0,  0, 0,
+    0,  0,  0,  0,-15,  0,  0,-16,  0,  0,-17,  0,  0,  0,  0, 0,
+    0,  0,  0,-15,  0,  0,  0,-16,  0,  0,  0,-17,  0,  0,  0, 0,
+    0,  0,-15,  0,  0,  0,  0,-16,  0,  0,  0,  0,-17,  0,  0, 0,
+    0,-15,  0,  0,  0,  0,  0,-16,  0,  0,  0,  0,  0,-17,  0, 0,
+  -15,  0,  0,  0,  0,  0,  0,-16,  0,  0,  0,  0,  0,  0,-17
+];
+
+const SHIFTS = { p: 0, n: 1, b: 2, r: 3, q: 4, k: 5 }
+
+const BITS = {
+  NORMAL: 1,
+  CAPTURE: 2,
+  BIG_PAWN: 4,
+  EP_CAPTURE: 8,
+  PROMOTION: 16,
+  KSIDE_CASTLE: 32,
+  QSIDE_CASTLE: 64,
+}
+
+const RANK_1 = 7
+const RANK_2 = 6
+const RANK_3 = 5
+const RANK_4 = 4
+const RANK_5 = 3
+const RANK_6 = 2
+const RANK_7 = 1
+const RANK_8 = 0
+
+// prettier-ignore
+const SQUARE_MAP = {
+  a8:   0, b8:   1, c8:   2, d8:   3, e8:   4, f8:   5, g8:   6, h8:   7,
+  a7:  16, b7:  17, c7:  18, d7:  19, e7:  20, f7:  21, g7:  22, h7:  23,
+  a6:  32, b6:  33, c6:  34, d6:  35, e6:  36, f6:  37, g6:  38, h6:  39,
+  a5:  48, b5:  49, c5:  50, d5:  51, e5:  52, f5:  53, g5:  54, h5:  55,
+  a4:  64, b4:  65, c4:  66, d4:  67, e4:  68, f4:  69, g4:  70, h4:  71,
+  a3:  80, b3:  81, c3:  82, d3:  83, e3:  84, f3:  85, g3:  86, h3:  87,
+  a2:  96, b2:  97, c2:  98, d2:  99, e2: 100, f2: 101, g2: 102, h2: 103,
+  a1: 112, b1: 113, c1: 114, d1: 115, e1: 116, f1: 117, g1: 118, h1: 119
+};
+
+const ROOKS = {
+  w: [
+    { square: SQUARE_MAP.a1, flag: BITS.QSIDE_CASTLE },
+    { square: SQUARE_MAP.h1, flag: BITS.KSIDE_CASTLE },
+  ],
+  b: [
+    { square: SQUARE_MAP.a8, flag: BITS.QSIDE_CASTLE },
+    { square: SQUARE_MAP.h8, flag: BITS.KSIDE_CASTLE },
+  ],
+}
+
+const PARSER_STRICT = 0
+const PARSER_SLOPPY = 1
+
+/* this function is used to uniquely identify ambiguous moves */
+function get_disambiguator(move, moves) {
+  var from = move.from
+  var to = move.to
+  var piece = move.piece
+
+  var ambiguities = 0
+  var same_rank = 0
+  var same_file = 0
+
+  for (var i = 0, len = moves.length; i < len; i++) {
+    var ambig_from = moves[i].from
+    var ambig_to = moves[i].to
+    var ambig_piece = moves[i].piece
+
+    /* if a move of the same piece type ends on the same to square, we'll
+     * need to add a disambiguator to the algebraic notation
+     */
+    if (piece === ambig_piece && from !== ambig_from && to === ambig_to) {
+      ambiguities++
+
+      if (rank(from) === rank(ambig_from)) {
+        same_rank++
+      }
+
+      if (file(from) === file(ambig_from)) {
+        same_file++
+      }
+    }
+  }
+
+  if (ambiguities > 0) {
+    /* if there exists a similar moving piece on the same rank and file as
+     * the move in question, use the square as the disambiguator
+     */
+    if (same_rank > 0 && same_file > 0) {
+      return algebraic(from)
+    } else if (same_file > 0) {
+      /* if the moving piece rests on the same file, use the rank symbol as the
+       * disambiguator
+       */
+      return algebraic(from).charAt(1)
+    } else {
+      /* else use the file symbol */
+      return algebraic(from).charAt(0)
+    }
+  }
+
+  return ''
+}
+
+function infer_piece_type(san) {
+  var piece_type = san.charAt(0)
+  if (piece_type >= 'a' && piece_type <= 'h') {
+    var matches = san.match(/[a-h]\d.*[a-h]\d/)
+    if (matches) {
+      return undefined
+    }
+    return PAWN
+  }
+  piece_type = piece_type.toLowerCase()
+  if (piece_type === 'o') {
+    return KING
+  }
+  return piece_type
+}
+
+// parses all of the decorators out of a SAN string
+function stripped_san(move) {
+  return move.replace(/=/, '').replace(/[+#]?[?!]*$/, '')
+}
+
+/*****************************************************************************
+ * UTILITY FUNCTIONS
+ ****************************************************************************/
+function rank(i) {
+  return i >> 4
+}
+
+function file(i) {
+  return i & 15
+}
+
+function algebraic(i) {
+  var f = file(i),
+    r = rank(i)
+  return 'abcdefgh'.substring(f, f + 1) + '87654321'.substring(r, r + 1)
+}
+
+function swap_color(c) {
+  return c === WHITE ? BLACK : WHITE
+}
+
+function is_digit(c) {
+  return '0123456789'.indexOf(c) !== -1
+}
+
+function clone(obj) {
+  var dupe = obj instanceof Array ? [] : {}
+
+  for (var property in obj) {
+    if (typeof property === 'object') {
+      dupe[property] = clone(obj[property])
+    } else {
+      dupe[property] = obj[property]
+    }
+  }
+
+  return dupe
+}
+
+function trim(str) {
+  return str.replace(/^\s+|\s+$/g, '')
+}
+
+/***************************************************************************
+ * PUBLIC CONSTANTS
+ **************************************************************************/
+
+const BLACK = 'b'
+const WHITE = 'w'
+
+const EMPTY = -1
+
+const PAWN = 'p'
+const KNIGHT = 'n'
+const BISHOP = 'b'
+const ROOK = 'r'
+const QUEEN = 'q'
+const KING = 'k'
+
+const SQUARES = (function () {
+  /* from the ECMA-262 spec (section 12.6.4):
+   * "The mechanics of enumerating the properties ... is
+   * implementation dependent"
+   * so: for (var sq in SQUARES) { keys.push(sq); } might not be
+   * ordered correctly
+   */
+  var keys = []
+  for (var i = SQUARE_MAP.a8; i <= SQUARE_MAP.h1; i++) {
+    if (i & 0x88) {
+      i += 7
+      continue
+    }
+    keys.push(algebraic(i))
+  }
+  return keys
+})()
+
+const FLAGS = {
+  NORMAL: 'n',
+  CAPTURE: 'c',
+  BIG_PAWN: 'b',
+  EP_CAPTURE: 'e',
+  PROMOTION: 'p',
+  KSIDE_CASTLE: 'k',
+  QSIDE_CASTLE: 'q',
+}
+
+const Chess = function (fen) {
+  var board = new Array(128)
+  var kings = { w: EMPTY, b: EMPTY }
+  var turn = WHITE
+  var castling = { w: 0, b: 0 }
+  var ep_square = EMPTY
+  var half_moves = 0
+  var move_number = 1
+  var history = []
+  var header = {}
+  var comments = {}
+
+  /* if the user passes in a fen string, load it, else default to
+   * starting position
+   */
+  if (typeof fen === 'undefined') {
+    load(DEFAULT_POSITION)
+  } else {
+    load(fen)
+  }
+
+  function clear(keep_headers) {
+    if (typeof keep_headers === 'undefined') {
+      keep_headers = false
+    }
+
+    board = new Array(128)
+    kings = { w: EMPTY, b: EMPTY }
+    turn = WHITE
+    castling = { w: 0, b: 0 }
+    ep_square = EMPTY
+    half_moves = 0
+    move_number = 1
+    history = []
+    if (!keep_headers) header = {}
+    comments = {}
+    update_setup(generate_fen())
+  }
+
+  function prune_comments() {
+    var reversed_history = []
+    var current_comments = {}
+    var copy_comment = function (fen) {
+      if (fen in comments) {
+        current_comments[fen] = comments[fen]
+      }
+    }
+    while (history.length > 0) {
+      reversed_history.push(undo_move())
+    }
+    copy_comment(generate_fen())
+    while (reversed_history.length > 0) {
+      make_move(reversed_history.pop())
+      copy_comment(generate_fen())
+    }
+    comments = current_comments
+  }
+
+  function reset() {
+    load(DEFAULT_POSITION)
+  }
+
+  function load(fen, keep_headers) {
+    if (typeof keep_headers === 'undefined') {
+      keep_headers = false
+    }
+
+    var tokens = fen.split(/\s+/)
+    var position = tokens[0]
+    var square = 0
+
+    if (!validate_fen(fen).valid) {
+      return false
+    }
+
+    clear(keep_headers)
+
+    for (var i = 0; i < position.length; i++) {
+      var piece = position.charAt(i)
+
+      if (piece === '/') {
+        square += 8
+      } else if (is_digit(piece)) {
+        square += parseInt(piece, 10)
+      } else {
+        var color = piece < 'a' ? WHITE : BLACK
+        put({ type: piece.toLowerCase(), color: color }, algebraic(square))
+        square++
+      }
+    }
+
+    turn = tokens[1]
+
+    if (tokens[2].indexOf('K') > -1) {
+      castling.w |= BITS.KSIDE_CASTLE
+    }
+    if (tokens[2].indexOf('Q') > -1) {
+      castling.w |= BITS.QSIDE_CASTLE
+    }
+    if (tokens[2].indexOf('k') > -1) {
+      castling.b |= BITS.KSIDE_CASTLE
+    }
+    if (tokens[2].indexOf('q') > -1) {
+      castling.b |= BITS.QSIDE_CASTLE
+    }
+
+    ep_square = tokens[3] === '-' ? EMPTY : SQUARE_MAP[tokens[3]]
+    half_moves = parseInt(tokens[4], 10)
+    move_number = parseInt(tokens[5], 10)
+
+    update_setup(generate_fen())
+
+    return true
+  }
+
+  /* TODO: this function is pretty much crap - it validates structure but
+   * completely ignores content (e.g. doesn't verify that each side has a king)
+   * ... we should rewrite this, and ditch the silly error_number field while
+   * we're at it
+   */
+  function validate_fen(fen) {
+    var errors = {
+      0: 'No errors.',
+      1: 'FEN string must contain six space-delimited fields.',
+      2: '6th field (move number) must be a positive integer.',
+      3: '5th field (half move counter) must be a non-negative integer.',
+      4: '4th field (en-passant square) is invalid.',
+      5: '3rd field (castling availability) is invalid.',
+      6: '2nd field (side to move) is invalid.',
+      7: "1st field (piece positions) does not contain 8 '/'-delimited rows.",
+      8: '1st field (piece positions) is invalid [consecutive numbers].',
+      9: '1st field (piece positions) is invalid [invalid piece].',
+      10: '1st field (piece positions) is invalid [row too large].',
+      11: 'Illegal en-passant square',
+    }
+
+    /* 1st criterion: 6 space-seperated fields? */
+    var tokens = fen.split(/\s+/)
+    if (tokens.length !== 6) {
+      return { valid: false, error_number: 1, error: errors[1] }
+    }
+
+    /* 2nd criterion: move number field is a integer value > 0? */
+    if (isNaN(parseInt(tokens[5])) || parseInt(tokens[5], 10) <= 0) {
+      return { valid: false, error_number: 2, error: errors[2] }
+    }
+
+    /* 3rd criterion: half move counter is an integer >= 0? */
+    if (isNaN(parseInt(tokens[4])) || parseInt(tokens[4], 10) < 0) {
+      return { valid: false, error_number: 3, error: errors[3] }
+    }
+
+    /* 4th criterion: 4th field is a valid e.p.-string? */
+    if (!/^(-|[abcdefgh][36])$/.test(tokens[3])) {
+      return { valid: false, error_number: 4, error: errors[4] }
+    }
+
+    /* 5th criterion: 3th field is a valid castle-string? */
+    if (!/^(KQ?k?q?|Qk?q?|kq?|q|-)$/.test(tokens[2])) {
+      return { valid: false, error_number: 5, error: errors[5] }
+    }
+
+    /* 6th criterion: 2nd field is "w" (white) or "b" (black)? */
+    if (!/^(w|b)$/.test(tokens[1])) {
+      return { valid: false, error_number: 6, error: errors[6] }
+    }
+
+    /* 7th criterion: 1st field contains 8 rows? */
+    var rows = tokens[0].split('/')
+    if (rows.length !== 8) {
+      return { valid: false, error_number: 7, error: errors[7] }
+    }
+
+    /* 8th criterion: every row is valid? */
+    for (var i = 0; i < rows.length; i++) {
+      /* check for right sum of fields AND not two numbers in succession */
+      var sum_fields = 0
+      var previous_was_number = false
+
+      for (var k = 0; k < rows[i].length; k++) {
+        if (!isNaN(rows[i][k])) {
+          if (previous_was_number) {
+            return { valid: false, error_number: 8, error: errors[8] }
+          }
+          sum_fields += parseInt(rows[i][k], 10)
+          previous_was_number = true
+        } else {
+          if (!/^[prnbqkPRNBQK]$/.test(rows[i][k])) {
+            return { valid: false, error_number: 9, error: errors[9] }
+          }
+          sum_fields += 1
+          previous_was_number = false
+        }
+      }
+      if (sum_fields !== 8) {
+        return { valid: false, error_number: 10, error: errors[10] }
+      }
+    }
+
+    if (
+      (tokens[3][1] == '3' && tokens[1] == 'w') ||
+      (tokens[3][1] == '6' && tokens[1] == 'b')
+    ) {
+      return { valid: false, error_number: 11, error: errors[11] }
+    }
+
+    /* everything's okay! */
+    return { valid: true, error_number: 0, error: errors[0] }
+  }
+
+  function generate_fen() {
+    var empty = 0
+    var fen = ''
+
+    for (var i = SQUARE_MAP.a8; i <= SQUARE_MAP.h1; i++) {
+      if (board[i] == null) {
+        empty++
+      } else {
+        if (empty > 0) {
+          fen += empty
+          empty = 0
+        }
+        var color = board[i].color
+        var piece = board[i].type
+
+        fen += color === WHITE ? piece.toUpperCase() : piece.toLowerCase()
+      }
+
+      if ((i + 1) & 0x88) {
+        if (empty > 0) {
+          fen += empty
+        }
+
+        if (i !== SQUARE_MAP.h1) {
+          fen += '/'
+        }
+
+        empty = 0
+        i += 8
+      }
+    }
+
+    var cflags = ''
+    if (castling[WHITE] & BITS.KSIDE_CASTLE) {
+      cflags += 'K'
+    }
+    if (castling[WHITE] & BITS.QSIDE_CASTLE) {
+      cflags += 'Q'
+    }
+    if (castling[BLACK] & BITS.KSIDE_CASTLE) {
+      cflags += 'k'
+    }
+    if (castling[BLACK] & BITS.QSIDE_CASTLE) {
+      cflags += 'q'
+    }
+
+    /* do we have an empty castling flag? */
+    cflags = cflags || '-'
+    var epflags = ep_square === EMPTY ? '-' : algebraic(ep_square)
+
+    return [fen, turn, cflags, epflags, half_moves, move_number].join(' ')
+  }
+
+  function set_header(args) {
+    for (var i = 0; i < args.length; i += 2) {
+      if (typeof args[i] === 'string' && typeof args[i + 1] === 'string') {
+        header[args[i]] = args[i + 1]
+      }
+    }
+    return header
+  }
+
+  /* called when the initial board setup is changed with put() or remove().
+   * modifies the SetUp and FEN properties of the header object.  if the FEN is
+   * equal to the default position, the SetUp and FEN are deleted
+   * the setup is only updated if history.length is zero, ie moves haven't been
+   * made.
+   */
+  function update_setup(fen) {
+    if (history.length > 0) return
+
+    if (fen !== DEFAULT_POSITION) {
+      header['SetUp'] = '1'
+      header['FEN'] = fen
+    } else {
+      delete header['SetUp']
+      delete header['FEN']
+    }
+  }
+
+  function get(square) {
+    var piece = board[SQUARE_MAP[square]]
+    return piece ? { type: piece.type, color: piece.color } : null
+  }
+
+  function put(piece, square) {
+    /* check for valid piece object */
+    if (!('type' in piece && 'color' in piece)) {
+      return false
+    }
+
+    /* check for piece */
+    if (SYMBOLS.indexOf(piece.type.toLowerCase()) === -1) {
+      return false
+    }
+
+    /* check for valid square */
+    if (!(square in SQUARE_MAP)) {
+      return false
+    }
+
+    var sq = SQUARE_MAP[square]
+
+    /* don't let the user place more than one king */
+    if (
+      piece.type == KING &&
+      !(kings[piece.color] == EMPTY || kings[piece.color] == sq)
+    ) {
+      return false
+    }
+
+    board[sq] = { type: piece.type, color: piece.color }
+    if (piece.type === KING) {
+      kings[piece.color] = sq
+    }
+
+    update_setup(generate_fen())
+
+    return true
+  }
+
+  function remove(square) {
+    var piece = get(square)
+    board[SQUARE_MAP[square]] = null
+    if (piece && piece.type === KING) {
+      kings[piece.color] = EMPTY
+    }
+
+    update_setup(generate_fen())
+
+    return piece
+  }
+
+  function build_move(board, from, to, flags, promotion) {
+    var move = {
+      color: turn,
+      from: from,
+      to: to,
+      flags: flags,
+      piece: board[from].type,
+    }
+
+    if (promotion) {
+      move.flags |= BITS.PROMOTION
+      move.promotion = promotion
+    }
+
+    if (board[to]) {
+      move.captured = board[to].type
+    } else if (flags & BITS.EP_CAPTURE) {
+      move.captured = PAWN
+    }
+    return move
+  }
+
+  function generate_moves(options) {
+    function add_move(board, moves, from, to, flags) {
+      /* if pawn promotion */
+      if (
+        board[from].type === PAWN &&
+        (rank(to) === RANK_8 || rank(to) === RANK_1)
+      ) {
+        var pieces = [QUEEN, ROOK, BISHOP, KNIGHT]
+        for (var i = 0, len = pieces.length; i < len; i++) {
+          moves.push(build_move(board, from, to, flags, pieces[i]))
+        }
+      } else {
+        moves.push(build_move(board, from, to, flags))
+      }
+    }
+
+    var moves = []
+    var us = turn
+    var them = swap_color(us)
+    var second_rank = { b: RANK_7, w: RANK_2 }
+
+    var first_sq = SQUARE_MAP.a8
+    var last_sq = SQUARE_MAP.h1
+    var single_square = false
+
+    /* do we want legal moves? */
+    var legal =
+      typeof options !== 'undefined' && 'legal' in options
+        ? options.legal
+        : true
+
+    var piece_type =
+      typeof options !== 'undefined' &&
+      'piece' in options &&
+      typeof options.piece === 'string'
+        ? options.piece.toLowerCase()
+        : true
+
+    /* are we generating moves for a single square? */
+    if (typeof options !== 'undefined' && 'square' in options) {
+      if (options.square in SQUARE_MAP) {
+        first_sq = last_sq = SQUARE_MAP[options.square]
+        single_square = true
+      } else {
+        /* invalid square */
+        return []
+      }
+    }
+
+    for (var i = first_sq; i <= last_sq; i++) {
+      /* did we run off the end of the board */
+      if (i & 0x88) {
+        i += 7
+        continue
+      }
+
+      var piece = board[i]
+      if (piece == null || piece.color !== us) {
+        continue
+      }
+
+      if (piece.type === PAWN && (piece_type === true || piece_type === PAWN)) {
+        /* single square, non-capturing */
+        var square = i + PAWN_OFFSETS[us][0]
+        if (board[square] == null) {
+          add_move(board, moves, i, square, BITS.NORMAL)
+
+          /* double square */
+          var square = i + PAWN_OFFSETS[us][1]
+          if (second_rank[us] === rank(i) && board[square] == null) {
+            add_move(board, moves, i, square, BITS.BIG_PAWN)
+          }
+        }
+
+        /* pawn captures */
+        for (j = 2; j < 4; j++) {
+          var square = i + PAWN_OFFSETS[us][j]
+          if (square & 0x88) continue
+
+          if (board[square] != null && board[square].color === them) {
+            add_move(board, moves, i, square, BITS.CAPTURE)
+          } else if (square === ep_square) {
+            add_move(board, moves, i, ep_square, BITS.EP_CAPTURE)
+          }
+        }
+      } else if (piece_type === true || piece_type === piece.type) {
+        for (var j = 0, len = PIECE_OFFSETS[piece.type].length; j < len; j++) {
+          var offset = PIECE_OFFSETS[piece.type][j]
+          var square = i
+
+          while (true) {
+            square += offset
+            if (square & 0x88) break
+
+            if (board[square] == null) {
+              add_move(board, moves, i, square, BITS.NORMAL)
+            } else {
+              if (board[square].color === us) break
+              add_move(board, moves, i, square, BITS.CAPTURE)
+              break
+            }
+
+            /* break, if knight or king */
+            if (piece.type === 'n' || piece.type === 'k') break
+          }
+        }
+      }
+    }
+
+    /* check for castling if: a) we're generating all moves, or b) we're doing
+     * single square move generation on the king's square
+     */
+    if (piece_type === true || piece_type === KING) {
+      if (!single_square || last_sq === kings[us]) {
+        /* king-side castling */
+        if (castling[us] & BITS.KSIDE_CASTLE) {
+          var castling_from = kings[us]
+          var castling_to = castling_from + 2
+
+          if (
+            board[castling_from + 1] == null &&
+            board[castling_to] == null &&
+            !attacked(them, kings[us]) &&
+            !attacked(them, castling_from + 1) &&
+            !attacked(them, castling_to)
+          ) {
+            add_move(board, moves, kings[us], castling_to, BITS.KSIDE_CASTLE)
+          }
+        }
+
+        /* queen-side castling */
+        if (castling[us] & BITS.QSIDE_CASTLE) {
+          var castling_from = kings[us]
+          var castling_to = castling_from - 2
+
+          if (
+            board[castling_from - 1] == null &&
+            board[castling_from - 2] == null &&
+            board[castling_from - 3] == null &&
+            !attacked(them, kings[us]) &&
+            !attacked(them, castling_from - 1) &&
+            !attacked(them, castling_to)
+          ) {
+            add_move(board, moves, kings[us], castling_to, BITS.QSIDE_CASTLE)
+          }
+        }
+      }
+    }
+
+    /* return all pseudo-legal moves (this includes moves that allow the king
+     * to be captured)
+     */
+    if (!legal) {
+      return moves
+    }
+
+    /* filter out illegal moves */
+    var legal_moves = []
+    for (var i = 0, len = moves.length; i < len; i++) {
+      make_move(moves[i])
+      if (!king_attacked(us)) {
+        legal_moves.push(moves[i])
+      }
+      undo_move()
+    }
+
+    return legal_moves
+  }
+
+  /* convert a move from 0x88 coordinates to Standard Algebraic Notation
+   * (SAN)
+   *
+   * @param {boolean} sloppy Use the sloppy SAN generator to work around over
+   * disambiguation bugs in Fritz and Chessbase.  See below:
+   *
+   * r1bqkbnr/ppp2ppp/2n5/1B1pP3/4P3/8/PPPP2PP/RNBQK1NR b KQkq - 2 4
+   * 4. ... Nge7 is overly disambiguated because the knight on c6 is pinned
+   * 4. ... Ne7 is technically the valid SAN
+   */
+  function move_to_san(move, moves) {
+    var output = ''
+
+    if (move.flags & BITS.KSIDE_CASTLE) {
+      output = 'O-O'
+    } else if (move.flags & BITS.QSIDE_CASTLE) {
+      output = 'O-O-O'
+    } else {
+      if (move.piece !== PAWN) {
+        var disambiguator = get_disambiguator(move, moves)
+        output += move.piece.toUpperCase() + disambiguator
+      }
+
+      if (move.flags & (BITS.CAPTURE | BITS.EP_CAPTURE)) {
+        if (move.piece === PAWN) {
+          output += algebraic(move.from)[0]
+        }
+        output += 'x'
+      }
+
+      output += algebraic(move.to)
+
+      if (move.flags & BITS.PROMOTION) {
+        output += '=' + move.promotion.toUpperCase()
+      }
+    }
+
+    make_move(move)
+    if (in_check()) {
+      if (in_checkmate()) {
+        output += '#'
+      } else {
+        output += '+'
+      }
+    }
+    undo_move()
+
+    return output
+  }
+
+  function attacked(color, square) {
+    for (var i = SQUARE_MAP.a8; i <= SQUARE_MAP.h1; i++) {
+      /* did we run off the end of the board */
+      if (i & 0x88) {
+        i += 7
+        continue
+      }
+
+      /* if empty square or wrong color */
+      if (board[i] == null || board[i].color !== color) continue
+
+      var piece = board[i]
+      var difference = i - square
+      var index = difference + 119
+
+      if (ATTACKS[index] & (1 << SHIFTS[piece.type])) {
+        if (piece.type === PAWN) {
+          if (difference > 0) {
+            if (piece.color === WHITE) return true
+          } else {
+            if (piece.color === BLACK) return true
+          }
+          continue
+        }
+
+        /* if the piece is a knight or a king */
+        if (piece.type === 'n' || piece.type === 'k') return true
+
+        var offset = RAYS[index]
+        var j = i + offset
+
+        var blocked = false
+        while (j !== square) {
+          if (board[j] != null) {
+            blocked = true
+            break
+          }
+          j += offset
+        }
+
+        if (!blocked) return true
+      }
+    }
+
+    return false
+  }
+
+  function king_attacked(color) {
+    return attacked(swap_color(color), kings[color])
+  }
+
+  function in_check() {
+    return king_attacked(turn)
+  }
+
+  function in_checkmate() {
+    return in_check() && generate_moves().length === 0
+  }
+
+  function in_stalemate() {
+    return !in_check() && generate_moves().length === 0
+  }
+
+  function insufficient_material() {
+    var pieces = {}
+    var bishops = []
+    var num_pieces = 0
+    var sq_color = 0
+
+    for (var i = SQUARE_MAP.a8; i <= SQUARE_MAP.h1; i++) {
+      sq_color = (sq_color + 1) % 2
+      if (i & 0x88) {
+        i += 7
+        continue
+      }
+
+      var piece = board[i]
+      if (piece) {
+        pieces[piece.type] = piece.type in pieces ? pieces[piece.type] + 1 : 1
+        if (piece.type === BISHOP) {
+          bishops.push(sq_color)
+        }
+        num_pieces++
+      }
+    }
+
+    /* k vs. k */
+    if (num_pieces === 2) {
+      return true
+    } else if (
+      /* k vs. kn .... or .... k vs. kb */
+      num_pieces === 3 &&
+      (pieces[BISHOP] === 1 || pieces[KNIGHT] === 1)
+    ) {
+      return true
+    } else if (num_pieces === pieces[BISHOP] + 2) {
+      /* kb vs. kb where any number of bishops are all on the same color */
+      var sum = 0
+      var len = bishops.length
+      for (var i = 0; i < len; i++) {
+        sum += bishops[i]
+      }
+      if (sum === 0 || sum === len) {
+        return true
+      }
+    }
+
+    return false
+  }
+
+  function in_threefold_repetition() {
+    /* TODO: while this function is fine for casual use, a better
+     * implementation would use a Zobrist key (instead of FEN). the
+     * Zobrist key would be maintained in the make_move/undo_move functions,
+     * avoiding the costly that we do below.
+     */
+    var moves = []
+    var positions = {}
+    var repetition = false
+
+    while (true) {
+      var move = undo_move()
+      if (!move) break
+      moves.push(move)
+    }
+
+    while (true) {
+      /* remove the last two fields in the FEN string, they're not needed
+       * when checking for draw by rep */
+      var fen = generate_fen().split(' ').slice(0, 4).join(' ')
+
+      /* has the position occurred three or move times */
+      positions[fen] = fen in positions ? positions[fen] + 1 : 1
+      if (positions[fen] >= 3) {
+        repetition = true
+      }
+
+      if (!moves.length) {
+        break
+      }
+      make_move(moves.pop())
+    }
+
+    return repetition
+  }
+
+  function push(move) {
+    history.push({
+      move: move,
+      kings: { b: kings.b, w: kings.w },
+      turn: turn,
+      castling: { b: castling.b, w: castling.w },
+      ep_square: ep_square,
+      half_moves: half_moves,
+      move_number: move_number,
+    })
+  }
+
+  function make_move(move) {
+    var us = turn
+    var them = swap_color(us)
+    push(move)
+
+    board[move.to] = board[move.from]
+    board[move.from] = null
+
+    /* if ep capture, remove the captured pawn */
+    if (move.flags & BITS.EP_CAPTURE) {
+      if (turn === BLACK) {
+        board[move.to - 16] = null
+      } else {
+        board[move.to + 16] = null
+      }
+    }
+
+    /* if pawn promotion, replace with new piece */
+    if (move.flags & BITS.PROMOTION) {
+      board[move.to] = { type: move.promotion, color: us }
+    }
+
+    /* if we moved the king */
+    if (board[move.to].type === KING) {
+      kings[board[move.to].color] = move.to
+
+      /* if we castled, move the rook next to the king */
+      if (move.flags & BITS.KSIDE_CASTLE) {
+        var castling_to = move.to - 1
+        var castling_from = move.to + 1
+        board[castling_to] = board[castling_from]
+        board[castling_from] = null
+      } else if (move.flags & BITS.QSIDE_CASTLE) {
+        var castling_to = move.to + 1
+        var castling_from = move.to - 2
+        board[castling_to] = board[castling_from]
+        board[castling_from] = null
+      }
+
+      /* turn off castling */
+      castling[us] = ''
+    }
+
+    /* turn off castling if we move a rook */
+    if (castling[us]) {
+      for (var i = 0, len = ROOKS[us].length; i < len; i++) {
+        if (
+          move.from === ROOKS[us][i].square &&
+          castling[us] & ROOKS[us][i].flag
+        ) {
+          castling[us] ^= ROOKS[us][i].flag
+          break
+        }
+      }
+    }
+
+    /* turn off castling if we capture a rook */
+    if (castling[them]) {
+      for (var i = 0, len = ROOKS[them].length; i < len; i++) {
+        if (
+          move.to === ROOKS[them][i].square &&
+          castling[them] & ROOKS[them][i].flag
+        ) {
+          castling[them] ^= ROOKS[them][i].flag
+          break
+        }
+      }
+    }
+
+    /* if big pawn move, update the en passant square */
+    if (move.flags & BITS.BIG_PAWN) {
+      if (turn === 'b') {
+        ep_square = move.to - 16
+      } else {
+        ep_square = move.to + 16
+      }
+    } else {
+      ep_square = EMPTY
+    }
+
+    /* reset the 50 move counter if a pawn is moved or a piece is captured */
+    if (move.piece === PAWN) {
+      half_moves = 0
+    } else if (move.flags & (BITS.CAPTURE | BITS.EP_CAPTURE)) {
+      half_moves = 0
+    } else {
+      half_moves++
+    }
+
+    if (turn === BLACK) {
+      move_number++
+    }
+    turn = swap_color(turn)
+  }
+
+  function undo_move() {
+    var old = history.pop()
+    if (old == null) {
+      return null
+    }
+
+    var move = old.move
+    kings = old.kings
+    turn = old.turn
+    castling = old.castling
+    ep_square = old.ep_square
+    half_moves = old.half_moves
+    move_number = old.move_number
+
+    var us = turn
+    var them = swap_color(turn)
+
+    board[move.from] = board[move.to]
+    board[move.from].type = move.piece // to undo any promotions
+    board[move.to] = null
+
+    if (move.flags & BITS.CAPTURE) {
+      board[move.to] = { type: move.captured, color: them }
+    } else if (move.flags & BITS.EP_CAPTURE) {
+      var index
+      if (us === BLACK) {
+        index = move.to - 16
+      } else {
+        index = move.to + 16
+      }
+      board[index] = { type: PAWN, color: them }
+    }
+
+    if (move.flags & (BITS.KSIDE_CASTLE | BITS.QSIDE_CASTLE)) {
+      var castling_to, castling_from
+      if (move.flags & BITS.KSIDE_CASTLE) {
+        castling_to = move.to + 1
+        castling_from = move.to - 1
+      } else if (move.flags & BITS.QSIDE_CASTLE) {
+        castling_to = move.to - 2
+        castling_from = move.to + 1
+      }
+
+      board[castling_to] = board[castling_from]
+      board[castling_from] = null
+    }
+
+    return move
+  }
+
+  // convert a move from Standard Algebraic Notation (SAN) to 0x88 coordinates
+  function move_from_san(move, sloppy) {
+    // strip off any move decorations: e.g Nf3+?! becomes Nf3
+    var clean_move = stripped_san(move)
+
+    // the move parsers is a 2-step state
+    for (var parser = 0; parser < 2; parser++) {
+      if (parser == PARSER_SLOPPY) {
+        // only run the sloppy parse if explicitly requested
+        if (!sloppy) {
+          return null
+        }
+
+        // The sloppy parser allows the user to parse non-standard chess
+        // notations. This parser is opt-in (by specifying the
+        // '{ sloppy: true }' setting) and is only run after the Standard
+        // Algebraic Notation (SAN) parser has failed.
+        //
+        // When running the sloppy parser, we'll run a regex to grab the piece,
+        // the to/from square, and an optional promotion piece. This regex will
+        // parse common non-standard notation like: Pe2-e4, Rc1c4, Qf3xf7,
+        // f7f8q, b1c3
+
+        // NOTE: Some positions and moves may be ambiguous when using the
+        // sloppy parser. For example, in this position:
+        // 6k1/8/8/B7/8/8/8/BN4K1 w - - 0 1, the move b1c3 may be interpreted
+        // as Nc3 or B1c3 (a disambiguated bishop move). In these cases, the
+        // sloppy parser will default to the most most basic interpretation
+        // (which is b1c3 parsing to Nc3).
+
+        // FIXME: these var's are hoisted into function scope, this will need
+        // to change when switching to const/let
+
+        var overly_disambiguated = false
+
+        var matches = clean_move.match(
+          /([pnbrqkPNBRQK])?([a-h][1-8])x?-?([a-h][1-8])([qrbnQRBN])?/
+        )
+        if (matches) {
+          var piece = matches[1]
+          var from = matches[2]
+          var to = matches[3]
+          var promotion = matches[4]
+
+          if (from.length == 1) {
+            overly_disambiguated = true
+          }
+        } else {
+          // The [a-h]?[1-8]? portion of the regex below handles moves that may
+          // be overly disambiguated (e.g. Nge7 is unnecessary and non-standard
+          // when there is one legal knight move to e7). In this case, the value
+          // of 'from' variable will be a rank or file, not a square.
+          var matches = clean_move.match(
+            /([pnbrqkPNBRQK])?([a-h]?[1-8]?)x?-?([a-h][1-8])([qrbnQRBN])?/
+          )
+
+          if (matches) {
+            var piece = matches[1]
+            var from = matches[2]
+            var to = matches[3]
+            var promotion = matches[4]
+
+            if (from.length == 1) {
+              var overly_disambiguated = true
+            }
+          }
+        }
+      }
+
+      var piece_type = infer_piece_type(clean_move)
+      var moves = generate_moves({
+        legal: true,
+        piece: piece ? piece : piece_type,
+      })
+
+      for (var i = 0, len = moves.length; i < len; i++) {
+        switch (parser) {
+          case PARSER_STRICT: {
+            if (clean_move === stripped_san(move_to_san(moves[i], moves))) {
+              return moves[i]
+            }
+            break
+          }
+          case PARSER_SLOPPY: {
+            if (matches) {
+              // hand-compare move properties with the results from our sloppy
+              // regex
+              if (
+                (!piece || piece.toLowerCase() == moves[i].piece) &&
+                SQUARE_MAP[from] == moves[i].from &&
+                SQUARE_MAP[to] == moves[i].to &&
+                (!promotion || promotion.toLowerCase() == moves[i].promotion)
+              ) {
+                return moves[i]
+              } else if (overly_disambiguated) {
+                // SPECIAL CASE: we parsed a move string that may have an
+                // unneeded rank/file disambiguator (e.g. Nge7).  The 'from'
+                // variable will
+                var square = algebraic(moves[i].from)
+                if (
+                  (!piece || piece.toLowerCase() == moves[i].piece) &&
+                  SQUARE_MAP[to] == moves[i].to &&
+                  (from == square[0] || from == square[1]) &&
+                  (!promotion || promotion.toLowerCase() == moves[i].promotion)
+                ) {
+                  return moves[i]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    return null
+  }
+
+  /* pretty = external move object */
+  function make_pretty(ugly_move) {
+    var move = clone(ugly_move)
+    move.san = move_to_san(move, generate_moves({ legal: true }))
+    move.to = algebraic(move.to)
+    move.from = algebraic(move.from)
+
+    var flags = ''
+
+    for (var flag in BITS) {
+      if (BITS[flag] & move.flags) {
+        flags += FLAGS[flag]
+      }
+    }
+    move.flags = flags
+
+    return move
+  }
+
+  /*****************************************************************************
+   * DEBUGGING UTILITIES
+   ****************************************************************************/
+  function perft(depth) {
+    var moves = generate_moves({ legal: false })
+    var nodes = 0
+    var color = turn
+
+    for (var i = 0, len = moves.length; i < len; i++) {
+      make_move(moves[i])
+      if (!king_attacked(color)) {
+        if (depth - 1 > 0) {
+          var child_nodes = perft(depth - 1)
+          nodes += child_nodes
+        } else {
+          nodes++
+        }
+      }
+      undo_move()
+    }
+
+    return nodes
+  }
+
+  return {
+    /***************************************************************************
+     * PUBLIC API
+     **************************************************************************/
+    load: function (fen) {
+      return load(fen)
+    },
+
+    reset: function () {
+      return reset()
+    },
+
+    moves: function (options) {
+      /* The internal representation of a chess move is in 0x88 format, and
+       * not meant to be human-readable.  The code below converts the 0x88
+       * square coordinates to algebraic coordinates.  It also prunes an
+       * unnecessary move keys resulting from a verbose call.
+       */
+
+      var ugly_moves = generate_moves(options)
+      var moves = []
+
+      for (var i = 0, len = ugly_moves.length; i < len; i++) {
+        /* does the user want a full move object (most likely not), or just
+         * SAN
+         */
+        if (
+          typeof options !== 'undefined' &&
+          'verbose' in options &&
+          options.verbose
+        ) {
+          moves.push(make_pretty(ugly_moves[i]))
+        } else {
+          moves.push(
+            move_to_san(ugly_moves[i], generate_moves({ legal: true }))
+          )
+        }
+      }
+
+      return moves
+    },
+
+    in_check: function () {
+      return in_check()
+    },
+
+    in_checkmate: function () {
+      return in_checkmate()
+    },
+
+    in_stalemate: function () {
+      return in_stalemate()
+    },
+
+    in_draw: function () {
+      return (
+        half_moves >= 100 ||
+        in_stalemate() ||
+        insufficient_material() ||
+        in_threefold_repetition()
+      )
+    },
+
+    insufficient_material: function () {
+      return insufficient_material()
+    },
+
+    in_threefold_repetition: function () {
+      return in_threefold_repetition()
+    },
+
+    game_over: function () {
+      return (
+        half_moves >= 100 ||
+        in_checkmate() ||
+        in_stalemate() ||
+        insufficient_material() ||
+        in_threefold_repetition()
+      )
+    },
+
+    validate_fen: function (fen) {
+      return validate_fen(fen)
+    },
+
+    fen: function () {
+      return generate_fen()
+    },
+
+    board: function () {
+      var output = [],
+        row = []
+
+      for (var i = SQUARE_MAP.a8; i <= SQUARE_MAP.h1; i++) {
+        if (board[i] == null) {
+          row.push(null)
+        } else {
+          row.push({
+            square: algebraic(i),
+            type: board[i].type,
+            color: board[i].color,
+          })
+        }
+        if ((i + 1) & 0x88) {
+          output.push(row)
+          row = []
+          i += 8
+        }
+      }
+
+      return output
+    },
+
+    pgn: function (options) {
+      /* using the specification from http://www.chessclub.com/help/PGN-spec
+       * example for html usage: .pgn({ max_width: 72, newline_char: "<br />" })
+       */
+      var newline =
+        typeof options === 'object' && typeof options.newline_char === 'string'
+          ? options.newline_char
+          : '\n'
+      var max_width =
+        typeof options === 'object' && typeof options.max_width === 'number'
+          ? options.max_width
+          : 0
+      var result = []
+      var header_exists = false
+
+      /* add the PGN header information */
+      for (var i in header) {
+        /* TODO: order of enumerated properties in header object is not
+         * guaranteed, see ECMA-262 spec (section 12.6.4)
+         */
+        result.push('[' + i + ' "' + header[i] + '"]' + newline)
+        header_exists = true
+      }
+
+      if (header_exists && history.length) {
+        result.push(newline)
+      }
+
+      var append_comment = function (move_string) {
+        var comment = comments[generate_fen()]
+        if (typeof comment !== 'undefined') {
+          var delimiter = move_string.length > 0 ? ' ' : ''
+          move_string = `${move_string}${delimiter}{${comment}}`
+        }
+        return move_string
+      }
+
+      /* pop all of history onto reversed_history */
+      var reversed_history = []
+      while (history.length > 0) {
+        reversed_history.push(undo_move())
+      }
+
+      var moves = []
+      var move_string = ''
+
+      /* special case of a commented starting position with no moves */
+      if (reversed_history.length === 0) {
+        moves.push(append_comment(''))
+      }
+
+      /* build the list of moves.  a move_string looks like: "3. e3 e6" */
+      while (reversed_history.length > 0) {
+        move_string = append_comment(move_string)
+        var move = reversed_history.pop()
+
+        /* if the position started with black to move, start PGN with #. ... */
+        if (!history.length && move.color === 'b') {
+          const prefix = `${move_number}. ...`
+          /* is there a comment preceding the first move? */
+          move_string = move_string ? `${move_string} ${prefix}` : prefix
+        } else if (move.color === 'w') {
+          /* store the previous generated move_string if we have one */
+          if (move_string.length) {
+            moves.push(move_string)
+          }
+          move_string = move_number + '.'
+        }
+
+        move_string =
+          move_string + ' ' + move_to_san(move, generate_moves({ legal: true }))
+        make_move(move)
+      }
+
+      /* are there any other leftover moves? */
+      if (move_string.length) {
+        moves.push(append_comment(move_string))
+      }
+
+      /* is there a result? */
+      if (typeof header.Result !== 'undefined') {
+        moves.push(header.Result)
+      }
+
+      /* history should be back to what it was before we started generating PGN,
+       * so join together moves
+       */
+      if (max_width === 0) {
+        return result.join('') + moves.join(' ')
+      }
+
+      var strip = function () {
+        if (result.length > 0 && result[result.length - 1] === ' ') {
+          result.pop()
+          return true
+        }
+        return false
+      }
+
+      /* NB: this does not preserve comment whitespace. */
+      var wrap_comment = function (width, move) {
+        for (var token of move.split(' ')) {
+          if (!token) {
+            continue
+          }
+          if (width + token.length > max_width) {
+            while (strip()) {
+              width--
+            }
+            result.push(newline)
+            width = 0
+          }
+          result.push(token)
+          width += token.length
+          result.push(' ')
+          width++
+        }
+        if (strip()) {
+          width--
+        }
+        return width
+      }
+
+      /* wrap the PGN output at max_width */
+      var current_width = 0
+      for (var i = 0; i < moves.length; i++) {
+        if (current_width + moves[i].length > max_width) {
+          if (moves[i].includes('{')) {
+            current_width = wrap_comment(current_width, moves[i])
+            continue
+          }
+        }
+        /* if the current move will push past max_width */
+        if (current_width + moves[i].length > max_width && i !== 0) {
+          /* don't end the line with whitespace */
+          if (result[result.length - 1] === ' ') {
+            result.pop()
+          }
+
+          result.push(newline)
+          current_width = 0
+        } else if (i !== 0) {
+          result.push(' ')
+          current_width++
+        }
+        result.push(moves[i])
+        current_width += moves[i].length
+      }
+
+      return result.join('')
+    },
+
+    load_pgn: function (pgn, options) {
+      // allow the user to specify the sloppy move parser to work around over
+      // disambiguation bugs in Fritz and Chessbase
+      var sloppy =
+        typeof options !== 'undefined' && 'sloppy' in options
+          ? options.sloppy
+          : false
+
+      function mask(str) {
+        return str.replace(/\\/g, '\\')
+      }
+
+      function parse_pgn_header(header, options) {
+        var newline_char =
+          typeof options === 'object' &&
+          typeof options.newline_char === 'string'
+            ? options.newline_char
+            : '\r?\n'
+        var header_obj = {}
+        var headers = header.split(new RegExp(mask(newline_char)))
+        var key = ''
+        var value = ''
+
+        for (var i = 0; i < headers.length; i++) {
+          var regex = /^\s*\[([A-Za-z]+)\s*"(.*)"\s*\]\s*$/
+          key = headers[i].replace(regex, '$1')
+          value = headers[i].replace(regex, '$2')
+          if (trim(key).length > 0) {
+            header_obj[key] = value
+          }
+        }
+
+        return header_obj
+      }
+
+      // strip whitespace from head/tail of PGN block
+      pgn = pgn.trim()
+
+      var newline_char =
+        typeof options === 'object' && typeof options.newline_char === 'string'
+          ? options.newline_char
+          : '\r?\n'
+
+      // RegExp to split header. Takes advantage of the fact that header and movetext
+      // will always have a blank line between them (ie, two newline_char's).
+      // With default newline_char, will equal: /^(\[((?:\r?\n)|.)*\])(?:\s*\r?\n){2}/
+      var header_regex = new RegExp(
+        '^(\\[((?:' +
+          mask(newline_char) +
+          ')|.)*\\])' +
+          '(?:\\s*' +
+          mask(newline_char) +
+          '){2}'
+      )
+
+      // If no header given, begin with moves.
+      var header_string = header_regex.test(pgn)
+        ? header_regex.exec(pgn)[1]
+        : ''
+
+      // Put the board in the starting position
+      reset()
+
+      /* parse PGN header */
+      var headers = parse_pgn_header(header_string, options)
+      var fen = ''
+
+      for (var key in headers) {
+        // check to see user is including fen (possibly with wrong tag case)
+        if (key.toLowerCase() === 'fen') {
+          fen = headers[key]
+        }
+        set_header([key, headers[key]])
+      }
+
+      /* sloppy parser should attempt to load a fen tag, even if it's
+       * the wrong case and doesn't include a corresponding [SetUp "1"] tag */
+      if (sloppy) {
+        if (fen) {
+          if (!load(fen, true)) {
+            return false
+          }
+        }
+      } else {
+        /* strict parser - load the starting position indicated by [Setup '1']
+         * and [FEN position] */
+        if (headers['SetUp'] === '1') {
+          if (!('FEN' in headers && load(headers['FEN'], true))) {
+            // second argument to load: don't clear the headers
+            return false
+          }
+        }
+      }
+
+      /* NB: the regexes below that delete move numbers, recursive
+       * annotations, and numeric annotation glyphs may also match
+       * text in comments. To prevent this, we transform comments
+       * by hex-encoding them in place and decoding them again after
+       * the other tokens have been deleted.
+       *
+       * While the spec states that PGN files should be ASCII encoded,
+       * we use {en,de}codeURIComponent here to support arbitrary UTF8
+       * as a convenience for modern users */
+
+      var to_hex = function (string) {
+        return Array.from(string)
+          .map(function (c) {
+            /* encodeURI doesn't transform most ASCII characters,
+             * so we handle these ourselves */
+            return c.charCodeAt(0) < 128
+              ? c.charCodeAt(0).toString(16)
+              : encodeURIComponent(c).replace(/\%/g, '').toLowerCase()
+          })
+          .join('')
+      }
+
+      var from_hex = function (string) {
+        return string.length == 0
+          ? ''
+          : decodeURIComponent('%' + string.match(/.{1,2}/g).join('%'))
+      }
+
+      var encode_comment = function (string) {
+        string = string.replace(new RegExp(mask(newline_char), 'g'), ' ')
+        return `{${to_hex(string.slice(1, string.length - 1))}}`
+      }
+
+      var decode_comment = function (string) {
+        if (string.startsWith('{') && string.endsWith('}')) {
+          return from_hex(string.slice(1, string.length - 1))
+        }
+      }
+
+      /* delete header to get the moves */
+      var ms = pgn
+        .replace(header_string, '')
+        .replace(
+          /* encode comments so they don't get deleted below */
+          new RegExp(`(\{[^}]*\})+?|;([^${mask(newline_char)}]*)`, 'g'),
+          function (match, bracket, semicolon) {
+            return bracket !== undefined
+              ? encode_comment(bracket)
+              : ' ' + encode_comment(`{${semicolon.slice(1)}}`)
+          }
+        )
+        .replace(new RegExp(mask(newline_char), 'g'), ' ')
+
+      /* delete recursive annotation variations */
+      var rav_regex = /(\([^\(\)]+\))+?/g
+      while (rav_regex.test(ms)) {
+        ms = ms.replace(rav_regex, '')
+      }
+
+      /* delete move numbers */
+      ms = ms.replace(/\d+\.(\.\.)?/g, '')
+
+      /* delete ... indicating black to move */
+      ms = ms.replace(/\.\.\./g, '')
+
+      /* delete numeric annotation glyphs */
+      ms = ms.replace(/\$\d+/g, '')
+
+      /* trim and get array of moves */
+      var moves = trim(ms).split(new RegExp(/\s+/))
+
+      /* delete empty entries */
+      moves = moves.join(',').replace(/,,+/g, ',').split(',')
+      var move = ''
+
+      var result = ''
+
+      for (var half_move = 0; half_move < moves.length; half_move++) {
+        var comment = decode_comment(moves[half_move])
+        if (comment !== undefined) {
+          comments[generate_fen()] = comment
+          continue
+        }
+
+        move = move_from_san(moves[half_move], sloppy)
+
+        /* invalid move */
+        if (move == null) {
+          /* was the move an end of game marker */
+          if (TERMINATION_MARKERS.indexOf(moves[half_move]) > -1) {
+            result = moves[half_move]
+          } else {
+            return false
+          }
+        } else {
+          /* reset the end of game marker if making a valid move */
+          result = ''
+          make_move(move)
+        }
+      }
+
+      /* Per section 8.2.6 of the PGN spec, the Result tag pair must match
+       * match the termination marker. Only do this when headers are present,
+       * but the result tag is missing
+       */
+      if (result && Object.keys(header).length && !header['Result']) {
+        set_header(['Result', result])
+      }
+
+      return true
+    },
+
+    header: function () {
+      return set_header(arguments)
+    },
+
+    turn: function () {
+      return turn
+    },
+
+    move: function (move, options) {
+      /* The move function can be called with in the following parameters:
+       *
+       * .move('Nxb7')      <- where 'move' is a case-sensitive SAN string
+       *
+       * .move({ from: 'h7', <- where the 'move' is a move object (additional
+       *         to :'h8',      fields are ignored)
+       *         promotion: 'q',
+       *      })
+       */
+
+      // allow the user to specify the sloppy move parser to work around over
+      // disambiguation bugs in Fritz and Chessbase
+      var sloppy =
+        typeof options !== 'undefined' && 'sloppy' in options
+          ? options.sloppy
+          : false
+
+      var move_obj = null
+
+      if (typeof move === 'string') {
+        move_obj = move_from_san(move, sloppy)
+      } else if (typeof move === 'object') {
+        var moves = generate_moves()
+
+        /* convert the pretty move object to an ugly move object */
+        for (var i = 0, len = moves.length; i < len; i++) {
+          if (
+            move.from === algebraic(moves[i].from) &&
+            move.to === algebraic(moves[i].to) &&
+            (!('promotion' in moves[i]) ||
+              move.promotion === moves[i].promotion)
+          ) {
+            move_obj = moves[i]
+            break
+          }
+        }
+      }
+
+      /* failed to find move */
+      if (!move_obj) {
+        return null
+      }
+
+      /* need to make a copy of move because we can't generate SAN after the
+       * move is made
+       */
+      var pretty_move = make_pretty(move_obj)
+
+      make_move(move_obj)
+
+      return pretty_move
+    },
+
+    undo: function () {
+      var move = undo_move()
+      return move ? make_pretty(move) : null
+    },
+
+    clear: function () {
+      return clear()
+    },
+
+    put: function (piece, square) {
+      return put(piece, square)
+    },
+
+    get: function (square) {
+      return get(square)
+    },
+
+    ascii() {
+      var s = '   +------------------------+\n'
+      for (var i = SQUARE_MAP.a8; i <= SQUARE_MAP.h1; i++) {
+        /* display the rank */
+        if (file(i) === 0) {
+          s += ' ' + '87654321'[rank(i)] + ' |'
+        }
+
+        /* empty piece */
+        if (board[i] == null) {
+          s += ' . '
+        } else {
+          var piece = board[i].type
+          var color = board[i].color
+          var symbol =
+            color === WHITE ? piece.toUpperCase() : piece.toLowerCase()
+          s += ' ' + symbol + ' '
+        }
+
+        if ((i + 1) & 0x88) {
+          s += '|\n'
+          i += 8
+        }
+      }
+      s += '   +------------------------+\n'
+      s += '     a  b  c  d  e  f  g  h'
+
+      return s
+    },
+
+    remove: function (square) {
+      return remove(square)
+    },
+
+    perft: function (depth) {
+      return perft(depth)
+    },
+
+    square_color: function (square) {
+      if (square in SQUARE_MAP) {
+        var sq_0x88 = SQUARE_MAP[square]
+        return (rank(sq_0x88) + file(sq_0x88)) % 2 === 0 ? 'light' : 'dark'
+      }
+
+      return null
+    },
+
+    history: function (options) {
+      var reversed_history = []
+      var move_history = []
+      var verbose =
+        typeof options !== 'undefined' &&
+        'verbose' in options &&
+        options.verbose
+
+      while (history.length > 0) {
+        reversed_history.push(undo_move())
+      }
+
+      while (reversed_history.length > 0) {
+        var move = reversed_history.pop()
+        if (verbose) {
+          move_history.push(make_pretty(move))
+        } else {
+          move_history.push(move_to_san(move, generate_moves({ legal: true })))
+        }
+        make_move(move)
+      }
+
+      return move_history
+    },
+
+    get_comment: function () {
+      return comments[generate_fen()]
+    },
+
+    set_comment: function (comment) {
+      comments[generate_fen()] = comment.replace('{', '[').replace('}', ']')
+    },
+
+    delete_comment: function () {
+      var comment = comments[generate_fen()]
+      delete comments[generate_fen()]
+      return comment
+    },
+
+    get_comments: function () {
+      prune_comments()
+      return Object.keys(comments).map(function (fen) {
+        return { fen: fen, comment: comments[fen] }
+      })
+    },
+
+    delete_comments: function () {
+      prune_comments()
+      return Object.keys(comments).map(function (fen) {
+        var comment = comments[fen]
+        delete comments[fen]
+        return { fen: fen, comment: comment }
+      })
+    },
+  }
+}
+
+;return Chess})();
+const PUZ={"e":[["6k1/4p3/1p4K1/8/5P2/8/R7/8 w - - 0 1",["Ra8#"]],["k7/8/1K6/8/3R4/1P6/8/8 w - - 0 1",["Rd8#"]],["2k5/Q1r5/1P6/8/5p2/8/1K6/8 w - - 0 1",["Qxc7#"]],["7k/2n5/8/7r/6Q1/8/3K4/7R w - - 0 1",["Rxh5#"]],["7k/3K4/8/6Q1/8/8/R7/8 w - - 0 1",["Rh2#"]],["5K1k/8/8/8/6R1/7N/8/8 w - - 0 1",["Rh4#"]],["4k3/8/3K4/8/5R2/8/8/6R1 w - - 0 1",["Rg8#"]],["5K1k/4Q3/8/5p2/8/8/4q3/8 w - - 0 1",["Qg7#"]],["1q2k3/8/2KQ1P2/8/8/8/8/8 w - - 0 1",["Qe7#"]],["7k/5K2/5R2/8/8/n7/8/5N2 w - - 0 1",["Rh6#"]],["7b/8/8/Q7/8/8/5K2/7k w - - 0 1",["Qh5#"]],["8/8/1K3B2/7k/8/8/6Q1/8 w - - 0 1",["Qg5#"]],["k1K5/5q2/1B1Q4/8/1n6/8/8/8 w - - 0 1",["Qb8#"]],["8/5p2/8/p7/8/6R1/2K5/k7 w - - 0 1",["Ra3#"]],["2k1N3/7Q/7K/8/8/2p4p/8/8 w - - 0 1",["Qc7#"]],["1k6/5R2/3p2Q1/8/8/8/1K6/8 w - - 0 1",["Qg8#"]],["3k4/1R6/R7/8/8/8/1K6/8 w - - 0 1",["Ra8#"]],["6k1/2R5/8/8/4R3/8/8/7K w - - 0 1",["Re8#"]],["3K4/8/8/8/4r3/8/R1Q5/6k1 w - - 0 1",["Qg2#"]],["4k3/1Q6/2p5/8/8/R7/8/7K w - - 0 1",["Ra8#"]],["4K1k1/8/7Q/8/4R3/2p5/8/8 w - - 0 1",["Rg4#"]],["k7/7Q/2K5/7b/4B3/p7/8/8 w - - 0 1",["Qb7#"]],["k7/2Q5/2K5/8/8/8/b7/8 w - - 0 1",["Qb7#"]],["1R1K4/8/8/5R2/8/k7/8/8 w - - 0 1",["Ra5#"]],["2B5/k7/8/6K1/4Q3/8/8/8 w - - 0 1",["Qb7#"]],["7k/6R1/7K/8/8/7p/8/4R3 w - - 0 1",["Re8#"]],["8/8/8/1R6/4p3/8/5K2/2q4k w - - 0 1",["Rh5#"]],["5k2/7R/8/1K5p/8/6Q1/8/8 w - - 0 1",["Qb8#"]],["3k4/1KN5/8/8/Q7/8/8/8 w - - 0 1",["Qe8#"]],["8/8/8/5R2/6R1/8/K2b4/7k w - - 0 1",["Rh5#"]],["k7/8/8/5R2/8/8/7K/1R6 w - - 0 1",["Ra5#"]],["8/8/2B5/k7/2Q5/1K6/8/6r1 w - - 0 1",["Qb5#"]],["7k/8/6R1/4K3/8/8/1R6/8 w - - 0 1",["Rh2#"]],["6k1/8/6K1/8/8/8/3R4/8 w - - 0 1",["Rd8#"]],["6k1/Q7/5K2/8/2P5/8/8/8 w - - 0 1",["Qg7#"]],["q4k2/8/5K2/R7/p7/8/8/8 w - - 0 1",["Rxa8#"]],["4k3/7R/8/8/7K/1p6/1qR5/8 w - - 0 1",["Rc8#"]],["8/8/6R1/1R6/8/8/2K5/7k w - - 0 1",["Rh5#"]],["7k/1K6/7b/8/2n3Q1/8/8/7R w - - 0 1",["Rxh6#"]],["7k/8/5K2/2R5/2B5/8/8/8 w - - 0 1",["Rh5#"]],["8/8/8/5K1k/8/3N4/8/6R1 w - - 0 1",["Rh1#"]],["4k3/3R3K/8/1p6/8/Q7/8/8 w - - 0 1",["Qe7#"]],["5k2/5p1p/5K2/R7/8/8/8/4N3 w - - 0 1",["Ra8#"]],["k7/8/8/8/8/1R6/KR6/8 w - - 0 1",["Ra3#"]],["5Q2/8/8/8/k7/2K5/8/8 w - - 0 1",["Qb4#"]],["5K2/7k/8/8/3Q4/8/2n5/8 w - - 0 1",["Qg7#"]],["7K/8/7k/8/7B/8/8/6Q1 w - - 0 1",["Qg5#"]],["k3b3/4R3/K7/8/8/8/5P2/8 w - - 0 1",["Rxe8#"]],["7k/8/8/8/6R1/8/2K5/5R2 w - - 0 1",["Rh1#"]],["6k1/2Q5/5K2/2p5/8/8/8/8 w - - 0 1",["Qg7#"]],["3k4/1R6/8/8/8/8/6Q1/5K2 w - - 0 1",["Qg8#"]],["k7/2K5/7R/8/8/8/7N/8 w - - 0 1",["Ra6#"]],["2k5/8/2KP4/8/8/8/8/5Q2 w - - 0 1",["Qf8#"]],["7k/8/7K/1p6/8/4R3/8/5B2 w - - 0 1",["Re8#"]],["k7/8/1K6/3R4/8/8/8/8 w - - 0 1",["Rd8#"]],["2N1k3/1Q3p2/p7/8/8/5K2/8/8 w - - 0 1",["Qe7#"]],["8/5K1k/8/Q6p/8/8/8/8 w - - 0 1",["Qxh5#"]],["8/6p1/8/8/k1K5/8/5R2/8 w - - 0 1",["Ra2#"]],["8/8/8/8/2R5/8/5K2/2B4k w - - 0 1",["Rh4#"]],["5R2/k4p2/4b3/K7/8/5B2/8/8 w - - 0 1",["Ra8#"]],["k7/8/K7/2p2R2/8/1p6/8/8 w - - 0 1",["Rf8#"]],["7k/6p1/6K1/2R5/p7/6B1/8/8 w - - 0 1",["Rc8#"]],["8/2K5/k7/4p3/4Q3/8/8/8 w - - 0 1",["Qa4#"]],["4N3/7q/8/8/Q7/5pK1/8/7k w - - 0 1",["Qd1#"]],["7k/8/8/6Q1/1R6/8/1K1b4/8 w - - 0 1",["Rh4#"]],["3k4/5r2/3K4/8/8/3N1Q2/8/8 w - - 0 1",["Qa8#"]],["k7/8/8/8/3K4/1Q6/7B/8 w - - 0 1",["Qb8#"]],["3k4/5Kp1/p7/2N2Q2/8/8/8/8 w - - 0 1",["Qd7#"]],["8/7Q/8/3P4/8/8/2K5/k7 w - - 0 1",["Qa7#"]],["1K6/8/k7/5Q2/1P6/8/8/5r2 w - - 0 1",["Qa5#"]]],"m":[["5k2/8/6Q1/8/3B1p2/1q1P4/3K4/b7 w - - 0 1",["Bc5#"]],["k2r4/8/8/6p1/8/8/3R4/1QK5 w - - 0 1",["Ra2#"]],["8/k5p1/q7/2K5/1R3n2/1r6/4B3/Q7 w - - 0 1",["Qxa6#"]],["6N1/4B3/2K5/2Q5/2n3k1/b4p1p/8/8 w - - 0 1",["Qg5#"]],["1n2K3/7p/5p1k/3R4/8/3B1Q2/8/6N1 w - - 0 1",["Qxf6#"]],["6qk/8/3p4/K5Qp/7B/6R1/8/1N6 w - - 0 1",["Qxg8#"]],["4q3/5n2/4p1p1/P7/6N1/5K1P/6R1/7k w - - 0 1",["Nf2#"]],["n6k/3R4/6Bp/8/P6K/7b/4Q3/8 w - - 0 1",["Qe8#"]],["7k/Q7/8/p5p1/2K5/7n/4R3/8 w - - 0 1",["Re8#"]],["7k/8/1p2B3/8/5QK1/3r4/1R6/1q4n1 w - - 0 1",["Qh6#"]],["3R4/4K3/8/2p1P2k/8/5q2/3Q4/2B5 w - - 0 1",["Qg5#"]],["k7/2Q5/8/K2N4/4B3/6p1/8/7q w - - 0 1",["Nb6#"]],["1k6/R5n1/Q3q3/2Kp2P1/8/8/8/8 w - - 0 1",["Qb7#"]],["2k5/5R2/4R3/8/1p6/3n4/8/3K4 w - - 0 1",["Re8#"]],["1n1r2k1/8/6K1/1P6/q7/N6B/3R4/8 w - - 0 1",["Rxd8#"]],["8/8/1Q6/2R2K1p/3k3p/8/3B4/8 w - - 0 1",["Qd6#"]],["8/8/k1K5/7p/4Q3/8/7N/4rb2 w - - 0 1",["Qa4#"]],["8/8/5pP1/2N5/8/k7/2QK3b/8 w - - 0 1",["Qb3#"]],["4Q3/3p4/2n5/4R3/8/N1K5/8/2k5 w - - 0 1",["Re1#"]],["6Q1/8/7k/2q4N/3N2Br/8/4K3/8 w - - 0 1",["Qg7#"]],["3k4/4R3/8/p7/6p1/2p5/5Q2/K7 w - - 0 1",["Qf8#"]],["1k6/5R2/4R3/7q/2p3P1/2K5/8/8 w - - 0 1",["Re8#"]],["1k6/3R4/Q7/8/Kp1P4/7P/b7/8 w - - 0 1",["Qb7#"]],["5k2/3Q4/4b3/1R3p2/p7/q2P4/8/6KN w - - 0 1",["Rb8#"]],["8/8/8/k2n4/2Q4N/p1N2p2/4P3/1K6 w - - 0 1",["Qb5#"]],["3Bk3/3p4/8/3Q4/8/4P3/2n1K3/8 w - - 0 1",["Qg8#"]],["8/8/3p4/4Bpp1/3Q1P2/8/k1n5/5K2 w - - 0 1",["Qb2#"]],["5K1k/8/5R2/5P2/5p2/8/6b1/8 w - - 0 1",["Rh6#"]],["3k4/7p/3K4/4p1b1/5R2/3N4/6P1/8 w - - 0 1",["Rf8#"]],["2N3bK/r1Q5/k7/5q2/8/8/4R3/8 w - - 0 1",["Qb6#"]],["2n1k3/3R3Q/N7/2K5/5p2/3p4/8/8 w - - 0 1",["Qf7#"]],["8/8/3p1N2/k4p2/7n/r5Q1/8/1R2K3 w - - 0 1",["Qxa3#"]],["4N1k1/7p/6P1/4Q2q/8/4n2p/2N5/6K1 w - - 0 1",["Qg7#"]],["2k2q2/Q7/1p4B1/1p6/8/2K1R3/7B/5b2 w - - 0 1",["Qc7#"]],["5K2/7k/N7/4p3/4b2p/8/1Rn5/6Q1 w - - 0 1",["Qg7#"]],["8/K7/4rn2/2pB4/2P5/2N5/7Q/k7 w - - 0 1",["Qa2#"]],["5K1k/3Q2pp/8/1B6/7N/8/8/2n5 w - - 0 1",["Qxg7#"]],["k7/3pn3/3Rp3/6q1/8/8/8/1R2K3 w - - 0 1",["Ra6#"]],["3k3N/8/Rp1PB1K1/8/1p1p4/8/8/8 w - - 0 1",["Ra8#"]],["5n2/3p4/6P1/8/2Q2K1k/3p4/R7/8 w - - 0 1",["Rh2#"]],["4RK2/b7/8/5n2/1R1Q4/kr6/8/8 w - - 0 1",["Ra4#"]],["4N2k/2b5/3p1N2/P7/Q7/q6p/8/4K3 w - - 0 1",["Qh4#"]],["5k2/3R4/5B2/8/8/4K3/1b6/Q2r4 w - - 0 1",["Qa8#"]],["8/k6K/7p/3R4/8/p4q2/5N2/1R4n1 w - - 0 1",["Ra5#"]],["kB5b/p1Q3N1/2R2q2/6p1/8/8/6K1/8 w - - 0 1",["Qxa7#"]],["7k/6R1/5N2/8/1p6/2p1Q2p/2b5/K7 w - - 0 1",["Rg8#"]],["4k3/6Q1/3B3p/8/1n6/4pK2/8/5b2 w - - 0 1",["Qe7#"]],["7k/5KN1/4R3/8/3R1P2/p4n2/8/8 w - - 0 1",["Rh6#"]],["k7/8/6n1/7p/6R1/8/1Q6/6K1 w - - 0 1",["Ra4#"]],["8/4r3/1RPR4/8/3B4/5Kp1/8/7k w - - 0 1",["Rh6#"]],["7k/5Q2/P2n4/2B5/8/8/7r/1K6 w - - 0 1",["Bd4#"]],["4k3/5r2/2NQ4/6p1/7R/K7/8/8 w - - 0 1",["Qd8#"]],["7k/2R5/8/3pp3/5R2/6P1/3K4/2r3b1 w - - 0 1",["Rf8#"]],["k7/1pB5/3K4/2R5/6p1/7p/8/2n5 w - - 0 1",["Ra5#"]],["k7/4b3/1R6/8/8/p1p5/5N2/1R4K1 w - - 0 1",["Ra6#"]],["4k3/2K5/3P4/2p5/2Q5/1n6/8/8 w - - 0 1",["Qg8#"]],["k1K5/p7/3p4/1R2P3/8/2B5/8/3N4 w - - 0 1",["Rb8#"]],["2k5/8/2K5/R1p5/1B6/pp6/3PN3/8 w - - 0 1",["Ra8#"]],["7k/1R6/4p3/3p4/8/R4N2/3K4/7q w - - 0 1",["Ra8#"]],["1n3K1k/8/3R4/3B4/8/3Pp3/8/8 w - - 0 1",["Rh6#"]],["7k/8/8/7p/4P3/3p1KR1/8/b6Q w - - 0 1",["Qxh5#"]],["6k1/R7/2p2Bp1/8/1K5Q/8/8/8 w - - 0 1",["Qh8#"]],["k4K2/5Q2/P6p/4p3/8/8/8/8 w - - 0 1",["Qb7#"]],["3N4/3b4/1p6/3p1k2/6R1/6QK/8/8 w - - 0 1",["Qf4#"]],["5K1k/8/5N2/1n6/2b5/2R5/8/8 w - - 0 1",["Rh3#"]],["kN1R4/p7/8/5p2/8/N7/4K3/5B2 w - - 0 1",["Bg2#"]],["3k4/4R3/3K4/P7/1p6/pP4Q1/8/4n3 w - - 0 1",["Qg8#"]],["2k2N2/8/2K2p2/p7/8/P5Q1/6n1/8 w - - 0 1",["Qc7#"]],["2k5/8/1K6/8/3Q1R2/1R1b4/q7/8 w - - 0 1",["Rf8#"]],["5n2/2Q4R/8/1p3B2/k7/2K5/2b5/6N1 w - - 0 1",["Qa7#"]]],"h":[["3k4/8/4K2P/8/1R6/6p1/2n1Q3/8 w - - 0 1",["Qxc2","Ke8","Rb8#"]],["2n5/8/6p1/8/8/5N2/2K1R3/k7 w - - 0 1",["Kb3","Ne7","Re1#"]],["1K2k3/8/6pp/1P6/7p/2Q2B2/8/8 w - - 0 1",["Qf6","Kd7","Bc6#"]],["8/2n5/6p1/8/k1B5/6Q1/4R3/3K4 w - - 0 1",["Qb3+","Ka5","Ra2#"]],["5K1k/8/1p6/4P3/6B1/1r6/1R6/8 w - - 0 1",["Rh2+","Rh3","Rxh3#"]],["7k/1p1K4/2Q5/8/8/5B2/8/8 w - - 0 1",["Qh6+","Kg8","Bd5#"]],["k3K3/6Q1/8/1r2N3/1R6/2b5/8/8 w - - 0 1",["Rxb5","Bb4","Qb7#"]],["6k1/8/6K1/4r3/8/p2N4/8/2R3N1 w - - 0 1",["Rc8+","Re8","Rxe8#"]],["3K3k/8/3p2r1/5Q2/8/8/5B2/8 w - - 0 1",["Qxg6","d5","Bd4#"]],["7q/k6n/2K5/3P2Q1/7R/8/8/8 w - - 0 1",["Qe7+","Ka8","Qb7#"]],["k7/8/2pK3P/8/8/1R6/8/8 w - - 0 1",["Kc7","Ka7","Ra3#"]],["6k1/7p/7K/8/8/N7/8/7R w - - 0 1",["Rf1","Kh8","Rf8#"]],["B6k/2p5/4Q3/8/8/7K/8/3B4 w - - 0 1",["Qh6+","Kg8","Bd5#"]],["7k/8/1R3P2/6K1/8/7p/8/8 w - - 0 1",["Kg6","Kg8","Rb8#"]],["5k1b/6RK/8/8/4p3/4n3/8/4Q3 w - - 0 1",["Qb4+","Ke8","Qb8#"]],["8/7k/pR6/6p1/4P3/2Q5/7K/8 w - - 0 1",["Qc7+","Kg8","Rb8#"]],["8/2pk1K2/6B1/5p2/7p/8/8/4QR2 w - - 0 1",["Qe6+","Kd8","Qe8#"]],["4k3/3R4/3P4/p7/4K3/8/8/5R2 w - - 0 1",["Re7+","Kd8","Rf8#"]],["6k1/3N4/8/6K1/8/2p5/4Q3/8 w - - 0 1",["Kg6","Kh8","Qe8#"]],["8/k1N5/6p1/4B3/8/8/3K4/4R3 w - - 0 1",["Rb1","g5","Bd4#"]],["5K1k/7p/1B6/8/4P1r1/8/8/7R w - - 0 1",["Bd4+","Rg7","Bxg7#"]],["1k6/5r1R/8/5R2/7K/8/8/8 w - - 0 1",["Rfxf7","Kc8","Rf8#"]],["b3k3/8/7K/B7/1R6/1Q6/8/8 w - - 0 1",["Qe6+","Kf8","Rb8#"]],["3N1kr1/8/3R4/4Q3/K7/7p/8/8 w - - 0 1",["Qf6+","Ke8","Qf7#"]],["8/2r5/Q7/8/7P/8/8/3KN2k w - - 0 1",["Qf1+","Kh2","Qg2#"]],["3Q4/4p3/8/6K1/4B3/8/5N1k/8 w - - 0 1",["Ng4+","Kg3","Qd3#"]],["k7/8/3K4/7R/8/1Pp5/8/8 w - - 0 1",["Kc7","Ka7","Ra5#"]],["2R5/8/k7/8/8/1p1K4/8/6Q1 w - - 0 1",["Rb8","Ka5","Qa7#"]],["1K6/8/kp3Q2/7b/2R3r1/8/8/8 w - - 0 1",["Qa1+","Kb5","Qa4#"]],["8/k6p/8/5Q2/8/8/7K/6R1 w - - 0 1",["Qb5","Ka8","Ra1#"]],["6k1/2K5/8/2p4R/5R2/8/8/3B4 w - - 0 1",["Rg5+","Kh8","Rh4#"]],["7k/1R6/5b2/R7/1N1p4/7p/3K4/8 w - - 0 1",["Ra8+","Bd8","Rxd8#"]],["7k/1r6/3Q4/5P2/8/5p2/5R2/4K3 w - - 0 1",["Qf8+","Kh7","Rh2#"]],["7k/r7/5P2/1p2K3/Q6p/8/7N/8 w - - 0 1",["Qxa7","Kg8","Qg7#"]],["8/7B/5p2/8/7K/2R5/7k/2Q2b2 w - - 0 1",["Qxf1","f5","Rh3#"]],["8/2p5/8/3N4/kP6/3Kp3/8/4Q3 w - - 0 1",["Kc4","c6","Qa1#"]],["B1k5/1R6/3K4/8/8/7N/1q6/8 w - - 0 1",["Rxb2","Kd8","Rb8#"]],["8/p7/8/7k/2PQ4/p7/3R3K/8 w - - 0 1",["Rg2","a6","Qh8#"]],["7k/1K6/1p6/8/8/3Q4/3RP3/8 w - - 0 1",["Qg6","b5","Rd8#"]],["2B3k1/3R4/8/2K5/2p5/2n2Q2/8/1q6 w - - 0 1",["Qf7+","Kh8","Rd8#"]],["8/2K5/k7/2p4R/8/8/1P6/8 w - - 0 1",["Rxc5","Ka7","Ra5#"]],["8/8/8/3Kp3/k7/3P4/8/6Q1 w - - 0 1",["Kc4","e4","Qa7#"]],["k2K4/7p/5N2/3R4/8/1P6/8/8 w - - 0 1",["Kc7","Ka7","Ra5#"]],["4B3/3K4/k7/7p/5QP1/8/8/8 w - - 0 1",["Kc7","Ka7","Qa4#"]],["7k/8/B5Kp/8/7B/8/8/8 w - - 0 1",["Bc4","h5","Bf6#"]]]};
+const GAMES=[{"tr": "Opera Oyunu — Morphy, Paris 1858", "en": "The Opera Game — Morphy, Paris 1858", "m": ["e4", "e5", "Nf3", "d6", "d4", "Bg4", "dxe5", "Bxf3", "Qxf3", "dxe5", "Bc4", "Nf6", "Qb3", "Qe7", "Nc3", "c6", "Bg5", "b5", "Nxb5", "cxb5", "Bxb5+", "Nbd7", "O-O-O", "Rd8", "Rxd7", "Rxd7", "Rd1", "Qe6", "Bxd7+", "Nxd7", "Qb8+", "Nxb8", "Rd8#"]}, {"tr": "Légal Matı — Légal, Paris 1750", "en": "Légal's Mate — Légal, Paris 1750", "m": ["e4", "e5", "Nf3", "d6", "Bc4", "Bg4", "Nc3", "g6", "Nxe5", "Bxd1", "Bxf7+", "Ke7", "Nd5#"]}, {"tr": "Réti – Tartakower, Viyana 1910", "en": "Réti – Tartakower, Vienna 1910", "m": ["e4", "c6", "d4", "d5", "Nc3", "dxe4", "Nxe4", "Nf6", "Qd3", "e5", "dxe5", "Qa5+", "Bd2", "Qxe5", "O-O-O", "Nxe4", "Qd8+", "Kxd8", "Bg5+", "Kc7", "Bd8#"]}, {"tr": "Ed. Lasker – Thomas, Londra 1912 (şah avı)", "en": "Ed. Lasker – Thomas, London 1912 (king hunt)", "m": ["d4", "e6", "Nf3", "f5", "Nc3", "Nf6", "Bg5", "Be7", "Bxf6", "Bxf6", "e4", "fxe4", "Nxe4", "b6", "Ne5", "O-O", "Bd3", "Bb7", "Qh5", "Qe7", "Qxh7+", "Kxh7", "Nxf6+", "Kh6", "Neg4+", "Kg5", "h4+", "Kf4", "g3+", "Kf3", "Be2+", "Kg2", "Rh2+", "Kg1", "Kd2#"]}, {"tr": "Adams – Torre, New Orleans 1920", "en": "Adams – Torre, New Orleans 1920", "m": ["e4", "e5", "Nf3", "d6", "d4", "exd4", "Qxd4", "Nc6", "Bb5", "Bd7", "Bxc6", "Bxc6", "Nc3", "Nf6", "O-O", "Be7", "Nd5", "Bxd5", "exd5", "O-O", "Bg5", "c6", "c4", "cxd5", "cxd5", "Re8", "Rfe1", "a5", "Re2", "Rc8", "Rae1", "Qd7", "Bxf6", "Bxf6", "Qg4", "Qb5", "Qc4", "Qd7", "Qc7", "Qb5", "a4", "Qxa4", "Re4", "Qb5", "Qxb7"]}, {"tr": "Englund Gambiti tuzağı", "en": "Englund Gambit trap", "m": ["d4", "e5", "dxe5", "Nc6", "Nf3", "Qe7", "Bf4", "Qb4+", "Bd2", "Qxb2", "Bc3", "Bb4", "Qd2", "Bxc3", "Qxc3", "Qc1#"]}, {"tr": "Çoban Matı", "en": "Scholar's Mate", "m": ["e4", "e5", "Bc4", "Nc6", "Qh5", "Nf6", "Qxf7#"]}, {"tr": "Aptal Matı", "en": "Fool's Mate", "m": ["f3", "e5", "g4", "Qh4#"]}];
+const OPEN=["e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+", "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6", "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 O-O", "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7", "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6", "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4", "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6", "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O", "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3 Nc6 O-O Be7", "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5", "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5 Bc4 e6 Bd2 c6", "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7", "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6", "e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 b5 f3 Nd7 h4 h5"];
+
+/* ---------- temel ---------- */
 const $=s=>document.querySelector(s);
 const FILES='abcdefgh';
 const N=(f,r)=>FILES[f]+(r+1);
 const P=s=>[FILES.indexOf(s[0]),+s[1]-1];
 const on=(f,r)=>f>=0&&f<8&&r>=0&&r<8;
-const rnd=n=>Math.floor(Math.random()*n);
+let R=Math.random;
+const rnd=n=>Math.floor(R()*n);
 const pick=a=>a[rnd(a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const uniq=a=>[...new Set(a)];
 const ALL=[];for(let r=0;r<8;r++)for(let f=0;f<8;f++)ALL.push(N(f,r));
 const sortSq=a=>a.slice().sort();
-// Türkçe ekler: bir, iki, üç, dört, beş, altı, yedi, sekiz
-const SUF={de:["","'de","'de","'te","'te","'te","'da","'de","'de"],den:["","'den","'den","'ten","'ten","'ten","'dan","'den","'den"],e:["","'e","'ye","'e","'e","'e","'ya","'ye","'e"]};
-const loc=s=>s+SUF.de[s[1]],locki=s=>loc(s)+'ki',abl=s=>s+SUF.den[s[1]],dat=s=>s+SUF.e[s[1]];
-const NAME={K:'şah',Q:'vezir',R:'kale',B:'fil',N:'at',P:'piyon'};
-const GLYPH={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
-const COL={w:'beyaz',b:'siyah'};
-const cap=s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);
 const isLight=(f,r)=>(f+r)%2===1;
+const lightSq=s=>{const[f,r]=P(s);return isLight(f,r)};
 const dist=(a,b)=>{const[x1,y1]=P(a),[x2,y2]=P(b);return Math.max(Math.abs(x1-x2),Math.abs(y1-y2))};
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const DIRS={R:[[1,0],[-1,0],[0,1],[0,-1]],B:[[1,1],[1,-1],[-1,1],[-1,-1]]};DIRS.Q=DIRS.R.concat(DIRS.B);
 const KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
 function targets(t,c,sq,occ={}){
@@ -183,197 +2218,381 @@ function nearWrongs(origin,exclude,k,spread){
   const c=shuffle(ALL.filter(s=>s!==origin&&!exclude.includes(s))).sort((a,b)=>dist(origin,a)-dist(origin,b));
   return shuffle(c.slice(0,Math.max(spread,k))).slice(0,k);
 }
-function mc(text,correct,wrongs,explain,fixed){const opts=fixed||shuffle([correct,...wrongs]);return{kind:'mc',text,opts,ans:opts.indexOf(correct),explain}}
+const mkOpts=(correct,wrongs)=>{const opts=shuffle([correct,...wrongs]);return{opts,ans:opts.indexOf(correct)}};
 
-/* ---------- Okuma soruları ---------- */
-function rMove(d,can){
-  const types=d===0?['N','R','B','K']:['N','R','B','Q','K'];
-  for(;;){
-    const t=pick(types),sq=pick(ALL),leg=targets(t,'w',sq);
-    if(!can&&leg.length<4)continue;
-    const ex=`${cap(NAME[t])} ${abl(sq)} şu karelere gidebilir: ${sortSq(leg).join(', ')}.`;
-    if(can){const v=Math.random()<.5?['hangisine','gidebilir']:['hangisini','tehdit eder'];
-      return mc(`${locki(sq)} ${NAME[t]}, aşağıdaki karelerden ${v[0]} ${v[1]}?`,pick(leg),nearWrongs(sq,leg,3,SPREAD[d]),ex)}
-    return mc(`${locki(sq)} ${NAME[t]}, aşağıdaki karelerden hangisine gidemez?`,nearWrongs(sq,leg,1,SPREAD[d])[0],shuffle(leg).slice(0,3),ex);
-  }
-}
-function rColor(){const sq=pick(ALL),[f,r]=P(sq),o=['Beyaz','Siyah'];
-  return mc(`${sq} hangi renk kare?`,isLight(f,r)?'Beyaz':'Siyah',[],`İpucu: a1 siyahtır. Harf sırası (a=1…h=8) + rakam çiftse kare siyah, tekse beyazdır.`,o)}
-function rSameColor(){const a=pick(ALL);let b;do b=pick(ALL);while(b===a);const[x,y]=P(a),[u,v]=P(b),same=isLight(x,y)===isLight(u,v);
-  return mc(`${a} ve ${b} aynı renk mi?`,same?'Evet':'Hayır',[],`${a} ${isLight(x,y)?'beyaz':'siyah'}, ${b} ${isLight(u,v)?'beyaz':'siyah'}.`,['Evet','Hayır'])}
-function rDiag(){const a=pick(ALL),dg=targets('B','w',a);let b;
-  if(Math.random()<.5)b=pick(dg);else{const[f,r]=P(a);const same=ALL.filter(s=>s!==a&&!dg.includes(s)&&(()=>{const[x,y]=P(s);return isLight(x,y)===isLight(f,r)})());b=pick(same)}
-  const yes=dg.includes(b);
-  return mc(`${a} ve ${b} aynı çapraz üzerinde mi?`,yes?'Evet':'Hayır',[],`${abl(a)} geçen çaprazlar: ${sortSq(dg).join(', ')}.`,['Evet','Hayır'])}
-function rPawn(){const c=pick(['w','b']);let sq;do sq=pick(ALL);while(sq[1]==='1'||sq[1]==='8');
+/* ---------- kayıt ---------- */
+const DEF=()=>({lang:(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en',voice:false,cfg:{types:['coord','read','mem'],d:1,n:20},best:{},mist:[],st:{days:{},types:{},heat:{w:{},b:{}}},daily:{last:'',streak:0},speed:0});
+let DB=DEF();
+try{const s=JSON.parse(localStorage.getItem('blindo')||'null');if(s){DB=Object.assign(DEF(),s);DB.st=Object.assign(DEF().st,s.st||{});DB.st.heat=Object.assign({w:{},b:{}},DB.st.heat);DB.daily=Object.assign(DEF().daily,s.daily||{})}}catch(e){}
+const save=()=>{try{localStorage.setItem('blindo',JSON.stringify(DB))}catch(e){}};
+
+/* ---------- dil ---------- */
+let lg=DB.lang;
+const PN={tr:{K:'şah',Q:'vezir',R:'kale',B:'fil',N:'at',P:'piyon'},en:{K:'king',Q:'queen',R:'rook',B:'bishop',N:'knight',P:'pawn'}};
+const CN={tr:{w:'beyaz',b:'siyah'},en:{w:'white',b:'black'}};
+const LET={tr:{K:'Ş',Q:'V',R:'K',B:'F',N:'A'},en:{K:'K',Q:'Q',R:'R',B:'B',N:'N'}};
+const cap=s=>s.charAt(0).toLocaleUpperCase(lg)+s.slice(1);
+const pdl=c=>CN[lg][c[0]]+' '+PN[lg][c[1]];
+const pd=c=>cap(pdl(c));
+const SUF={de:["","'de","'de","'te","'te","'te","'da","'de","'de"],den:["","'den","'den","'ten","'ten","'ten","'dan","'den","'den"],e:["","'e","'ye","'e","'e","'e","'ya","'ye","'e"]};
+const loc=s=>s+SUF.de[s[1]],locki=s=>loc(s)+'ki',abl=s=>s+SUF.den[s[1]],dat=s=>s+SUF.e[s[1]];
+const san=s=>lg==='en'?s:s.replace(/^[KQRBN]/,c=>LET.tr[c]).replace(/=([QRBN])/,(m,c)=>'='+LET.tr[c]);
+function fmtMoves(arr,hlLast){return arr.map((m,i)=>{const s=(i%2===0?(i/2+1)+'. ':'')+san(m);return hlLast&&i===arr.length-1?`<span class="new">${s}</span>`:s}).join(' ')}
+function sayMove(s){const tr=lg==='tr';if(s.startsWith('O-O-O'))return tr?'uzun rok':'castles long';if(s.startsWith('O-O'))return tr?'kısa rok':'castles short';
+  const m=s.match(/^([KQRBN])?([a-h]?[1-8]?)(x)?([a-h][1-8])(=([QRBN]))?([+#])?$/);if(!m)return s;
+  const o=[];if(m[1])o.push(PN[lg][m[1]]);if(m[2])o.push(m[2]);if(m[3])o.push(tr?'alır':'takes');o.push(m[4]);
+  if(m[6])o.push(tr?PN.tr[m[6]]+' olur':'promotes to '+PN.en[m[6]]);if(m[7])o.push(m[7]==='#'?(tr?'mat':'checkmate'):(tr?'şah':'check'));return o.join(' ')}
+
+const I={tr:{
+ sub:'körebe satranç',daily:'Günlük antrenman',speed:'Hız modu',mistakes:'Hatalarım',free:'Serbest antrenman',difficulty:'Zorluk',count:'Soru sayısı',start:'Başla',stats:'İstatistikler',
+ voiceOn:'Ses: açık',voiceOff:'Ses: kapalı',quit:'← Çık',back:'← Geri',streakS:'Seri',blind:'Tahta kapalı, kafandan düşün',finished:'Antrenman bitti',again:'Tekrar oyna',menu:'Ana menü',
+ diffs:['Kolay','Orta','Zor'],
+ hints:['Tahta yönü sabit · temel hareketler · 3 taş 4 sn · 4 hamle (liste açık) · 1 hamlede mat, az taş','Vezir, piyon, şah çekme soruları · 5 taş 3 sn · 8 hamle tek tek · 1 hamlede mat, kalabalık','Tahta yönü her soruda değişir · engelli hatlar, çift tehdit · 7 taş 2 sn · 12 hamle, sadece son hamle görünür · 2 hamlede mat'],
+ types:{coord:['Koordinat','Kareye dokun ya da işaretli kareyi bil'],read:['Okuma','Tahtasız: hangi kareye gider, neyi tehdit eder'],mem:['Hafıza','Pozisyon kaybolur: taş hangi karedeydi?'],seq:['Hamle takibi','Açılış hamlelerini kafandan takip et'],famous:['Ünlü oyunlar','Klasik oyunları kafandan takip et'],puzzle:['Tahtasız bulmaca','Pozisyon yazıyla verilir, matı bul']},
+ dailyNew:'15 soru, hepsi karışık',dailyDone:n=>`Bugün tamam ✓ · ${n} gün seri`,dailyStreak:n=>n?`${n} gün seri · bugün bekliyor`:'15 soru, hepsi karışık',
+ speedS:b=>b?`60 sn · rekor ${b}`:'60 saniyede kaç kare?',mistS:n=>n?`${n} soru bekliyor`:'Henüz hata yok',
+ bestLine:(s,n,t)=>`Bu ayarlarla rekorun: ${s}/${n} · ${t} sn/soru`,
+ tap:'Bu kareye dokun',whichHl:'İşaretli kare hangisi?',fromW:'Beyaz tarafından',fromB:'Siyah tarafından',memorize:s=>`Pozisyonu ezberle… (${s} sn)`,
+ follow:'Hamleleri takip et…',ok:'✓ Doğru',no:'✗ Yanlış',cont:'Devam →',sec:'sn',
+ rightSq:(a,b)=>`Doğru kare: ${a}. Sen ${b} seçtin.`,
+ avgLine:(p,a,m)=>`%${p} doğru · ortalama ${a} sn · en uzun seri ${m}`,newRec:'Yeni rekor',recWas:(s,n)=>`Rekorun: ${s}/${n}`,byType:'Egzersize göre',diffL:'Zorluk',
+ speedRes:'60 saniyede doğru kare',speedLeft:s=>`⏱ ${s}`,
+ light:'Beyaz',dark:'Siyah',yes:'Evet',no2:'Hayır',never:'Gidemez',empty:'Boş',
+ total:'Toplam soru',acc:'Doğruluk',actStreak:'Gün üst üste',dStreak:'Günlük seri',last30:'Son 30 gün (doğruluk)',ago30:'30 gün önce',today:'bugün',
+ heat:'Kare ısı haritası',heatHint:'Kırmızı: en çok yanıldığın kareler. Kareye dokun.',heatInfo:(s,e,n)=>`${s}: ${n} sorunun ${e} tanesinde hata`,heatNone:s=>`${s}: henüz veri yok`,
+ noData:'Henüz veri yok. Birkaç antrenman yap, burada görünecek.',reset:'İstatistikleri sıfırla',resetSure:'Emin misin? Tekrar dokun',
+ white:'Beyaz',black:'Siyah',pawns:'piyonlar',pawn:'piyon',mateIn:n=>`Beyaz oynar, ${n} hamlede mat.`,first:'İlk hamle hangisi?',sol:'Çözüm',sampleDef:'(örnek savunma)',finalPos:'Son pozisyon tahtada.'
+},en:{
+ sub:'blindfold chess trainer',daily:'Daily workout',speed:'Speed mode',mistakes:'My mistakes',free:'Free practice',difficulty:'Difficulty',count:'Questions',start:'Start',stats:'Statistics',
+ voiceOn:'Voice: on',voiceOff:'Voice: off',quit:'← Quit',back:'← Back',streakS:'Streak',blind:'Board hidden, think in your head',finished:'Session complete',again:'Play again',menu:'Main menu',
+ diffs:['Easy','Medium','Hard'],
+ hints:['Fixed board side · basic moves · 3 pieces 4 s · 4 moves (list visible) · mate in 1, few pieces','Queen, pawn and check questions · 5 pieces 3 s · 8 moves one by one · mate in 1, busier','Board side changes every question · blocked lines, double attacks · 7 pieces 2 s · 12 moves, only the last one shown · mate in 2'],
+ types:{coord:['Coordinates','Tap the square or name the highlighted one'],read:['Reading','No board: where can it go, what does it attack'],mem:['Memory','The position vanishes: where was the piece?'],seq:['Move tracking','Follow opening moves in your head'],famous:['Famous games','Follow classic games in your head'],puzzle:['Blind puzzles','Position given as text, find the mate']},
+ dailyNew:'15 mixed questions',dailyDone:n=>`Done today ✓ · ${n}-day streak`,dailyStreak:n=>n?`${n}-day streak · today waiting`:'15 mixed questions',
+ speedS:b=>b?`60 s · best ${b}`:'How many squares in 60 s?',mistS:n=>n?`${n} waiting`:'No mistakes yet',
+ bestLine:(s,n,t)=>`Your best with these settings: ${s}/${n} · ${t} s/question`,
+ tap:'Tap this square',whichHl:'Which square is highlighted?',fromW:'White side',fromB:'Black side',memorize:s=>`Memorize the position… (${s} s)`,
+ follow:'Follow the moves…',ok:'✓ Correct',no:'✗ Wrong',cont:'Continue →',sec:'s',
+ rightSq:(a,b)=>`Correct square: ${a}. You chose ${b}.`,
+ avgLine:(p,a,m)=>`${p}% correct · avg ${a} s · best streak ${m}`,newRec:'New record',recWas:(s,n)=>`Your best: ${s}/${n}`,byType:'By exercise',diffL:'Difficulty',
+ speedRes:'correct squares in 60 seconds',speedLeft:s=>`⏱ ${s}`,
+ light:'Light',dark:'Dark',yes:'Yes',no2:'No',never:'Never',empty:'Empty',
+ total:'Questions',acc:'Accuracy',actStreak:'Days in a row',dStreak:'Daily streak',last30:'Last 30 days (accuracy)',ago30:'30 days ago',today:'today',
+ heat:'Square heat map',heatHint:'Red: squares you miss most. Tap a square.',heatInfo:(s,e,n)=>`${s}: wrong ${e} of ${n}`,heatNone:s=>`${s}: no data yet`,
+ noData:'No data yet. Do a few sessions and it will show up here.',reset:'Reset statistics',resetSure:'Sure? Tap again',
+ white:'White',black:'Black',pawns:'pawns',pawn:'pawn',mateIn:n=>`White to move, mate in ${n}.`,first:'Which is the first move?',sol:'Solution',sampleDef:'(sample defence)',finalPos:'Final position is on the board.'
+}};
+const t=(k,...a)=>{const v=I[lg][k];return typeof v==='function'?v(...a):v};
+const TYPES=['coord','read','mem','seq','famous','puzzle'];
+
+/* ---------- soru üreticileri (veri) ---------- */
+function gMove(d,m){const types=d===0?['N','R','B','K']:['N','R','B','Q','K'];
+  for(;;){const tp=pick(types),sq=pick(ALL),leg=targets(tp,'w',sq);
+    if(m==='cannot'){if(leg.length<4)continue;return{g:'rMove',t:tp,sq,m,...mkOpts(nearWrongs(sq,leg,1,SPREAD[d])[0],shuffle(leg).slice(0,3))}}
+    return{g:'rMove',t:tp,sq,m,...mkOpts(pick(leg),nearWrongs(sq,leg,3,SPREAD[d]))}}}
+const gColor=()=>{const sq=pick(ALL);return{g:'rColor',sq,opts:['light','dark'],ans:lightSq(sq)?0:1}};
+const gSameColor=()=>{const a=pick(ALL);let b;do b=pick(ALL);while(b===a);return{g:'rSameColor',a,b,opts:['yes','no'],ans:lightSq(a)===lightSq(b)?0:1}};
+function gDiag(){const a=pick(ALL),dg=targets('B','w',a);let b;
+  if(R()<.5)b=pick(dg);else b=pick(ALL.filter(s=>s!==a&&!dg.includes(s)&&lightSq(s)===lightSq(a)));
+  return{g:'rDiag',a,b,opts:['yes','no'],ans:dg.includes(b)?0:1}}
+function gPawn(){const c=pick(['w','b']);let sq;do sq=pick(ALL);while(sq[1]==='1'||sq[1]==='8');
   const[f,r]=P(sq),d=c==='w'?1:-1,atk=targets('P',c,sq);
   const cand=[[0,d],[0,2*d],[-1,-d],[1,-d],[-1,0],[1,0],[0,-d]].filter(([x,y])=>on(f+x,r+y)).map(([x,y])=>N(f+x,r+y));
   let wr=shuffle(cand).slice(0,3);if(wr.length<3)wr=wr.concat(nearWrongs(sq,atk.concat(wr),3-wr.length,8));
-  return mc(`${locki(sq)} ${COL[c]} piyon, aşağıdaki karelerden hangisini tehdit eder?`,pick(atk),wr,`${cap(COL[c])} piyon ${c==='w'?'yukarı (8. sıraya doğru)':'aşağı (1. sıraya doğru)'} çapraz tehdit eder: ${sortSq(atk).join(', ')}. Düz ilerisini tehdit etmez.`)}
-function rBlock(){
-  for(let k=0;k<300;k++){
-    const t=pick(['Q','R','B']),sq=pick(ALL),empty=targets(t,'w',sq);
-    if(empty.length<7)continue;
-    const nb=2+rnd(2),occ={},list=[];
-    for(const s of shuffle(empty.filter(s=>dist(s,sq)<=4)).slice(0,nb)){
-      let pt=pick(['P','N','B','R']);if(pt==='P'&&(s[1]==='1'||s[1]==='8'))pt='N';
-      const p={t:pt,c:pick(['w','b'])};occ[s]=p;list.push([s,p]);
-    }
-    const leg=targets(t,'w',sq,occ).filter(s=>!occ[s]);
-    const shadow=empty.filter(s=>!leg.includes(s)&&!occ[s]);
-    if(!leg.length||shadow.length<2)continue;
-    const ns=Math.min(shadow.length,2+rnd(2));
-    const wr=shuffle(shadow).slice(0,ns).concat(nearWrongs(sq,empty,3-ns,8));
-    const others=list.map(([s,p])=>`${COL[p.c]} ${NAME[p.t]} ${loc(s)}`).join(', ');
-    return mc(`Beyaz ${NAME[t]} ${loc(sq)}. Diğer taşlar: ${others}. ${cap(NAME[t])} aşağıdaki boş karelerden hangisine gidebilir?`,pick(leg),wr,
-      `Taşlar hattı kesiyor. ${cap(NAME[t])} şu boş karelere gidebilir: ${sortSq(leg).join(', ')}.`);
-  }
-}
-function kPath(a,b){const par={[a]:null},q=[a];while(q.length){const s=q.shift();if(s===b)break;for(const n of targets('N','w',s))if(!(n in par)){par[n]=s;q.push(n)}}
-  const p=[];for(let s=b;s;s=par[s])p.unshift(s);return p}
-function rKnight(){let a,b,p;do{a=pick(ALL);b=pick(ALL);p=a===b?[a]:kPath(a,b)}while(p.length<3||p.length>5);
-  const o=['1','2','3','4','5'];return mc(`At ${abl(a)} ${dat(b)} en az kaç hamlede gider?`,String(p.length-1),[],`Örnek yol: ${p.join(' → ')}`,o)}
-function wpick(l){const tot=l.reduce((a,x)=>a+x[1],0);let r=Math.random()*tot;for(const[f,w]of l)if((r-=w)<0)return f();return l[0][0]()}
+  return{g:'rPawn',c,sq,...mkOpts(pick(atk),wr)}}
+function gBlock(){for(;;){const tp=pick(['Q','R','B']),sq=pick(ALL),empty=targets(tp,'w',sq);if(empty.length<7)continue;
+  const occ={},others=[];
+  for(const s of shuffle(empty.filter(s=>dist(s,sq)<=4)).slice(0,2+rnd(2))){let pt=pick(['P','N','B','R']);if(pt==='P'&&(s[1]==='1'||s[1]==='8'))pt='N';const c=pick(['w','b']);occ[s]=1;others.push([s,c+pt])}
+  const leg=targets(tp,'w',sq,occ).filter(s=>!occ[s]),shadow=empty.filter(s=>!leg.includes(s)&&!occ[s]);
+  if(!leg.length||shadow.length<2)continue;const ns=Math.min(shadow.length,2+rnd(2));
+  return{g:'rBlock',t:tp,sq,others,...mkOpts(pick(leg),shuffle(shadow).slice(0,ns).concat(nearWrongs(sq,empty,3-ns,8)))}}}
+function kPath(a,b){const par={[a]:null},q=[a];while(q.length){const s=q.shift();if(s===b)break;for(const n of targets('N','w',s))if(!(n in par)){par[n]=s;q.push(n)}}const p=[];for(let s=b;s;s=par[s])p.unshift(s);return p}
+function gKnight(){let a,b,p;do{a=pick(ALL);b=pick(ALL);p=a===b?[a]:kPath(a,b)}while(p.length<3||p.length>5);return{g:'rKnight',a,b,path:p,opts:['1','2','3','4','5'],ans:p.length-2}}
+function gSteps(tp){let a,b,n;
+  if(tp==='B'){do{a=pick(ALL);b=pick(ALL)}while(a===b);const dg=targets('B','w',a);n=lightSq(a)!==lightSq(b)?'never':dg.includes(b)?'1':'2';
+    if(R()<.4&&n!=='never'){do b=pick(ALL);while(lightSq(b)===lightSq(a));n='never'}return{g:'rSteps',t:'B',a,b,opts:['1','2','never'],ans:['1','2','never'].indexOf(n)}}
+  do{a=pick(ALL);b=pick(ALL)}while(dist(a,b)<2);n=dist(a,b);const base=Math.max(1,Math.min(n-1-rnd(2),4));const opts=[0,1,2,3].map(i=>String(base+i));
+  return{g:'rSteps',t:'K',a,b,opts,ans:opts.indexOf(String(n))}}
+function gDouble(){for(;;){const n=pick(ALL);let b;do b=pick(ALL);while(b===n);
+  const an=targets('N','w',n),ab=targets('B','w',b,{[n]:1}).filter(s=>s!==n),inter=an.filter(s=>ab.includes(s)&&s!==b);
+  const only=uniq(an.concat(ab)).filter(s=>!inter.includes(s)&&s!==n&&s!==b);if(!inter.length||only.length<3)continue;
+  return{g:'rDouble',n,b,...mkOpts(pick(inter),shuffle(only).slice(0,3))}}}
+function gCheck(){for(;;){const tp=pick(['Q','R','B']),sq=pick(ALL),line=targets(tp,'w',sq).filter(s=>dist(s,sq)>=2);if(!line.length)continue;
+  const r=R();let k,blk=null,yes;
+  if(r<.4){k=pick(line);yes=true}
+  else if(r<.7){k=pick(line);const[f0,r0]=P(sq),[f1,r1]=P(k),dx=Math.sign(f1-f0),dy=Math.sign(r1-r0),btw=[];let x=f0+dx,y=r0+dy;while(N(x,y)!==k){btw.push(N(x,y));x+=dx;y+=dy}
+    if(!btw.length)continue;let pt=pick(['P','N','B']);const bs=pick(btw);if(pt==='P'&&(bs[1]==='1'||bs[1]==='8'))pt='N';blk=[bs,pick(['w','b'])+pt];yes=false}
+  else{const all=targets(tp,'w',sq);const near=ALL.filter(s=>s!==sq&&!all.includes(s)&&all.some(a=>dist(a,s)===1)&&dist(s,sq)>=2);if(!near.length)continue;k=pick(near);yes=false}
+  return{g:'rCheck',t:tp,sq,k,blk,opts:['yes','no'],ans:yes?0:1}}}
+const wp=l=>{const tot=l.reduce((a,x)=>a+x[1],0);let r=R()*tot;for(const[f,w]of l)if((r-=w)<0)return f();return l[0][0]()};
 const RPOOL=[
-  [[rColor,1],[rSameColor,.7],[()=>rMove(0,true),3]],
-  [[rColor,.4],[rSameColor,.4],[()=>rMove(1,true),2],[()=>rMove(1,false),1.5],[rPawn,1],[rDiag,1]],
-  [[()=>rMove(2,true),1.3],[()=>rMove(2,false),1],[rBlock,2],[rKnight,1.5],[rDiag,.6],[rPawn,.6]]];
+ [[gColor,1],[gSameColor,.6],[()=>gMove(0,R()<.5?'can':'threat'),3]],
+ [[gColor,.3],[gSameColor,.3],[()=>gMove(1,R()<.5?'can':'threat'),2],[()=>gMove(1,'cannot'),1.3],[gPawn,1],[gDiag,1],[()=>gSteps('K'),.6],[gCheck,1]],
+ [[()=>gMove(2,R()<.5?'can':'threat'),1.2],[()=>gMove(2,'cannot'),.8],[gBlock,1.6],[gKnight,1.2],[()=>gSteps('B'),.8],[gDouble,1.2],[gCheck,.8],[gDiag,.4]]];
 
-/* ---------- Koordinat ---------- */
-function genCoord(d){
-  if(d===2)S.orient=pick(['w','b']);
-  const sq=pick(ALL);
-  if(d===0||Math.random()<.55)return{kind:'tap',text:sq,target:sq,labels:d===0};
+function gCoord(d,o){if(d===2)o=pick(['w','b']);const sq=pick(ALL);
+  if(d===0||R()<.55)return{g:'cTap',sq,o};
   const[f,r]=P(sq),mir=N(7-f,7-r);
   const pool=uniq([N(7-f,r),N(f,7-r),...shuffle(ALL.filter(s=>dist(s,sq)===1))]).filter(s=>s!==sq&&s!==mir);
-  const wr=(mir!==sq?[mir]:[]).concat(shuffle(pool)).slice(0,3);
-  const q=mc('İşaretli kare hangisi?',sq,wr,`Doğru cevap: ${sq}.`);
-  return Object.assign(q,{kind:'mcB',hl:sq,labels:false});
-}
-
-/* ---------- Hafıza ---------- */
+  return{g:'cName',sq,o,...mkOpts(sq,(mir!==sq?[mir]:[]).concat(shuffle(pool)).slice(0,3))}}
+const KINGS={e1:'wK',e8:'bK'};
 const MEM=[{n:3,t:4000},{n:5,t:3000},{n:7,t:2000}];
-const KINGS={e1:{t:'K',c:'w'},e8:{t:'K',c:'b'}};
-const desc=p=>cap(COL[p.c])+' '+NAME[p.t];
-function genMem(d){
-  const combos=shuffle(['w','b'].flatMap(c=>[...'QRBNP'].map(t=>({c,t})))).slice(0,MEM[d].n);
+function gMem(d,o){
+  const combos=shuffle(['w','b'].flatMap(c=>[...'QRBNP'].map(x=>c+x))).slice(0,MEM[d].n);
   const pos={},free=shuffle(ALL.filter(s=>!KINGS[s]));
-  for(const p of combos){const s=free.find(s=>!pos[s]&&(p.t!=='P'||(s[1]!=='1'&&s[1]!=='8')));pos[s]=p}
-  const ent=Object.entries(pos),[sq,p]=pick(ent),base={pos,show:MEM[d].t,labels:d<2};
-  if(d===0||Math.random()<.6)return Object.assign(base,{kind:'memTap',target:sq,text:`${desc(p)} hangi karedeydi?`});
-  let wr=shuffle(ent.filter(([s])=>s!==sq).map(([,q])=>desc(q))).slice(0,3);
-  const absent=shuffle(['w','b'].flatMap(c=>[...'QRBNP'].map(t=>desc({c,t})))).filter(x=>x!==desc(p)&&!wr.includes(x));
+  for(const p of combos){const s=free.find(s=>!pos[s]&&(p[1]!=='P'||(s[1]!=='1'&&s[1]!=='8')));pos[s]=p}
+  const ent=Object.entries(pos),[sq,p]=pick(ent),base={pos,o,show:MEM[d].t};
+  if(d===0||R()<.6)return{g:'mTap',sq,...base};
+  let wr=shuffle(ent.filter(([s])=>s!==sq).map(([,q])=>q)).slice(0,3);
+  const absent=shuffle(['w','b'].flatMap(c=>[...'QRBNP'].map(x=>c+x))).filter(x=>x!==p&&!wr.includes(x));
   while(wr.length<3)wr.push(absent.pop());
-  const q=mc(`${loc(sq)} hangi taş vardı?`,desc(p),wr,`${loc(sq)} ${desc(p).toLocaleLowerCase('tr')} vardı.`);
-  return Object.assign(base,q,{kind:'memMC',hl:sq});
-}
+  return{g:'mWhat',sq,...base,...mkOpts(p,wr)}}
+function boardPos(c){const pos={};c.board().forEach((row,ri)=>row.forEach((x,fi)=>{if(x)pos[N(fi,7-ri)]=x.color+x.type.toUpperCase()}));return pos}
+function randMove(c){const ms=c.moves({verbose:true});if(!ms.length)return null;
+  const w=ms.map(m=>(m.captured?3:1)*(m.san.includes('+')?2:1)*(m.piece==='k'&&!m.flags.includes('k')&&!m.flags.includes('q')?.15:m.piece==='p'?1:2));
+  let r=R()*w.reduce((a,b)=>a+b,0);for(let i=0;i<ms.length;i++)if((r-=w[i])<0)return ms[i].san;return ms[0].san}
+function gSeq(d,famous){
+  const c=new Chess();let mv,gi=null;
+  if(famous){gi=rnd(GAMES.length);const all=GAMES[gi].m,L=all.length,rg=[[4,10],[6,18],[8,99]][d];const lo=Math.min(rg[0],L),hi=Math.min(rg[1],L);mv=all.slice(0,lo+rnd(hi-lo+1))}
+  else{const L=[4,8,12][d],line=pick(OPEN).split(' ');const k=d===0?L:L-rnd(Math.floor(L/2)+1);mv=line.slice(0,k)}
+  mv.forEach(m=>c.move(m));
+  if(!famous){const L=[4,8,12][d];while(mv.length<L&&!c.game_over()){const m=randMove(c);if(!m)break;c.move(m);mv.push(m)}}
+  const pos=boardPos(c),start=boardPos(new Chess()),cnt={};Object.values(pos).forEach(x=>cnt[x]=(cnt[x]||0)+1);
+  const ent=Object.entries(pos);
+  const cand=ent.filter(([s,x])=>cnt[x]===1&&start[s]!==x);
+  if(cand.length&&R()<.55){
+    const[sq,x]=pick(cand),origins=Object.entries(start).filter(([s,y])=>y===x&&s!==sq).map(([s])=>s);
+    const occ={};Object.keys(pos).forEach(s=>occ[s]=1);
+    let wr=uniq([...shuffle(origins).slice(0,1),...shuffle(targets(x[1],x[0],sq,occ)).slice(0,2),...nearWrongs(sq,[],6,10)]).filter(s=>s!==sq).slice(0,3);
+    return{g:'s',ty:famous?'famous':'seq',d,gi,mv,ask:'where',x,fen:c.fen(),...mkOpts(sq,wr)}}
+  const r=R();let sq;const moved=ent.filter(([s,x])=>start[s]!==x).map(([s])=>s),vac=Object.keys(start).filter(s=>!pos[s]);
+  sq=r<.5&&moved.length?pick(moved):r<.8&&vac.length?pick(vac):pick(Object.keys(pos));
+  const right=pos[sq]||'empty';
+  let wr=uniq([start[sq]||'empty',...shuffle(Object.values(pos)),'empty']).filter(x=>x!==right).slice(0,3);
+  return{g:'s',ty:famous?'famous':'seq',d,gi,mv,ask:'what',sq,fen:c.fen(),...mkOpts(right,wr)}}
+function gPuz(d){const[fen,sol]=pick(PUZ['emh'[d]]);const c=new Chess(fen);
+  const ms=c.moves({verbose:true}).filter(m=>m.san!==sol[0]);
+  const ch=shuffle(ms.filter(m=>m.san.includes('+'))),cp=shuffle(ms.filter(m=>m.captured&&!m.san.includes('+'))),rs=shuffle(ms.filter(m=>!m.san.includes('+')&&!m.captured));
+  const wr=uniq([...ch.slice(0,2),...cp.slice(0,1),...rs,...cp,...ch].map(m=>m.san)).slice(0,3);
+  return{g:'p',ty:'puzzle',fen,sol,...mkOpts(sol[0],wr)}}
+const GEN={coord:gCoord,read:d=>Object.assign(wp(RPOOL[d]),{ty:'read'}),mem:gMem,seq:d=>gSeq(d,false),famous:d=>gSeq(d,true),puzzle:gPuz};
+function gen(ty,d,o){const q=GEN[ty](d,o);q.ty=ty;return q}
 
-/* ---------- Ayarlar ---------- */
-const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let cfg=store.get('kb_cfg',{types:['coord','read','mem'],d:1,n:20});
-const HINT=['Tahta yönü antrenman boyunca sabit · Temel taş hareketleri ve kare renkleri · 3 taş, 4 saniye',
-  'Tahta yönü antrenman boyunca sabit · Vezir, piyon tehdidi, "gidemez" ve çapraz soruları · 5 taş, 3 saniye',
-  'Tahta yönü her soruda değişebilir · Engelli hatlar, at mesafesi · 7 taş, 2 saniye'];
-const TNAME={coord:'Koordinat',read:'Okuma',mem:'Hafıza'};
-const bestKey=()=>`kb_best_${cfg.types.slice().sort().join('-')}_${cfg.d}_${cfg.n}`;
+/* ---------- soruyu ekrana çevir ---------- */
+const optL=v=>({light:t('light'),dark:t('dark'),yes:t('yes'),no:t('no2'),never:t('never'),empty:t('empty')}[v]||v);
+function fenPos(fen){const c=new Chess(fen);return boardPos(c)}
+function listSide(pos,c){const ord='KQRBNP',arr=Object.entries(pos).filter(([,x])=>x[0]===c).map(([s,x])=>[x[1],s]).sort((a,b)=>ord.indexOf(a[0])-ord.indexOf(b[0])||a[1].localeCompare(b[1]));
+  const out=arr.filter(x=>x[0]!=='P').map(([x,s])=>LET[lg][x]+s),pw=arr.filter(x=>x[0]==='P').map(x=>x[1]);
+  if(pw.length)out.push((pw.length>1?t('pawns'):t('pawn'))+' '+pw.join(', '));return out.join(', ')}
+function solLine(sol){return sol.map((m,i)=>(i%2===0?(i/2+1)+'. ':'')+san(m)).join(' ')}
+function view(q){const tr=lg==='tr';
+  const mc=(text,opts,explain,extra)=>Object.assign({kind:'mc',text,opts:opts.map(optL),ans:q.ans,explain},extra||{});
+  switch(q.g){
+  case 'cTap':return{kind:'tap',big:true,text:q.sq,say:q.sq,target:q.sq,board:{pos:KINGS,o:q.o}};
+  case 'cName':return mc(t('whichHl'),q.opts,'',{board:{pos:KINGS,o:q.o,hl:q.sq},markHl:q.sq});
+  case 'mTap':return{kind:'tap',text:tr?`${pd(q.pos[q.sq])} hangi karedeydi?`:`Where was the ${pdl(q.pos[q.sq])}?`,target:q.sq,mem:{pos:Object.assign({},q.pos,KINGS),o:q.o,show:q.show}};
+  case 'mWhat':return Object.assign(mc(tr?`${loc(q.sq)} hangi taş vardı?`:`Which piece was on ${q.sq}?`,q.opts.map(pd),''),{mem:{pos:Object.assign({},q.pos,KINGS),o:q.o,show:q.show,hl:q.sq},markHl:q.sq});
+  case 'rMove':{const n=PN[lg][q.t],leg=sortSq(targets(q.t,'w',q.sq)).join(', ');
+    const text=tr?`${locki(q.sq)} ${n}, aşağıdaki karelerden ${q.m==='threat'?'hangisini tehdit eder':q.m==='cannot'?'hangisine gidemez':'hangisine gidebilir'}?`
+      :q.m==='threat'?`Which square does the ${n} on ${q.sq} attack?`:q.m==='cannot'?`Which square can the ${n} on ${q.sq} NOT move to?`:`Which square can the ${n} on ${q.sq} move to?`;
+    return mc(text,q.opts,tr?`${cap(n)} ${abl(q.sq)} şu karelere gidebilir: ${leg}.`:`From ${q.sq} the ${n} can go to: ${leg}.`)}
+  case 'rColor':return mc(tr?`${q.sq} hangi renk kare?`:`What colour is ${q.sq}?`,q.opts,tr?'İpucu: a1 siyahtır. Harf sırası (a=1…h=8) + rakam çiftse kare siyah, tekse beyazdır.':'Tip: a1 is dark. File number (a=1…h=8) + rank: even is dark, odd is light.');
+  case 'rSameColor':return mc(tr?`${q.a} ve ${q.b} aynı renk mi?`:`Are ${q.a} and ${q.b} the same colour?`,q.opts,`${q.a}: ${lightSq(q.a)?t('light'):t('dark')} · ${q.b}: ${lightSq(q.b)?t('light'):t('dark')}`);
+  case 'rDiag':return mc(tr?`${q.a} ve ${q.b} aynı çapraz üzerinde mi?`:`Are ${q.a} and ${q.b} on the same diagonal?`,q.opts,(tr?`${abl(q.a)} geçen çaprazlar: `:`Diagonals through ${q.a}: `)+sortSq(targets('B','w',q.a)).join(', '));
+  case 'rPawn':{const atk=sortSq(targets('P',q.c,q.sq)).join(', ');
+    return mc(tr?`${locki(q.sq)} ${CN.tr[q.c]} piyon, aşağıdaki karelerden hangisini tehdit eder?`:`Which square does the ${CN.en[q.c]} pawn on ${q.sq} attack?`,q.opts,
+      tr?`${cap(CN.tr[q.c])} piyon ${q.c==='w'?'yukarı (8. sıraya doğru)':'aşağı (1. sıraya doğru)'} çapraz tehdit eder: ${atk}. Düz ilerisini tehdit etmez.`:`A ${CN.en[q.c]} pawn attacks diagonally ${q.c==='w'?'upward (towards rank 8)':'downward (towards rank 1)'}: ${atk}. Never straight ahead.`)}
+  case 'rBlock':{const n=PN[lg][q.t],occ={};q.others.forEach(([s])=>occ[s]=1);const leg=sortSq(targets(q.t,'w',q.sq,occ).filter(s=>!occ[s])).join(', ');
+    const oth=q.others.map(([s,x])=>tr?`${pdl(x)} ${loc(s)}`:`${pdl(x)} on ${s}`).join(', ');
+    return mc(tr?`Beyaz ${n} ${loc(q.sq)}. Diğer taşlar: ${oth}. ${cap(n)} aşağıdaki boş karelerden hangisine gidebilir?`:`White ${n} on ${q.sq}. Other pieces: ${oth}. Which empty square can the ${n} move to?`,q.opts,
+      tr?`Taşlar hattı kesiyor. ${cap(n)} şu boş karelere gidebilir: ${leg}.`:`The pieces block the lines. The ${n} can reach: ${leg}.`)}
+  case 'rKnight':return mc(tr?`At ${abl(q.a)} ${dat(q.b)} en az kaç hamlede gider?`:`Fewest moves for a knight from ${q.a} to ${q.b}?`,q.opts,(tr?'Örnek yol: ':'Sample path: ')+q.path.join(' → '),{cols:5});
+  case 'rSteps':if(q.t==='B')return mc(tr?`Fil ${abl(q.a)} ${dat(q.b)} en az kaç hamlede gider?`:`Fewest moves for a bishop from ${q.a} to ${q.b}?`,q.opts,
+      tr?`Fil sadece kendi renginde gezer. ${q.a} ${lightSq(q.a)?'beyaz':'siyah'}, ${q.b} ${lightSq(q.b)?'beyaz':'siyah'} kare.`:`A bishop stays on its colour. ${q.a} is ${lightSq(q.a)?'light':'dark'}, ${q.b} is ${lightSq(q.b)?'light':'dark'}.`,{cols:3});
+    return mc(tr?`Şah ${abl(q.a)} ${dat(q.b)} en az kaç hamlede gider?`:`Fewest moves for a king from ${q.a} to ${q.b}?`,q.opts,tr?'Şah için hamle sayısı = dosya farkı ile sıra farkından büyük olanı.':'King moves = the larger of the file distance and the rank distance.');
+  case 'rDouble':{const an=targets('N','w',q.n),ab=targets('B','w',q.b,{[q.n]:1}).filter(s=>s!==q.n),inter=sortSq(an.filter(s=>ab.includes(s)&&s!==q.b)).join(', ');
+    return mc(tr?`${locki(q.n)} at ile ${locki(q.b)} fil, aşağıdaki karelerden hangisini birlikte tehdit eder?`:`Which square is attacked by both the knight on ${q.n} and the bishop on ${q.b}?`,q.opts,(tr?'İkisinin ortak tehdit ettiği kareler: ':'Squares attacked by both: ')+inter)}
+  case 'rCheck':{const n=PN[lg][q.t],b=q.blk?(tr?`, ${pdl(q.blk[1])} ${loc(q.blk[0])}`:`, ${pdl(q.blk[1])} on ${q.blk[0]}`):'';
+    const ex=q.ans===0?(tr?'Evet, aynı hat üzerindeler ve arada taş yok.':'Yes, they share a line with nothing in between.'):q.blk?(tr?`Hayır, ${q.blk[0]} karesindeki taş hattı kesiyor.`:`No, the piece on ${q.blk[0]} blocks the line.`):(tr?`Hayır, ${q.k} bu ${n}ın hattında değil.`:`No, ${q.k} is not on the ${n}'s lines.`);
+    return mc(tr?`Beyaz ${n} ${loc(q.sq)}, siyah şah ${loc(q.k)}${b}. ${cap(n)} şah çekiyor mu?`:`White ${n} on ${q.sq}, black king on ${q.k}${b}. Is the king in check?`,q.opts,ex)}
+  case 's':{const opts=q.ask==='where'?q.opts:q.opts.map(x=>x==='empty'?'empty':pd(x));
+    const text=q.ask==='where'?(tr?`${pd(q.x)} şu an hangi karede?`:`Where is the ${pdl(q.x)} now?`):(tr?`${q.sq} karesinde şu an ne var?`:`What is on ${q.sq} now?`);
+    const target=q.ask==='where'?q.opts[q.ans]:q.sq;
+    return mc(text,opts,t('finalPos'),{seq:{mv:q.mv,d:q.d,title:q.gi!=null?GAMES[q.gi][lg]:''},reveal:{pos:fenPos(q.fen),o:'w',mark:target}})}
+  case 'p':{const pos=fenPos(q.fen),n=q.sol.length>1?2:1,c=new Chess(q.fen),m=c.move(q.sol[0]);
+    const text=`${t('white')}: ${listSide(pos,'w')}\n${t('black')}: ${listSide(pos,'b')}\n\n${t('mateIn',n)}${n===2?' '+t('first'):''}`;
+    return mc(text,q.opts.map(san),`${t('sol')}: ${solLine(q.sol)}${n===2?' '+t('sampleDef'):''}`,{blindBoard:true,reveal:{pos,o:'w',mark:m.to,from:m.from},say:text.replace(/\n/g,'. ')})}
+  }}
+
+/* ---------- ses ---------- */
+function speak(txt){if(!DB.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=lg==='tr'?'tr-TR':'en-US';speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- ana ekran ---------- */
+const view_=id=>['home','game','result','stats'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id));
+const bestKey=()=>`${DB.cfg.types.slice().sort().join('-')}_${DB.cfg.d}_${DB.cfg.n}`;
 function renderHome(){
-  document.querySelectorAll('.tog').forEach(b=>b.classList.toggle('on',cfg.types.includes(b.dataset.t)));
-  document.querySelectorAll('#diff button').forEach(b=>b.classList.toggle('on',+b.dataset.v===cfg.d));
-  document.querySelectorAll('#cnt button').forEach(b=>b.classList.toggle('on',+b.dataset.v===cfg.n));
-  $('#diffHint').textContent=HINT[cfg.d];
-  $('#go').disabled=!cfg.types.length;
-  const b=store.get(bestKey(),null);
-  $('#best').textContent=b?`Bu ayarlarla rekorun: ${b.s}/${cfg.n} · ${b.t.toFixed(1)} sn/soru`:'';
-  store.set('kb_cfg',cfg);
+  document.documentElement.lang=lg;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lg));
+  $('#togs').innerHTML=TYPES.map(ty=>`<button class="tog${DB.cfg.types.includes(ty)?' on':''}" data-t="${ty}"><span class="bx">✓</span><span><b>${t('types')[ty][0]}</b><small>${t('types')[ty][1]}</small></span></button>`).join('');
+  document.querySelectorAll('#diff button').forEach((b,i)=>{b.textContent=t('diffs')[i];b.classList.toggle('on',i===DB.cfg.d)});
+  document.querySelectorAll('#cnt button').forEach(b=>b.classList.toggle('on',+b.dataset.v===DB.cfg.n));
+  $('#diffHint').textContent=t('hints')[DB.cfg.d];
+  $('#go').disabled=!DB.cfg.types.length;
+  const b=DB.best[bestKey()];$('#best').textContent=b?t('bestLine',b.s,DB.cfg.n,b.t.toFixed(1)):'';
+  const today=dayKey(),done=DB.daily.last===today;
+  $('#qDaily').classList.toggle('done',done);$('#qDailyS').textContent=done?t('dailyDone',DB.daily.streak):t('dailyStreak',liveDaily());
+  $('#qSpeedS').textContent=t('speedS',DB.speed);
+  $('#qMistS').textContent=t('mistS',DB.mist.length);$('#qMist').disabled=!DB.mist.length;
+  $('#voiceBtn').textContent=DB.voice?t('voiceOn'):t('voiceOff');
+  $('#quit').textContent=t('quit');$('#stBack').textContent=t('back');
+  save();
 }
-document.querySelectorAll('.tog').forEach(b=>b.onclick=()=>{const t=b.dataset.t;cfg.types=cfg.types.includes(t)?cfg.types.filter(x=>x!==t):cfg.types.concat(t);renderHome()});
-document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>{cfg.d=+b.dataset.v;renderHome()});
-document.querySelectorAll('#cnt button').forEach(b=>b.onclick=()=>{cfg.n=+b.dataset.v;renderHome()});
-const view=id=>['home','game','result'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id));
+function liveDaily(){const y=dayKey(new Date(Date.now()-864e5));return DB.daily.last===y||DB.daily.last===dayKey()?DB.daily.streak:0}
+$('#togs').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)return;const ty=b.dataset.t,c=DB.cfg;c.types=c.types.includes(ty)?c.types.filter(x=>x!==ty):c.types.concat(ty);renderHome()});
+document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>{DB.cfg.d=+b.dataset.v;renderHome()});
+document.querySelectorAll('#cnt button').forEach(b=>b.onclick=()=>{DB.cfg.n=+b.dataset.v;renderHome()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lg=DB.lang=b.dataset.l;renderHome()});
+$('#voiceBtn').onclick=()=>{DB.voice=!DB.voice;renderHome();if(DB.voice)speak(lg==='tr'?'Ses açık':'Voice on')};
 
-/* ---------- Oyun ---------- */
+/* ---------- oturum ---------- */
 let S=null,timers=[];
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
-const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
-function start(){S={types:cfg.types.slice(),d:cfg.d,total:cfg.n,i:0,score:0,streak:0,maxStreak:0,orient:pick(['w','b']),log:[]};view('game');next()}
-function drawBoard(pos,o={}){
-  pos=Object.assign({},pos,KINGS);
-  const rows=S.orient==='w'?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],files=S.orient==='w'?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];
-  $('#board').innerHTML=rows.map((r,ri)=>files.map((f,fi)=>{const s=N(f,r),p=pos[s];
-    return `<div class="sq ${isLight(f,r)?'l':'d'}${o.hl===s?' hl':''}" data-s="${s}">${p?`<span class="pc ${p.c}">${GLYPH[p.t]}︎</span>`:''}</div>`}).join('')).join('');
+const clearT=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+function build(types,d,n,o,mix){const qs=[];for(let i=0;i<n;i++){let q=null;
+  if(mix&&R()<.2){const c=DB.mist.filter(m=>types.includes(m.q.ty));if(c.length)q=JSON.parse(JSON.stringify(pick(c).q))}
+  qs.push(q||gen(pick(types),d,o))}return qs}
+function begin(mode,qs,d,o,types){S={mode,qs,d,o,types,total:qs.length,i:0,score:0,streak:0,maxStreak:0,log:[]};view_('game');next()}
+function startFree(){const c=DB.cfg,o=pick(['w','b']);begin('free',build(c.types,c.d,c.n,o,true),c.d,o,c.types.slice())}
+function startDaily(){const k=dayKey();let h=0;for(const ch of k)h=Math.imul(h^ch.charCodeAt(0),16777619);R=mulberry(h);
+  const o=pick(['w','b']),qs=TYPES.flatMap(ty=>[0,1].map(()=>gen(ty,1,o))).concat(gen('read',1,o),gen('mem',1,o),gen('coord',1,o));
+  const s=shuffle(qs);R=Math.random;begin('daily',s,1,o,TYPES.slice())}
+function startMist(){const qs=shuffle(DB.mist.map(m=>JSON.parse(JSON.stringify(m.q)))).slice(0,20);begin('mist',qs,DB.cfg.d,'w',uniq(qs.map(q=>q.ty)))}
+function startSpeed(){const o=pick(['w','b']);S={mode:'speed',qs:[],d:0,o,types:['coord'],total:0,i:0,score:0,streak:0,maxStreak:0,log:[],end:Date.now()+60000};view_('game');
+  const tick=()=>{if(!S||S.mode!=='speed')return;const left=Math.max(0,Math.ceil((S.end-Date.now())/1000));$('#pg').textContent=t('speedLeft',left);$('#pb').style.width=(100*(60-left)/60)+'%';if(left<=0)finish()};
+  next();S.iv=setInterval(tick,250);tick()}
+$('#go').onclick=startFree;$('#qDaily').onclick=startDaily;$('#qMist').onclick=startMist;$('#qSpeed').onclick=startSpeed;
+
+function drawBoard(pos,o,hl){
+  const rows=o==='w'?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],files=o==='w'?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];
+  const G={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
+  $('#board').innerHTML=rows.map(r=>files.map(f=>{const s=N(f,r),p=pos[s];
+    return `<div class="sq ${isLight(f,r)?'l':'d'}${hl===s?' hl':''}" data-s="${s}">${p?`<span class="pc ${p[0]}">${G[p[1]]}︎</span>`:''}</div>`}).join('')).join('');
 }
 const markSq=(s,c)=>{const e=document.querySelector(`#board [data-s="${s}"]`);if(e){e.classList.remove('hl');e.classList.add(c)}};
-function bar(){$('#pg').textContent=`${S.i}/${S.total}`;$('#sc').textContent=S.score;$('#sk').textContent=S.streak;$('#pb').style.width=(100*(S.i-1)/S.total)+'%'}
+function bar(){if(S.mode!=='speed'){$('#pg').textContent=`${S.i}/${S.total}`;$('#pb').style.width=(100*(S.i-1)/S.total)+'%'}$('#sc').textContent=S.score;$('#sk').textContent=S.streak}
+function show(id,v){$(id).classList.toggle('hide',!v)}
 function next(){
   clearT();
-  if(S.i>=S.total)return finish();
-  S.i++;S.locked=false;S.accept=false;
-  S.type=pick(S.types);
-  const q=S.type==='coord'?genCoord(S.d):S.type==='read'?wpick(RPOOL[S.d]):genMem(S.d);
-  S.q=q;bar();
-  $('#tg').textContent=TNAME[S.type];
-  const boardy=S.type!=='read';
-  $('#or').textContent=boardy?(S.orient==='w'?'Beyaz tarafından':'Siyah tarafından'):'';
-  $('#bw').classList.toggle('hide',!boardy);$('#bl').classList.toggle('hide',boardy);
-  $('#fb').classList.add('hide');$('#op').innerHTML='';$('#tm').classList.add('hide');
-  const pr=$('#pr');pr.classList.toggle('big',q.kind==='tap');
-  if(q.kind==='tap'){pr.innerHTML=`${q.text}<small>Bu kareye dokun</small>`;drawBoard({},{labels:q.labels});ready()}
-  else if(q.kind==='mc'){pr.textContent=q.text;showOpts();ready()}
-  else if(q.kind==='mcB'){pr.textContent=q.text;drawBoard({},{hl:q.hl});showOpts();ready()}
-  else{ // hafıza
-    pr.textContent=`Pozisyonu ezberle… (${q.show/1000} sn)`;
-    drawBoard(q.pos,{labels:q.labels});
-    const tm=$('#tm'),bar=tm.firstElementChild;tm.classList.remove('hide');
-    bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;
-    bar.style.transition=`width ${q.show}ms linear`;bar.style.width='0%';
-    later(()=>{tm.classList.add('hide');pr.textContent=q.text;
-      drawBoard({},{labels:q.labels,hl:q.kind==='memMC'?q.hl:null});
-      if(q.kind==='memMC')showOpts();ready()},q.show);
-  }
+  if(S.mode==='speed'){if(Date.now()>=S.end)return finish();S.q={g:'cTap',ty:'coord',sq:pick(ALL),o:S.o};S.i++}
+  else{if(S.i>=S.total)return finish();S.q=S.qs[S.i];S.i++}
+  S.locked=false;S.accept=false;const q=S.q,v=S.v=view(q);bar();
+  $('#tg').textContent=t('types')[q.ty][0];
+  const bo=v.board||v.mem;$('#or').textContent=bo?(bo.o==='w'?t('fromW'):t('fromB')):'';
+  show('#fb',false);$('#fb').innerHTML='';show('#tm',false);show('#mv',false);$('#op').innerHTML='';
+  show('#bw',!!bo);show('#bl',!bo&&!v.seq);
+  const pr=$('#pr');pr.classList.toggle('big',!!v.big);
+  if(v.board){drawBoard(v.board.pos,v.board.o,v.board.hl)}
+  if(v.mem){pr.textContent=t('memorize',v.mem.show/1000);drawBoard(v.mem.pos,v.mem.o);
+    const tm=$('#tm'),b=tm.firstElementChild;show('#tm',true);b.style.transition='none';b.style.width='100%';void b.offsetWidth;b.style.transition=`width ${v.mem.show}ms linear`;b.style.width='0%';
+    later(()=>{show('#tm',false);drawBoard(KINGS,v.mem.o,v.mem.hl);ask()},v.mem.show);return}
+  if(v.seq){pr.textContent=t('follow');playSeq(v);return}
+  ask();
 }
-function ready(){S.accept=true;S.t0=performance.now()}
-function showOpts(){const q=S.q,el=$('#op');el.className='opts'+(q.opts.length===5?' c5':'');
-  el.innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}
-$('#op').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||S.locked||!S.accept)return;
-  S.locked=true;const i=+b.dataset.i,q=S.q,ok=i===q.ans;
-  b.classList.add(ok?'ok':'no');$('#op').children[q.ans].classList.add('ok');
-  if(q.kind==='memMC'){drawBoard(q.pos,{labels:q.labels});markSq(q.hl,ok?'ok':'no')}
-  if(q.kind==='mcB')markSq(q.hl,'ok');
-  record(ok,q.explain)});
-$('#board').addEventListener('click',e=>{const sq=e.target.closest('.sq');if(!sq||!S||S.locked||!S.accept)return;
-  const q=S.q;if(q.kind!=='tap'&&q.kind!=='memTap')return;
-  S.locked=true;const s=sq.dataset.s,ok=s===q.target;
-  if(q.kind==='memTap')drawBoard(q.pos,{labels:q.labels});
-  if(!ok)markSq(s,'no');markSq(q.target,'ok');
-  record(ok,ok?'':`Doğru kare: ${q.target}. Sen ${s} seçtin.`)});
+function playSeq(v){const{mv,d,title}=v.seq,box=$('#mv');show('#mv',true);const ttl=title?`<div class="ttl">${title}</div>`:'';
+  if(d===0){box.innerHTML=ttl+`<div class="list">${fmtMoves(mv)}</div>`;speak(mv.map(sayMove).join(', '));ask(true);return}
+  let i=0;const step=d===1?1700:1300;
+  const tick=()=>{if(i<mv.length){
+      if(d===1)box.innerHTML=ttl+`<div class="list">${fmtMoves(mv.slice(0,i+1),true)}</div>`;
+      else box.innerHTML=ttl+`<div class="one">${Math.floor(i/2)+1}.${i%2?'..':''} ${san(mv[i])}<small>${i+1} / ${mv.length}</small></div>`;
+      speak(sayMove(mv[i]));i++;later(tick,step)}
+    else later(()=>{show('#mv',false);show('#bl',true);ask()},500)};
+  tick()}
+function ask(keepMv){const v=S.v,pr=$('#pr');
+  if(v.big)pr.innerHTML=`${v.text}<small>${t('tap')}</small>`;else pr.textContent=v.text;
+  if(v.kind==='mc'){const el=$('#op'),n=v.opts.length;el.className='opts'+(v.cols===5||n===5?' c5':v.cols===3||n===3?' c3':'');
+    el.innerHTML=v.opts.map((o,i)=>`<button class="opt" data-i="${i}"></button>`).join('');[...el.children].forEach((b,i)=>b.textContent=v.opts[i])}
+  if(S.mode!=='speed')speak(v.say||v.text);
+  S.accept=true;S.t0=performance.now()}
+function reveal(v,ok,picked){if(!v.reveal)return;show('#bl',false);show('#mv',false);show('#bw',true);$('#or').textContent=t('fromW');
+  drawBoard(v.reveal.pos,v.reveal.o);if(v.reveal.from)markSq(v.reveal.from,'hl');markSq(v.reveal.mark,'ok')}
+$('#op').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||!S||S.locked||!S.accept)return;
+  S.locked=true;const i=+b.dataset.i,v=S.v,ok=i===v.ans;
+  b.classList.add(ok?'ok':'no');$('#op').children[v.ans].classList.add('ok');
+  if(v.mem){drawBoard(v.mem.pos,v.mem.o);markSq(v.markHl,ok?'ok':'no')}
+  else if(v.markHl)markSq(v.markHl,'ok');
+  reveal(v,ok);
+  record(ok,v.explain,null)});
+$('#board').addEventListener('click',e=>{const sq=e.target.closest('.sq');if(!sq||!S||S.locked||!S.accept||S.v.kind!=='tap')return;
+  S.locked=true;const s=sq.dataset.s,v=S.v,ok=s===v.target;
+  if(v.mem)drawBoard(v.mem.pos,v.mem.o);
+  if(!ok)markSq(s,'no');markSq(v.target,'ok');
+  record(ok,ok?'':t('rightSq',v.target,s),s)});
 function record(ok,msg){
-  const dt=(performance.now()-S.t0)/1000;
-  S.log.push({type:S.type,ok,dt});
+  const q=S.q,dt=(performance.now()-S.t0)/1000,day=dayKey();
+  S.log.push({ty:q.ty,ok,dt});
   if(ok){S.score++;S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak)}else{S.streak=0;try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
-  bar();$('#pb').style.width=(100*S.i/S.total)+'%';
+  const st=DB.st,dd=st.days[day]||(st.days[day]={n:0,ok:0});dd.n++;if(ok)dd.ok++;
+  const tt=st.types[q.ty]||(st.types[q.ty]={n:0,ok:0});tt.n++;if(ok)tt.ok++;
+  if(q.g==='cTap'||q.g==='cName'||q.g==='mTap'){const h=st.heat[q.o]||(st.heat[q.o]={}),c=h[q.sq]||(h[q.sq]={n:0,e:0});c.n++;if(!ok)c.e++}
+  if(S.mode!=='speed'){const key=JSON.stringify(q),i=DB.mist.findIndex(m=>JSON.stringify(m.q)===key);
+    if(ok&&i>=0){DB.mist[i].s=(DB.mist[i].s||0)+1;if(DB.mist[i].s>=2)DB.mist.splice(i,1)}
+    else if(!ok){if(i>=0)DB.mist[i].s=0;else{DB.mist.push({q,s:0});if(DB.mist.length>100)DB.mist.shift()}}}
+  save();bar();
+  if(S.mode==='speed'){later(next,ok?180:450);return}
+  $('#pb').style.width=(100*S.i/S.total)+'%';
   const fb=$('#fb');fb.className='fb '+(ok?'ok':'no');
-  if(ok){fb.innerHTML=`<b>✓ Doğru</b>${dt.toFixed(1)} sn`;later(next,S.type==='mem'?1300:750)}
-  else{fb.innerHTML=`<b>✗ Yanlış</b>${msg||''}<button class="btn" id="nx">Devam →</button>`;$('#nx').onclick=next}
+  const stay=!ok||S.v.reveal;
+  fb.innerHTML=`<b>${ok?t('ok'):t('no')}</b><span class="m"></span>${stay?`<button class="btn" id="nx">${t('cont')}</button>`:''}`;
+  fb.querySelector('.m').textContent=ok&&!S.v.reveal?`${dt.toFixed(1)} ${t('sec')}`:(msg||'');
+  if(stay)$('#nx').onclick=next;else later(next,q.ty==='mem'?1300:750);
 }
 function finish(){
-  clearT();view('result');
-  const n=S.log.length,avg=S.log.reduce((a,x)=>a+x.dt,0)/n;
+  clearT();if(S.iv){clearInterval(S.iv);S.iv=null}view_('result');
+  const n=S.log.length,avg=n?S.log.reduce((a,x)=>a+x.dt,0)/n:0;
+  if(S.mode==='speed'){$('#rs').textContent=S.score;$('#ra').textContent=t('speedRes');const better=S.score>DB.speed;if(better)DB.speed=S.score;
+    $('#rr').innerHTML=better?`<span class="rec">${t('newRec')}</span>`:'';$('#rb').innerHTML=`<div class="row"><span>${t('acc')}</span><span>${n?Math.round(100*S.score/n):0}%</span></div><div class="row"><span>${t('total')}</span><span>${n}</span></div>`;save();return}
   $('#rs').textContent=`${S.score}/${n}`;
-  $('#ra').textContent=`%${Math.round(100*S.score/n)} doğru · ortalama ${avg.toFixed(1)} sn · en uzun seri ${S.maxStreak}`;
-  const k=bestKey(),b=store.get(k,null);
-  const better=!b||S.score>b.s||(S.score===b.s&&avg<b.t);
-  if(better)store.set(k,{s:S.score,t:avg});
-  $('#rr').innerHTML=better?'<span class="rec">Yeni rekor</span>':`Rekorun: ${b.s}/${n}`;
-  $('#rb').innerHTML='<h2>Egzersize göre</h2>'+S.types.map(t=>{const l=S.log.filter(x=>x.type===t);if(!l.length)return'';
-    const c=l.filter(x=>x.ok).length,a=l.reduce((s,x)=>s+x.dt,0)/l.length;
-    return `<div class="row"><span>${TNAME[t]}</span><span>${c}/${l.length} · ${a.toFixed(1)} sn</span></div>`}).join('')
-    +`<div class="row"><span>Zorluk</span><span>${['Kolay','Orta','Zor'][S.d]}</span></div>`;
+  $('#ra').textContent=t('avgLine',Math.round(100*S.score/n),avg.toFixed(1),S.maxStreak);
+  let rr='';
+  if(S.mode==='free'){const k=bestKey(),b=DB.best[k],better=!b||S.score>b.s||(S.score===b.s&&avg<b.t);if(better)DB.best[k]={s:S.score,t:avg};rr=better?`<span class="rec">${t('newRec')}</span>`:t('recWas',b.s,n)}
+  if(S.mode==='daily'){const today=dayKey();if(DB.daily.last!==today){DB.daily.streak=liveDaily()+1;DB.daily.last=today}rr=`<span class="rec">${t('dailyDone',DB.daily.streak)}</span>`}
+  $('#rr').innerHTML=rr;
+  $('#rb').innerHTML=`<h2>${t('byType')}</h2>`+S.types.map(ty=>{const l=S.log.filter(x=>x.ty===ty);if(!l.length)return'';
+    const c=l.filter(x=>x.ok).length,a=l.reduce((s,x)=>s+x.dt,0)/l.length;return `<div class="row"><span>${t('types')[ty][0]}</span><span>${c}/${l.length} · ${a.toFixed(1)} ${t('sec')}</span></div>`}).join('')
+    +`<div class="row"><span>${t('diffL')}</span><span>${t('diffs')[S.d]}</span></div>`;
+  save();
 }
-$('#go').onclick=start;$('#again').onclick=start;
-$('#quit').onclick=()=>{clearT();S=null;view('home');renderHome()};
-$('#menu').onclick=()=>{view('home');renderHome()};
+$('#again').onclick=()=>{const m=S&&S.mode;m==='speed'?startSpeed():m==='daily'?startDaily():m==='mist'&&DB.mist.length?startMist():startFree()};
+$('#quit').onclick=()=>{clearT();if(S&&S.iv)clearInterval(S.iv);S=null;view_('home');renderHome()};
+$('#menu').onclick=()=>{view_('home');renderHome()};
+
+/* ---------- istatistik ---------- */
+let resetArm=false;
+function renderStats(){view_('stats');resetArm=false;const st=DB.st,b=$('#stBody');
+  const days=Object.values(st.days),tot=days.reduce((a,x)=>a+x.n,0),ok=days.reduce((a,x)=>a+x.ok,0);
+  if(!tot){b.innerHTML=`<div class="card">${t('noData')}</div>`;return}
+  let act=0;for(let i=0;;i++){const k=dayKey(new Date(Date.now()-i*864e5));if(st.days[k])act++;else if(i>0)break}
+  const bars=[];for(let i=29;i>=0;i--){const x=st.days[dayKey(new Date(Date.now()-i*864e5))];bars.push(x?`<i style="height:${Math.max(4,Math.round(100*x.ok/x.n))}%"></i>`:'<i class="z"></i>')}
+  const trows=TYPES.map(ty=>{const x=st.types[ty];if(!x)return'';const p=Math.round(100*x.ok/x.n);return `<div class="trow"><div class="h"><span>${t('types')[ty][0]}</span><span>${p}% · ${x.n}</span></div><div class="tb"><i style="width:${p}%"></i></div></div>`}).join('');
+  const heat=o=>{const rows=o==='w'?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],files=o==='w'?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0],h=st.heat[o]||{};
+    return `<div><div class="heat" data-o="${o}">${rows.map(r=>files.map(f=>{const s=N(f,r),c=h[s];let ov='';if(c&&c.n){const e=c.e/c.n;ov=e>0?`rgba(196,40,30,${(.25+.65*e).toFixed(2)})`:'rgba(47,125,79,.35)'}
+      return `<div class="${isLight(f,r)?'l':'d'}" data-s="${s}">${ov?`<span style="background:${ov}"></span>`:''}</div>`}).join('')).join('')}</div><div class="hcap">${o==='w'?t('fromW'):t('fromB')}</div></div>`};
+  b.innerHTML=`<div class="card"><div class="kpis"><div class="kpi"><b>${tot}</b><small>${t('total')}</small></div><div class="kpi"><b>${Math.round(100*ok/tot)}%</b><small>${t('acc')}</small></div><div class="kpi"><b>${act}</b><small>${t('actStreak')}</small></div><div class="kpi"><b>${liveDaily()}</b><small>${t('dStreak')}</small></div></div></div>
+  <div class="card"><h2>${t('last30')}</h2><div class="bars">${bars.join('')}</div><div class="bl"><span>${t('ago30')}</span><span>${t('today')}</span></div></div>
+  <div class="card"><h2>${t('byType')}</h2>${trows}</div>
+  <div class="card"><h2>${t('heat')}</h2><p class="hint" style="margin:0 0 10px">${t('heatHint')}</p><div class="heats">${heat('w')}${heat('b')}</div><div class="hinfo" id="hinfo"></div></div>
+  <button class="btn sec" id="rst">${t('reset')}</button>`;
+  b.querySelectorAll('.heat').forEach(hm=>hm.addEventListener('click',e=>{const c=e.target.closest('[data-s]');if(!c)return;b.querySelectorAll('.heat .sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');
+    const s=c.dataset.s,x=(st.heat[hm.dataset.o]||{})[s];$('#hinfo').textContent=x?t('heatInfo',s,x.e,x.n):t('heatNone',s)}));
+  $('#rst').onclick=()=>{if(!resetArm){resetArm=true;$('#rst').textContent=t('resetSure');return}DB.st=DEF().st;save();renderStats()};
+}
+$('#toStats').onclick=renderStats;$('#stBack').onclick=()=>{view_('home');renderHome()};
+
 renderHome();
 }
+
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
+</html>

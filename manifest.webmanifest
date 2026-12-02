@@ -1,8 +1,7 @@
 {
-  "name": "Körleme Satranç Antrenörü",
-  "short_name": "Körleme",
-  "description": "Körleme satranç için koordinat, okuma ve hafıza antrenmanı",
-  "lang": "tr",
+  "name": "Blindo",
+  "short_name": "Blindo",
+  "description": "Körleme satranç antrenörü · Blindfold chess trainer",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
