@@ -2701,7 +2701,8 @@ $('#menu').onclick=()=>{view_('home');renderHome()};
 let resetArm=false;
 function renderStats(){view_('stats');resetArm=false;const st=DB.st,b=$('#stBody');
   const days=Object.values(st.days),tot=days.reduce((a,x)=>a+x.n,0),ok=days.reduce((a,x)=>a+x.ok,0);
-  if(!tot){b.innerHTML=`<div class="card">${t('noData')}</div>`;return}
+  if(!tot){b.innerHTML=`<div class="card">${t('noData')}</div>`+(DB.mist.length?`<button class="btn sec" id="rst">${t('reset')}</button>`:'');
+    if(DB.mist.length)$('#rst').onclick=()=>{if(!resetArm){resetArm=true;$('#rst').textContent=t('resetSure');return}DB.st=DEF().st;DB.mist=[];save();renderStats()};return}
   let act=0;for(let i=0;;i++){const k=dayKey(new Date(Date.now()-i*864e5));if(st.days[k])act++;else if(i>0)break}
   const bars=[];for(let i=29;i>=0;i--){const x=st.days[dayKey(new Date(Date.now()-i*864e5))];bars.push(x?`<i style="height:${Math.max(4,Math.round(100*x.ok/x.n))}%"></i>`:'<i class="z"></i>')}
   const trows=TYPES.map(ty=>{const x=st.types[ty];if(!x)return'';const p=Math.round(100*x.ok/x.n);return `<div class="trow"><div class="h"><span>${t('types')[ty][0]}</span><span>${p}% · ${x.n}</span></div><div class="tb"><i style="width:${p}%"></i></div></div>`}).join('');
@@ -2715,7 +2716,7 @@ function renderStats(){view_('stats');resetArm=false;const st=DB.st,b=$('#stBody
   <button class="btn sec" id="rst">${t('reset')}</button>`;
   b.querySelectorAll('.heat').forEach(hm=>hm.addEventListener('click',e=>{const c=e.target.closest('[data-s]');if(!c)return;b.querySelectorAll('.heat .sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');
     const s=c.dataset.s,x=(st.heat[hm.dataset.o]||{})[s];$('#hinfo').textContent=x?t('heatInfo',s,x.e,x.n):t('heatNone',s)}));
-  $('#rst').onclick=()=>{if(!resetArm){resetArm=true;$('#rst').textContent=t('resetSure');return}DB.st=DEF().st;save();renderStats()};
+  $('#rst').onclick=()=>{if(!resetArm){resetArm=true;$('#rst').textContent=t('resetSure');return}DB.st=DEF().st;DB.mist=[];save();renderStats()};
 }
 $('#toStats').onclick=renderStats;$('#stBack').onclick=()=>{view_('home');renderHome()};
 
