@@ -2532,7 +2532,9 @@ function renderHome(){
 }
 function liveDaily(){const y=dayKey(new Date(Date.now()-864e5));return DB.daily.last===y||DB.daily.last===dayKey()?DB.daily.streak:0}
 $('#togs').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)return;const ty=b.dataset.t,c=DB.cfg;c.types=c.types.includes(ty)?c.types.filter(x=>x!==ty):c.types.concat(ty);renderHome()});
-document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>{DB.cfg.d=+b.dataset.v;renderHome()});
+/* zorluk seçimi egzersizleri de ayarlar: kolay az, zor hepsi; sonra elle değiştirilebilir */
+const DIFF_TYPES=[['coord','mem'],['coord','read','mem','seq'],TYPES];
+document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>{DB.cfg.d=+b.dataset.v;DB.cfg.types=[...DIFF_TYPES[DB.cfg.d]];save();renderHome()});
 document.querySelectorAll('#cnt button').forEach(b=>b.onclick=()=>{DB.cfg.n=+b.dataset.v;renderHome()});
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lg=DB.lang=b.dataset.l;renderHome()});
 
