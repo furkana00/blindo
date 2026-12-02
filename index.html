@@ -69,6 +69,7 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.
 .card h3{font:700 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
 .tog{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:11px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;min-height:56px}
 #togs .tog:first-child{border-top:1px solid var(--line)}
+#togs{margin-top:24px}.card h2+h3{margin-top:0}
 .tog .bx{flex:none;width:20px;height:20px;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:13px;color:transparent}
 .tog.on .bx{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .tog b{display:block;font-weight:700;font-size:15.5px;line-height:1.25}.tog small{color:var(--muted);font-size:13px;line-height:1.35;display:block}
@@ -196,7 +197,6 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 
   <div class="card">
     <h2 data-i="free"></h2>
-    <div id="togs"></div>
     <h3 data-i="difficulty"></h3>
     <div class="seg" id="diff"><button data-v="0"></button><button data-v="1"></button><button data-v="2"></button></div>
     <p class="hint" id="diffHint"></p>
@@ -204,6 +204,7 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
     <div class="seg" id="cnt"><button data-v="10">10</button><button data-v="20">20</button><button data-v="30">30</button></div>
     <button class="btn" id="go" data-i="start"></button>
     <p class="best" id="best"></p>
+    <div id="togs"></div>
   </div>
 
   <div class="row2">
