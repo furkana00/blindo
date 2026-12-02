@@ -2538,7 +2538,7 @@ function askVoice(cb){if(!TTS)return cb(false);const m=$('#vAsk');m.querySelecto
   const done=y=>{m.classList.add('hide');if(y)speak(t('vOn'));cb(y)};$('#vYes').onclick=()=>done(true);$('#vNo').onclick=()=>done(false);$('#vYes').focus()}
 
 /* ---------- ana ekran ---------- */
-const view_=id=>['home','game','result','stats'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id));
+const view_=id=>{['home','game','result','stats'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id));window.scrollTo(0,0)};
 const bestKey=()=>`${DB.cfg.types.slice().sort().join('-')}_${DB.cfg.d}_${DB.cfg.n}`;
 function renderHome(){
   document.documentElement.lang=lg;
