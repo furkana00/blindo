@@ -2646,7 +2646,6 @@ function record(ok,msg){
   fb.innerHTML=`<b>${ok?t('ok'):t('no')}</b><span class="m"></span>${stay?`<button class="btn" id="nx">${t('cont')}</button>`:''}`;
   fb.querySelector('.m').textContent=ok&&!S.v.reveal?`${dt.toFixed(1)} ${t('sec')}`:(msg||'');
   if(stay)$('#nx').onclick=next;else later(next,q.ty==='mem'?1300:750);
-  if(stay)requestAnimationFrame(()=>{const n=$('#nx');if(n&&n.getBoundingClientRect().bottom>innerHeight)n.scrollIntoView({block:'end',behavior:'smooth'})});
 }
 function finish(){
   clearT();if(S.iv){clearInterval(S.iv);S.iv=null}view_('result');
