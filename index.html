@@ -2838,13 +2838,13 @@ const MI={tr:{
     seq:['Kare sırası','Kareler sırayla yanar, aynı sırayla dokun. Her turda bir kare eklenir; ilk hatada biter.','tur'],
     vis:['Görsel hafıza','Birkaç kare kısa süre yanar, hepsini bul. Tahta seviyeyle 3×3’ten 8×8’e büyür.','seviye'],
     knight:['At görüşü','Karışık sorular: at bir kareden diğerine en az kaç hamlede gider, ve bu en kısa yol kaç farklı şekilde gidilebilir?','doğru'],
-    span:['Koordinat dizisi','Kareler tek tek yazıyla gösterilir. Sonra tahtada aynı sırayla dokun.','kare']},
+    span:['Koordinat dizisi','Kareler tek tek yazıyla gösterilir. Sonra tahtada aynı sırayla dokun.','dizi']},
  rules:{seq:'Tahta yönü sabit, beyaz aşağıda.',vis:'Her seviyede 3 yanlış dokunuşta bir can gider. 3 can.',
     chimp:'Kolay: gizlenen sayıların kareleri işaretli kalır. Zor: hiçbir kare işaretli kalmaz, boş kareye dokunmak da hata sayılır. 3 hata hakkın var.',
-    knight:'Kolay: kareler tahtada gösterilir. Zor: tahta yok, kareler sadece yazıyla. 3 can.',span:'Beyaz aşağıda. 3 kareyle başlar, her turda bir kare eklenir. 3 can.'},
+    knight:'Kolay: kareler tahtada gösterilir. Zor: tahta yok, kareler sadece yazıyla. 3 can.',span:'Beyaz aşağıda. Kolay 2, Orta 3, Zor 4, Hikaru 5 kare. Her doğru dizi bir puan, 3 can.'},
  lvl:'Seviye',round:'Tur',num:'Sayı',len:'Uzunluk',pts:'Puan',
  pChimp:'1’den başla, sırayla dokun',pWatch:'İzle…',pRepeat:'Aynı sırayla dokun',pFind:n=>`${n} kareyi bul`,
- kDiffs:['Kolay','Zor'],kBest:(a,b)=>`Rekor: kolay ${a} · zor ${b}`,kQd:(a,b)=>`At ${a} karesinden ${b} karesine en az kaç hamlede gider?`,kQc:(a,b,n)=>`At ${a} → ${b} en az ${n} hamlede gider. Kaç farklı en kısa yol var?`,
+ kDiffs:['Kolay','Zor'],sDiffs:['Kolay','Orta','Zor','Hikaru'],dBest:a=>`Rekor: ${a}`,kQd:(a,b)=>`At ${a} karesinden ${b} karesine en az kaç hamlede gider?`,kQc:(a,b,n)=>`At ${a} → ${b} en az ${n} hamlede gider. Kaç farklı en kısa yol var?`,
  kOk:'✓ Doğru',kNo:n=>`✗ Doğru cevap: ${n}`,kPath:'Örnek yol: ',kPaths:'Yollar: ',cont:'Devam →',
  pSpanW:'Kareleri aklında tut…',pSpanT:'Şimdi tahtada sırayla dokun',white:'Beyaz'
 },en:{
@@ -2854,22 +2854,24 @@ const MI={tr:{
     seq:['Square sequence','Squares light up in order; tap them back in the same order. One square is added each round; the first mistake ends it.','rounds'],
     vis:['Visual memory','A few squares flash briefly; find them all. The board grows from 3×3 to 8×8.','level'],
     knight:['Knight vision','Mixed questions: the fewest knight moves from one square to another, and how many different shortest paths there are.','correct'],
-    span:['Coordinate span','Squares are shown one by one as text. Then tap them on the board in the same order.','squares']},
+    span:['Coordinate span','Squares are shown one by one as text. Then tap them on the board in the same order.','sequences']},
  rules:{seq:'Fixed board side, White at the bottom.',vis:'3 wrong taps in a level cost a life. 3 lives.',
     chimp:'Easy: the hidden numbers stay marked. Hard: nothing stays marked, and tapping an empty square is also a mistake. 3 strikes.',
-    knight:'Easy: squares are shown on the board. Hard: no board, squares in notation only. 3 lives.',span:'White at the bottom. Starts with 3 squares, one more each round. 3 lives.'},
+    knight:'Easy: squares are shown on the board. Hard: no board, squares in notation only. 3 lives.',span:'White at the bottom. Easy 2, Medium 3, Hard 4, Hikaru 5 squares. One point per correct sequence, 3 lives.'},
  lvl:'Level',round:'Round',num:'Numbers',len:'Length',pts:'Points',
  pChimp:'Start at 1 and tap in order',pWatch:'Watch…',pRepeat:'Tap in the same order',pFind:n=>`Find ${n} squares`,
- kDiffs:['Easy','Hard'],kBest:(a,b)=>`Best: easy ${a} · hard ${b}`,kQd:(a,b)=>`Fewest moves for a knight from ${a} to ${b}?`,kQc:(a,b,n)=>`A knight goes ${a} → ${b} in ${n} moves at best. How many different shortest paths?`,
+ kDiffs:['Easy','Hard'],sDiffs:['Easy','Medium','Hard','Hikaru'],dBest:a=>`Best: ${a}`,kQd:(a,b)=>`Fewest moves for a knight from ${a} to ${b}?`,kQc:(a,b,n)=>`A knight goes ${a} → ${b} in ${n} moves at best. How many different shortest paths?`,
  kOk:'✓ Correct',kNo:n=>`✗ Correct answer: ${n}`,kPath:'Sample path: ',kPaths:'Paths: ',cont:'Continue →',
  pSpanW:'Keep the squares in mind…',pSpanT:'Now tap them in order',white:'White'
 }};
-const MG_DIFF=['chimp','knight'];
+const MG_DIFF=['chimp','knight','span'];
+const mDiffs=id=>mt(id==='span'?'sDiffs':'kDiffs');
+const mBestLine=id=>{const L=mDiffs(id),v=L.map((d,i)=>[d,DB.mg[id+i]||0]).filter(e=>e[1]);return v.length?mt('dBest',v.map(e=>e[0].toLocaleLowerCase(lg)+' '+e[1]).join(' · ')):mt('bestS',0)};
 const mDf=id=>(DB.mgDf||{})[id]||0;
 const mKey=id=>MG_DIFF.includes(id)?id+mDf(id):id;
 const mt=(k,...a)=>{const v=MI[lg][k];return typeof v==='function'?v(...a):v};
 if(!DB.mg)DB.mg={};delete DB.mg.seen;delete DB.mg.knight;if(DB.mg.chimp){DB.mg.chimp0=Math.max(DB.mg.chimp0||0,DB.mg.chimp);delete DB.mg.chimp}
-if(!DB.mgDf)DB.mgDf={knight:DB.mgKD||0};delete DB.mgKD;
+if(!DB.mgDf)DB.mgDf={knight:DB.mgKD||0};delete DB.mgKD;delete DB.mg.span;
 let M=null,mT=[];
 const mLater=(f,ms)=>mT.push(setTimeout(f,ms));
 const mClear=()=>{mT.forEach(clearTimeout);mT=[];if(M&&M.iv){clearInterval(M.iv);M.iv=null}};
@@ -2878,7 +2880,7 @@ const mCell=i=>$('#mgB').children[i];
 
 function mgList(){
   $('#mgH').textContent=mt('title');
-  $('#mgList').innerHTML=MG_IDS.map(id=>`<button class="qc" data-g="${id}"><b>${mt('g')[id][0]}</b><small>${MG_DIFF.includes(id)?(DB.mg[id+0]||DB.mg[id+1]?mt('kBest',DB.mg[id+0]||0,DB.mg[id+1]||0):mt('bestS',0)):mt('bestS',DB.mg[id]||0)}</small></button>`).join('');
+  $('#mgList').innerHTML=MG_IDS.map(id=>`<button class="qc" data-g="${id}"><b>${mt('g')[id][0]}</b><small>${MG_DIFF.includes(id)?mBestLine(id):mt('bestS',DB.mg[id]||0)}</small></button>`).join('');
 }
 $('#mgList').addEventListener('click',e=>{const b=e.target.closest('.qc');if(b)mgOpen(b.dataset.g)});
 
@@ -2898,7 +2900,7 @@ function mgOpen(id){mClear();M={id,score:0};view_('mg');$('#mgBack').textContent
   $('#mgPb').parentNode.style.visibility='hidden';
   const g=mt('g')[id];
   $('#mgPlay').classList.add('hide');const p=$('#mgPan');p.classList.remove('hide');
-  p.innerHTML=`<h1>${g[0]}</h1><div class="card"><p class="how"></p><p class="hint" style="text-align:left"></p></div>${MG_DIFF.includes(id)?`<div class="seg" id="mgDf">${mt('kDiffs').map((d,i)=>`<button data-v="${i}">${d}</button>`).join('')}</div>`:''}<button class="btn" id="mgGo">${mt('start')}</button><p class="best" id="mgBe"></p>`;
+  p.innerHTML=`<h1>${g[0]}</h1><div class="card"><p class="how"></p><p class="hint" style="text-align:left"></p></div>${MG_DIFF.includes(id)?`<div class="seg" id="mgDf">${mDiffs(id).map((d,i)=>`<button data-v="${i}">${d}</button>`).join('')}</div>`:''}<button class="btn" id="mgGo">${mt('start')}</button><p class="best" id="mgBe"></p>`;
   p.querySelector('.how').textContent=g[1];p.querySelector('.hint').textContent=mt('rules')[id];
   const upd=()=>{const b=DB.mg[mKey(id)]||0;$('#mgBe').textContent=b?mt('bestS',b):'';p.querySelectorAll('#mgDf button').forEach(x=>x.classList.toggle('on',+x.dataset.v===mDf(id)))};
   p.querySelectorAll('#mgDf button').forEach(x=>x.onclick=()=>{DB.mgDf[id]=+x.dataset.v;save();upd()});upd();
@@ -2990,17 +2992,17 @@ const MG={
  },
 
  /* koordinat dizisi: yazıyla gösterilen kareleri tahtada sırayla bul */
- span:{start(){M.len=3;M.life=3;this.round()},
-  round(){M.list=shuffle(ALL).slice(0,M.len);M.pos=0;M.lock=true;mPlay({tok:1,side:1});mStat(`${mt('len')} ${M.len}`,M.life);mPr(mt('pSpanW'));mBoard(8);$('#mgB').classList.add('dim');
+ span:{start(){M.len=2+mDf('span');M.life=3;this.round()},
+  round(){M.list=shuffle(ALL).slice(0,M.len);M.pos=0;M.lock=true;mPlay({tok:1,side:1});mStat(`✓ ${M.score}`,M.life);$('#mgOr').textContent=mDiffs('span')[M.len-2];mPr(mt('pSpanW'));mBoard(8);$('#mgB').classList.add('dim');
     const tok=$('#mgTok'),step=1000;
     M.list.forEach((s,j)=>{mLater(()=>{tok.innerHTML=`${s}<small>${j+1} / ${M.len}</small>`},300+j*step);mLater(()=>{tok.innerHTML='&nbsp;<small>&nbsp;</small>'},300+j*step+step*.75)});
     tok.innerHTML='&nbsp;<small>&nbsp;</small>';
     mLater(()=>{M.lock=false;$('#mgB').classList.remove('dim');mPr(mt('pSpanT'));tok.innerHTML=`?<small>0 / ${M.len}</small>`},300+M.len*step)},
   tap(i,el){const s=mSq(i);if(el.classList.contains('ok'))return;
     if(s===M.list[M.pos]){el.classList.add('ok');M.pos++;$('#mgTok').innerHTML=`${s}<small>${M.pos} / ${M.len}</small>`;
-      if(M.pos===M.len){M.lock=true;M.score=M.len;M.len++;mLater(()=>this.round(),800)}}
+      if(M.pos===M.len){M.lock=true;M.score++;mStat(`✓ ${M.score}`,M.life);mLater(()=>this.round(),800)}}
     else{M.lock=true;mBuzz();el.classList.add('no');const c=M.list[M.pos];mCell(mIx(c)).classList.add('hl');$('#mgTok').innerHTML=`${c}<small>${M.pos+1} / ${M.len}</small>`;
-      M.life--;mStat(`${mt('len')} ${M.len}`,M.life);mLater(()=>M.life>0?this.round():mEnd(),1500)}}}
+      M.life--;mStat(`✓ ${M.score}`,M.life);mLater(()=>M.life>0?this.round():mEnd(),1500)}}}
 };
 
 renderHome();
