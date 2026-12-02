@@ -11,8 +11,6 @@
 <meta name="apple-mobile-web-app-title" content="Blindo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/dmserif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/plexmono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -21,14 +19,12 @@
    IDEA: kulüp masası, skor kâğıdı, ince çizgili tahta kenarı
    PICTURE: yarısı görünen, yarısı yalnızca çizgiyle çizilmiş tahta (körleme)
    COLOUR: fildişi/krem zemin, antrasit mürekkep, koyu petrol, bakır vurgu
-   TYPE: DM Serif Display başlık, DM Sans arayüz, IBM Plex Mono sayılar
+   TYPE: her yerde DM Sans; sayılar tabular
    LAYOUT: tek sütun, telefon öncelikli; keskin köşe, ince çizgi, gradyan yok */
-@font-face{font-family:"DM Serif Display";font-weight:400;font-display:swap;src:url(fonts/dmserif-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"DM Serif Display";font-weight:400;font-display:swap;src:url(fonts/dmserif-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"DM Sans";font-weight:400 800;font-display:swap;src:url(fonts/dmsans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"DM Sans";font-weight:400 800;font-display:swap;src:url(fonts/dmsans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(fonts/plexmono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(fonts/plexmono-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:400 800;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-weight:400 800;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:light dark;
 --cream:#E8E0D4;--ivory:#F4EFE7;--petrol:#24434A;--copper:#B47750;--coal:#292B2A;
 --bg:light-dark(var(--ivory),#1F2120);--panel:light-dark(#FBF8F3,var(--coal));--panel2:light-dark(var(--cream),#333634);
@@ -36,20 +32,20 @@
 --acc:light-dark(var(--petrol),var(--copper));--on-acc:light-dark(var(--ivory),#1F2120);
 --gold:light-dark(#985E3A,#C98E68);--ok:light-dark(#2E6B5F,#6FA597);--bad:light-dark(#A5402B,#D27A63);
 --light:var(--cream);--dark:#7F9894;
---serif:"DM Serif Display",Georgia,"Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+--serif:var(--sans);--mono:var(--sans);
 --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;border-radius:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip}
 button{font-family:inherit}
-h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h1{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1.05}
 .app{max-width:500px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px 0;min-height:100vh}
 .hide{display:none!important}
 /* gezinme çubuğu */
 .hd{display:flex;align-items:center;gap:10px;padding:4px 0 12px;border-bottom:1px solid var(--ink)}
 .logo{width:48px;height:48px;flex:none;display:block}
-.brand{font-family:var(--serif);font-size:30px;line-height:1;letter-spacing:.01em}
-.tagline{color:var(--muted);font-size:13.5px;margin-top:3px}
+.brand{font-family:Inter,var(--sans);font-weight:700;font-size:28px;line-height:1;letter-spacing:-.02em}
+.tagline{font-family:Inter,var(--sans);color:var(--muted);font-size:13.5px;margin-top:3px}
 .lang{margin-left:auto;display:flex;border:1px solid var(--line)}
 .lang button{border:0;background:none;color:var(--muted);font:500 13px var(--mono);letter-spacing:.06em;min-width:44px;min-height:36px;cursor:pointer}
 .lang button.on{background:var(--ink);color:var(--bg)}
@@ -58,7 +54,7 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.
 .qc{counter-increment:q;position:relative;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:14px 32px 14px 0;text-align:left;cursor:pointer;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:0}
 .qc::before{display:none;content:"0" counter(q);position:absolute;left:0;top:16px;font:500 13px var(--mono);color:var(--gold);letter-spacing:.04em}
 .qc::after{content:"→";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--muted)}
-.qc b{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.15}.qc small{color:var(--muted);font-size:13.5px;line-height:1.35}
+.qc b{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:-.01em;line-height:1.15}.qc small{color:var(--muted);font-size:13.5px;line-height:1.35}
 .qc .ic{display:none}
 .qc.done::after{content:"✓";color:var(--ok)}.qc:disabled{opacity:.45;cursor:default}.qc:disabled::after{content:""}
 .qc:not(:disabled):active{background:var(--panel2)}
@@ -107,7 +103,7 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 .tag{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .tag .or{color:var(--ink);white-space:nowrap}
 .prompt{font-size:19px;font-weight:600;line-height:1.4;min-height:50px;margin:0 0 10px;white-space:pre-line;text-wrap:pretty}
-.prompt.big{font-family:var(--serif);font-size:76px;font-weight:400;text-align:center;line-height:1;margin:4px 0 14px;min-height:0}
+.prompt.big{font-family:var(--serif);font-size:72px;font-weight:700;letter-spacing:-.03em;text-align:center;line-height:1;margin:4px 0 14px;min-height:0}
 .prompt small{display:block;font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--muted);margin-top:6px}
 .bw{width:min(100%,440px,max(176px,100svh - 462px));margin:0 auto 12px;padding:0 5px}
 .board{container-type:inline-size;outline:1px solid var(--ink);outline-offset:4px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -144,7 +140,7 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 .opt.ok{background:var(--ok);border-color:var(--ok);color:light-dark(var(--ivory),#1F2120)}.opt.no{background:var(--bad);border-color:var(--bad);color:light-dark(var(--ivory),#1F2120)}
 .fb{margin-top:12px;padding:6px 0 0 14px;border-left:3px solid var(--line);font-size:15px;line-height:1.45}
 .fb.ok{border-left-color:var(--ok)}.fb.no{border-left-color:var(--bad)}
-.fb b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.1;margin-bottom:2px}.fb.ok b{color:var(--ok)}.fb.no b{color:var(--bad)}
+.fb b{display:block;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.1;margin-bottom:2px}.fb.ok b{color:var(--ok)}.fb.no b{color:var(--bad)}
 .fb .btn{margin-top:10px;min-height:46px}
 /* sonuç ve istatistik */
 .score{font:500 72px/1 var(--mono);letter-spacing:-.03em;margin:10px 0 6px}
@@ -171,7 +167,7 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 .hinfo{font-size:14px;margin-top:8px;min-height:21px;text-align:center}
 #game{padding-bottom:40px}
 .modal>.card{background:var(--bg);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--petrol)}
-.modal h2::before{display:none}.modal h2{justify-content:center;font:400 26px/1.1 var(--serif);letter-spacing:0;text-transform:none}
+.modal h2::before{display:none}.modal h2{justify-content:center;font:700 22px/1.2 var(--serif);letter-spacing:0;text-transform:none}
 .modal .row2 .btn{margin-top:0}
 #stBody>.btn.sec{margin-bottom:40px}
 #result>.btn.sec{margin:10px 0 40px}

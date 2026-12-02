@@ -1,5 +1,3 @@
-Self-hosted web fonts (latin + latin-ext subsets, from Google Fonts), so the app works offline.
-All are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org):
-- DM Serif Display (headings)
-- DM Sans, variable 400–800 (interface)
-- IBM Plex Mono 500 (numbers, coordinates)
+Self-hosted web font (latin + latin-ext subsets, from Google Fonts), so the app works offline.
+DM Sans, variable 400–800, licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Inter, variable 400–800 (Blindo wordmark and tagline), also SIL OFL 1.1.
