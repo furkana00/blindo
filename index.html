@@ -195,7 +195,10 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
   <div class="kn"><img src="knight-open.png" alt=""><img class="kb" src="knight-blind.png" alt=""></div>
   <div class="kt">Blindo</div><div class="ks" id="introSub"></div>
 </div></div>
-<script>(function(){const el=document.getElementById('intro');let tr=true;try{const s=JSON.parse(localStorage.getItem('blindo')||'null');tr=s&&s.lang?s.lang==='tr':(navigator.language||'tr').toLowerCase().startsWith('tr')}catch(e){}
+<script>(function(){const el=document.getElementById('intro');
+/* sadece oturumun ilk açılışında: sayfa yenilenince tekrar gösterme */
+try{if(sessionStorage.getItem('blindoIntro')){el.remove();return}sessionStorage.setItem('blindoIntro','1')}catch(e){}
+let tr=true;try{const s=JSON.parse(localStorage.getItem('blindo')||'null');tr=s&&s.lang?s.lang==='tr':(navigator.language||'tr').toLowerCase().startsWith('tr')}catch(e){}
 document.getElementById('introSub').textContent=tr?'körebe satranç':'blindfold chess trainer';
 const done=()=>{if(el.parentNode)el.remove()};el.addEventListener('click',done);el.addEventListener('animationend',e=>{if(e.target===el)done()});
 /* görseller yüklenince başlat; ekran gerçekten görünür olsun diye */
