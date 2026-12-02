@@ -52,6 +52,13 @@ h1{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1.
 .lang{margin-left:auto;display:flex;border:1px solid var(--line)}
 .lang button{border:0;background:none;color:var(--muted);font:500 13px var(--mono);letter-spacing:.06em;min-width:44px;min-height:36px;cursor:pointer}
 .lang button.on{background:var(--ink);color:var(--bg)}
+/* sekmeler: satranç egzersizleri / hafıza oyunları */
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:0 0 6px}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;border:0;background:none;color:var(--muted);font-weight:700;font-size:15.5px;letter-spacing:.01em;cursor:pointer;box-shadow:inset 0 -3px 0 transparent}
+.tabs button.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--copper)}
+.tabs svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#home[data-tab=chess] #mgCard,#home[data-tab=mem]>.quick,#home[data-tab=mem]>.card:not(#mgCard),#home[data-tab=mem] #mgH{display:none}
+#home[data-tab=mem] #mgCard{border-top:0;padding-top:0}#home[data-tab=mem] #mgList .qc:first-child{border-top:0}
 /* hızlı modlar: numaralı liste */
 .quick{display:grid;grid-template-columns:1fr;margin:4px 0 28px;counter-reset:q}
 .qc{counter-increment:q;position:relative;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:14px 32px 14px 0;text-align:left;cursor:pointer;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:0}
@@ -203,11 +210,15 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 @media (min-width:1024px){
 .app{max-width:1120px;padding:24px 40px 0}
 /* ana sayfa: solda hızlı modlar, sağda serbest çalışma */
-#home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:"hd hd" "q f" "mg f" "ft ft";align-items:start}
+#home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:"hd hd" "tb tb" "q f" "ft ft";align-items:start}
+#home[data-tab=mem]{grid-template-areas:"hd hd" "tb tb" "mg mg" "ft ft"}
+#home>.tabs{grid-area:tb;max-width:520px;margin-bottom:20px}
+#home[data-tab=mem] #mgList{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+#home[data-tab=mem] #mgList .qc:nth-child(2){border-top:1px solid var(--line)}
 #home>.hd{grid-area:hd;margin-bottom:8px}
 #home>.quick{grid-area:q;margin:0 48px 0 0}
 #home>.card{grid-area:f;align-self:stretch;border-top:0;border-left:1px solid var(--line);padding:16px 0 20px 48px;margin:0}
-#home>#mgCard{grid-area:mg;align-self:start;border-left:0;border-top:1px solid var(--ink);padding:16px 48px 20px 0;margin-top:28px}
+#home>#mgCard{grid-area:mg;align-self:start;border-left:0;padding:12px 0 20px;margin-top:0}
 #home>.row2{grid-area:ft;margin-top:48px}
 /* hafıza oyunları: ortada, daha büyük tahta */
 #mg{max-width:640px;margin:0 auto;padding-top:8px}
@@ -289,6 +300,11 @@ const imgs=[...el.querySelectorAll('img')];let n=0;imgs.forEach(i=>{if(i.complet
     <div><div class="brand"><svg class="wm" viewBox="110 -1540 5896 1570" role="img" aria-label="Blindo"><path fill="currentColor" d="M135 -0V-1490H726Q890 -1490 999 -1441Q1109 -1391 1163 -1305Q1218 -1219 1218 -1107Q1218 -1019 1183 -954Q1148 -888 1087 -846Q1027 -805 950 -787V-772Q1034 -769 1108 -725Q1183 -680 1229 -601Q1276 -521 1276 -410Q1276 -293 1218 -200Q1160 -107 1047 -54Q933 -0 764 -0ZM440 -251H704Q838 -251 900 -303Q962 -355 962 -439Q962 -503 931 -551Q901 -600 845 -628Q789 -655 712 -655H440ZM440 -864H681Q746 -864 798 -887Q850 -911 880 -954Q909 -998 909 -1058Q909 -1139 852 -1190Q794 -1241 687 -1241H440ZM1742 -1490V-0H1442V-1490ZM1956 -0V-1118H2256V-0ZM2770 -647V-0H2470V-1118H2753L2758 -839H2740Q2784 -979 2873 -1055Q2963 -1132 3105 -1132Q3221 -1132 3307 -1081Q3393 -1031 3441 -937Q3489 -842 3489 -711V-0H3189V-659Q3189 -763 3135 -822Q3082 -881 2987 -881Q2924 -881 2874 -854Q2825 -826 2797 -774Q2770 -722 2770 -647ZM4113 19Q3984 19 3881 -48Q3777 -114 3717 -243Q3657 -371 3657 -557Q3657 -748 3719 -876Q3781 -1004 3884 -1068Q3987 -1132 4111 -1132Q4206 -1132 4269 -1100Q4332 -1068 4371 -1021Q4410 -974 4429 -930H4439V-1490H4739V-0H4444V-179H4429Q4409 -134 4369 -88Q4330 -43 4267 -12Q4204 19 4113 19ZM4205 -222Q4281 -222 4335 -264Q4389 -306 4417 -382Q4445 -457 4445 -558Q4445 -660 4417 -735Q4390 -809 4336 -850Q4282 -892 4205 -892Q4126 -892 4073 -849Q4019 -806 3992 -731Q3965 -656 3965 -558Q3965 -460 3992 -384Q4020 -308 4074 -265Q4127 -222 4205 -222ZM5454 22Q5286 22 5163 -50Q5040 -123 4974 -252Q4907 -382 4907 -554Q4907 -728 4974 -858Q5040 -987 5163 -1060Q5286 -1132 5454 -1132Q5623 -1132 5745 -1060Q5868 -987 5934 -858Q6001 -728 6001 -554Q6001 -382 5934 -252Q5868 -123 5745 -50Q5623 22 5454 22ZM5454 -214Q5534 -214 5588 -259Q5642 -303 5669 -380Q5696 -458 5696 -555Q5696 -654 5669 -731Q5642 -808 5588 -852Q5534 -896 5454 -896Q5374 -896 5320 -852Q5267 -808 5240 -731Q5213 -654 5213 -555Q5213 -458 5240 -380Q5267 -303 5320 -259Q5374 -214 5454 -214Z"/><path class="eye" fill="none" stroke-width="92" stroke-linecap="round" stroke-linejoin="round" d="M1881 -1480Q2106 -1270 2331 -1480M1957 -1421l-70 130M2106 -1375l0 130M2254 -1421l70 130"/></svg></div><div class="tagline" data-i="sub"></div></div>
     <div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
   </header>
+
+  <nav class="tabs" id="tabs" role="tablist">
+    <button role="tab" data-tab="chess"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.2" r="3.2"/><path d="M9 10.6h6M10.2 10.6c0 3.4-1.6 5.9-3.4 7.9h10.4c-1.8-2-3.4-4.5-3.4-7.9M5.5 21.2h13v-2.7h-13z"/></svg><span data-i="tabC"></span></button>
+    <button role="tab" data-tab="mem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6v15.2M12 4.6a2.9 2.9 0 0 0-5.3-.9 3 3 0 0 0-3 4.2 3.3 3.3 0 0 0 .1 5.6 3.4 3.4 0 0 0 3.3 4.7A2.9 2.9 0 0 0 12 19.8M12 4.6a2.9 2.9 0 0 1 5.3-.9 3 3 0 0 1 3 4.2 3.3 3.3 0 0 1-.1 5.6 3.4 3.4 0 0 1-3.3 4.7A2.9 2.9 0 0 1 12 19.8M7 8.6a2.4 2.4 0 0 1 2.6 1.6M17 8.6a2.4 2.4 0 0 0-2.6 1.6M6.9 14.6a2.4 2.4 0 0 0 2.6-1.4M17.1 14.6a2.4 2.4 0 0 1-2.6-1.4"/></svg><span data-i="tabM"></span></button>
+  </nav>
 
   <div class="quick">
     <button class="qc" id="qDaily"><span class="ic">◆</span><b data-i="daily"></b><small id="qDailyS"></small></button>
@@ -2431,7 +2447,7 @@ function sayMove(s){const tr=lg==='tr';if(s.startsWith('O-O-O'))return tr?'uzun 
   if(m[6])o.push(tr?PN.tr[m[6]]+' olur':'promotes to '+PN.en[m[6]]);if(m[7])o.push(m[7]==='#'?(tr?'mat':'checkmate'):(tr?'şah':'check'));return o.join(' ')}
 
 const I={tr:{
- sub:'körebe satranç',daily:'Günlük antrenman',speed:'Hız modu',mistakes:'Hatalarım',free:'Serbest antrenman',difficulty:'Zorluk',count:'Soru sayısı',start:'Başla',stats:'İstatistikler',
+ sub:'körebe satranç',tabC:'Satranç',tabM:'Hafıza',daily:'Günlük antrenman',speed:'Hız modu',mistakes:'Hatalarım',free:'Serbest antrenman',difficulty:'Zorluk',count:'Soru sayısı',start:'Başla',stats:'İstatistikler',
  vAskQ:'Sesli soru ister misiniz?',vAskHint:'Evet dersen bazı sorular sesli okunur. O sorularda tahta ve soru yazısı görünmez, sadece şıklar görünür.',vYes:'Evet, sesli olsun',vNo:'Hayır',vOn:'Sesli sorular açık',vTag:'🔊 Sesli',vListen:'🔊 Soruyu dinle',vMoves:'🔊 Hamleleri dinle…',vReplay:'↻ Tekrar dinle',quit:'← Çık',back:'← Geri',streakS:'Seri',blind:'Tahta kapalı, kafandan düşün',finished:'Antrenman bitti',again:'Tekrar oyna',menu:'Ana menü',
  diffs:['Kolay','Orta','Zor'],
  hints:['Tahta yönü sabit · taş hareketlerinde tahta açık · 3 taş 5 sn · 4 hamle (liste açık) · bulmacada tahta açık, 1 hamlede mat','Vezir, piyon, şah çekme soruları · 4 taş 4 sn · 6 hamle tek tek · bulmacada tahta 10 sn görünür, sonra 1 hamlede mat','Tahta yönü her soruda değişir · engelli hatlar, çift tehdit · 6 taş 3 sn · 10 hamle, sadece son hamle görünür · tahtasız bulmaca, 2 hamlede mat'],
@@ -2450,7 +2466,7 @@ const I={tr:{
  noData:'Henüz veri yok. Birkaç antrenman yap, burada görünecek.',reset:'İstatistikleri sıfırla',resetSure:'Emin misin? Tekrar dokun',
  white:'Beyaz',black:'Siyah',pawns:'piyonlar',pawn:'piyon',mateIn:n=>`Beyaz oynar, ${n} hamlede mat.`,first:'İlk hamle hangisi?',sol:'Çözüm',sampleDef:'(örnek savunma)',finalPos:'Son pozisyon tahtada.'
 },en:{
- sub:'blindfold chess trainer',daily:'Daily workout',speed:'Speed mode',mistakes:'My mistakes',free:'Free practice',difficulty:'Difficulty',count:'Questions',start:'Start',stats:'Statistics',
+ sub:'blindfold chess trainer',tabC:'Chess',tabM:'Memory',daily:'Daily workout',speed:'Speed mode',mistakes:'My mistakes',free:'Free practice',difficulty:'Difficulty',count:'Questions',start:'Start',stats:'Statistics',
  vAskQ:'Would you like spoken questions?',vAskHint:'If yes, some questions are read aloud. On those, the board and question text are hidden and only the answer options are shown.',vYes:'Yes, read them',vNo:'No',vOn:'Spoken questions on',vTag:'🔊 Spoken',vListen:'🔊 Listen to the question',vMoves:'🔊 Listen to the moves…',vReplay:'↻ Replay',quit:'← Quit',back:'← Back',streakS:'Streak',blind:'Board hidden, think in your head',finished:'Session complete',again:'Play again',menu:'Main menu',
  diffs:['Easy','Medium','Hard'],
  hints:['Fixed board side · board shown for piece moves · 3 pieces 5 s · 4 moves (list visible) · puzzles with the board, mate in 1','Queen, pawn and check questions · 4 pieces 4 s · 6 moves one by one · puzzle board shown for 10 s, then mate in 1','Board side changes every question · blocked lines, double attacks · 6 pieces 3 s · 10 moves, only the last one shown · board-free puzzles, mate in 2'],
@@ -2649,6 +2665,7 @@ function renderHome(){
   $('#qMistS').textContent=t('mistS',DB.mist.length);$('#qMist').disabled=!DB.mist.length;
   $('#quit').textContent=t('quit');$('#stBack').textContent=t('back');
   mgList();
+  $('#home').dataset.tab=DB.tab==='mem'?'mem':'chess';document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.tab===$('#home').dataset.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   save();
 }
 function liveDaily(){const y=dayKey(new Date(Date.now()-864e5));return DB.daily.last===y||DB.daily.last===dayKey()?DB.daily.streak:0}
@@ -2657,6 +2674,7 @@ $('#togs').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)r
 const DIFF_TYPES=[['coord','mem'],['coord','read','mem','seq'],TYPES];
 document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>{DB.cfg.d=+b.dataset.v;DB.cfg.types=[...DIFF_TYPES[DB.cfg.d]];save();renderHome()});
 document.querySelectorAll('#cnt button').forEach(b=>b.onclick=()=>{DB.cfg.n=+b.dataset.v;renderHome()});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{DB.tab=b.dataset.tab;renderHome();window.scrollTo(0,0)});
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lg=DB.lang=b.dataset.l;renderHome()});
 
 /* ---------- oturum ---------- */
