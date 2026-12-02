@@ -54,9 +54,10 @@ h1{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1.
 .lang button.on{background:var(--ink);color:var(--bg)}
 /* sekmeler: satranç egzersizleri / hafıza oyunları */
 .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:0 0 6px}
-.tabs button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;border:0;background:none;color:var(--muted);font-weight:700;font-size:15.5px;letter-spacing:.01em;cursor:pointer;box-shadow:inset 0 -3px 0 transparent}
-.tabs button.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--copper)}
-.tabs svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tabs button{display:flex;align-items:center;justify-content:center;min-height:52px;border:0;background:none;color:var(--muted);cursor:pointer;box-shadow:inset 0 -3px 0 transparent}
+.tabs button.on{color:var(--ink);background:var(--panel2);box-shadow:inset 0 -3px 0 var(--copper)}
+.tabs button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tabs svg{width:27px;height:27px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 #home[data-tab=chess] #mgCard,#home[data-tab=mem]>.quick,#home[data-tab=mem]>.card:not(#mgCard),#home[data-tab=mem] #mgH{display:none}
 #home[data-tab=mem] #mgCard{border-top:0;padding-top:0}#home[data-tab=mem] #mgList .qc:first-child{border-top:0}
 /* hızlı modlar: numaralı liste */
@@ -212,9 +213,9 @@ button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 /* ana sayfa: solda hızlı modlar, sağda serbest çalışma */
 #home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:"hd hd" "tb tb" "q f" "ft ft";align-items:start}
 #home[data-tab=mem]{grid-template-areas:"hd hd" "tb tb" "mg mg" "ft ft"}
-#home>.tabs{grid-area:tb;max-width:520px;margin-bottom:20px}
+#home>.tabs{grid-area:tb;max-width:280px;margin-bottom:20px}
 #home[data-tab=mem] #mgList{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
-#home[data-tab=mem] #mgList .qc:nth-child(2){border-top:1px solid var(--line)}
+#home[data-tab=mem] #mgList .qc:nth-child(2){border-top:0}
 #home>.hd{grid-area:hd;margin-bottom:8px}
 #home>.quick{grid-area:q;margin:0 48px 0 0}
 #home>.card{grid-area:f;align-self:stretch;border-top:0;border-left:1px solid var(--line);padding:16px 0 20px 48px;margin:0}
@@ -2665,7 +2666,7 @@ function renderHome(){
   $('#qMistS').textContent=t('mistS',DB.mist.length);$('#qMist').disabled=!DB.mist.length;
   $('#quit').textContent=t('quit');$('#stBack').textContent=t('back');
   mgList();
-  $('#home').dataset.tab=DB.tab==='mem'?'mem':'chess';document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.tab===$('#home').dataset.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('#home').dataset.tab=DB.tab==='mem'?'mem':'chess';document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.tab===$('#home').dataset.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.title=b.textContent.trim()});
   save();
 }
 function liveDaily(){const y=dayKey(new Date(Date.now()-864e5));return DB.daily.last===y||DB.daily.last===dayKey()?DB.daily.streak:0}
