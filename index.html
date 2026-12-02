@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Körleme Antrenörü</title>
+<meta name="theme-color" content="#14201a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Körleme">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* VOICE: sakin, odaklı bir antrenman salonu — dikkat dağıtmayan
+   IDEA: kulüp masasındaki tahta ve skor kâğıdı
+   PICTURE: tahtanın kendisi; okuma sorularında tahtanın yerinde boş bir "kapalı göz" alanı
+   COLOUR and TYPE: ceviz/akçaağaç kareler, koyu yeşil keçe zemin, altın vurgu; Rubik
+   LAYOUT: tek sütun, telefona göre; üstte skor, ortada tahta, altta seçenekler */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef0ea,#14201a);--panel:light-dark(#ffffff,#1d2c24);--panel2:light-dark(#f4f5f1,#243529);
+--ink:light-dark(#18231d,#e9eee9);--muted:light-dark(#5d6b62,#9fb0a5);--line:light-dark(#d9ddd5,#2f4437);
+--acc:#2f7d4f;--accInk:#fff;--gold:#d9a531;--bad:#c4402f;--light:#efd9b4;--dark:#b0835a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.app{max-width:500px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 40px;min-height:100vh}
+h1{font-size:32px;line-height:1.05;font-weight:800;margin:6px 0 6px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:14px;font-weight:500;color:var(--muted);margin:0 0 10px}
+.tog{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;margin-bottom:8px;cursor:pointer;min-height:44px}
+.tog:last-child{margin-bottom:0}
+.tog .bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);display:grid;place-items:center;font-size:15px;color:transparent}
+.tog.on{border-color:var(--acc)}.tog.on .bx{background:var(--acc);border-color:var(--acc);color:#fff}
+.tog b{display:block;font-weight:500}.tog small{color:var(--muted);font-size:13px;line-height:1.35;display:block}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:500 15px Rubik,sans-serif;cursor:pointer}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.hint{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.4}
+.btn{display:block;width:100%;min-height:52px;font:700 17px Rubik,sans-serif;border:0;border-radius:12px;background:var(--acc);color:var(--accInk);cursor:pointer}
+.btn:disabled{opacity:.4}.btn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.best{text-align:center;color:var(--muted);font-size:14px;margin:10px 0 0}
+.hide{display:none!important}
+/* game */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.x{border:0;background:var(--panel2);color:var(--ink);border-radius:10px;min-width:44px;min-height:40px;font:500 15px Rubik,sans-serif;cursor:pointer;padding:0 12px}
+.stat{margin-left:auto;display:flex;gap:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .st{color:var(--gold)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.tag{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-bottom:6px}
+.tag .or{font-weight:500;color:var(--ink);white-space:nowrap}
+.prompt{font-size:19px;font-weight:500;line-height:1.35;min-height:52px;margin:0 0 12px;text-wrap:balance}
+.prompt.big{font-size:52px;font-weight:800;text-align:center;line-height:1;margin:4px 0 12px;min-height:0}
+.prompt small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:4px}
+.bw{position:relative;width:min(100%,440px);margin:0 auto 14px}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 6px 20px #0003;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.sq{position:relative;overflow:hidden;min-height:0;cursor:pointer}
+.sq.l{background:var(--light)}.sq.d{background:var(--dark)}
+.sq .cf,.sq .cr{position:absolute;font-size:11px;font-weight:700;line-height:1;z-index:2}
+.sq .cf{right:3px;bottom:2px}.sq .cr{left:3px;top:3px}
+.sq.l .cf,.sq.l .cr{color:var(--dark)}.sq.d .cf,.sq.d .cr{color:var(--light)}
+.pc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-size:calc(min(100vw - 32px,440px) * .095);line-height:1;pointer-events:none;font-family:"Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",serif}
+.pc.w{color:#fff;text-shadow:1px 0 0 #222,-1px 0 0 #222,0 1px 0 #222,0 -1px 0 #222,1px 1px 0 #222,-1px -1px 0 #222,1px -1px 0 #222,-1px 1px 0 #222}
+.pc.b{color:#1b1b1b;text-shadow:0 0 2px #fff6}
+.sq.hl::after,.sq.ok::after,.sq.no::after{content:"";position:absolute;inset:0;z-index:0}
+.sq.hl::after{background:rgba(255,200,40,.7);box-shadow:inset 0 0 0 3px #b8860b}
+.sq.ok::after{background:rgba(47,125,79,.8)}.sq.no::after{background:rgba(196,64,47,.8)}
+.timer{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:0 auto 10px;width:min(100%,440px)}
+.timer i{display:block;height:100%;background:var(--gold);width:100%}
+.blind{width:min(100%,440px);margin:0 auto 14px;aspect-ratio:2.4;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:10px;background:repeating-linear-gradient(45deg,transparent 0 14px,color-mix(in srgb,var(--line) 35%,transparent) 14px 28px)}
+.blind span{font-size:34px;display:block;line-height:1;margin-bottom:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts.c5{grid-template-columns:repeat(5,1fr)}
+.opt{min-height:54px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:500 18px Rubik,sans-serif;cursor:pointer;padding:6px}
+.opt.ok{background:var(--acc);border-color:var(--acc);color:#fff}.opt.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:15px;line-height:1.45}
+.fb b{display:block;font-size:17px;margin-bottom:2px}.fb.ok b{color:var(--acc)}.fb.no b{color:var(--bad)}
+.fb .btn{margin-top:10px;min-height:46px}
+/* result */
+.score{font-size:64px;font-weight:800;line-height:1;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.row:last-child{border-bottom:0}.row span:last-child{font-weight:500;white-space:nowrap}
+.rec{display:inline-block;background:var(--gold);color:#241a00;border-radius:8px;padding:3px 10px;font-weight:700;font-size:14px}
+.gap{height:10px}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="home">
+  <h1>Körleme Antrenörü</h1>
+  <p class="sub">Tahtayı kafanda tutmayı öğren: koordinatlar, tahtasız okuma ve pozisyon hafızası.</p>
+
+  <div class="card">
+    <h2>Egzersizler (birden fazla seçersen karışık gelir)</h2>
+    <button class="tog" data-t="coord"><span class="bx">✓</span><span><b>Koordinat</b><small>Tahta beyaz ya da siyah tarafından, rastgele. Yönü şahlardan anla: beyaz şah hep e1'de, siyah şah hep e8'de. Kareye dokun veya işaretli karenin adını bul.</small></span></button>
+    <button class="tog" data-t="read"><span class="bx">✓</span><span><b>Okuma</b><small>Tahta yok. "b5'teki at hangisine gidebilir?" tarzı sorular.</small></span></button>
+    <button class="tog" data-t="mem"><span class="bx">✓</span><span><b>Hafıza</b><small>Pozisyon kısa süre görünür, sonra kaybolur: "At hangi karedeydi?"</small></span></button>
+  </div>
+
+  <div class="card">
+    <h2>Zorluk</h2>
+    <div class="seg" id="diff"><button data-v="0">Kolay</button><button data-v="1">Orta</button><button data-v="2">Zor</button></div>
+    <p class="hint" id="diffHint"></p>
+  </div>
+
+  <div class="card">
+    <h2>Soru sayısı</h2>
+    <div class="seg" id="cnt"><button data-v="10">10</button><button data-v="20">20</button><button data-v="30">30</button></div>
+  </div>
+
+  <button class="btn" id="go">Başla</button>
+  <p class="best" id="best"></p>
+</section>
+
+<section id="game" class="hide">
+  <div class="top">
+    <button class="x" id="quit">← Çık</button>
+    <div class="stat"><span id="pg">1/20</span><span>✓ <span id="sc">0</span></span><span class="st">Seri <span id="sk">0</span></span></div>
+  </div>
+  <div class="prog"><i id="pb"></i></div>
+  <div class="tag"><span id="tg"></span><span class="or" id="or"></span></div>
+  <div class="prompt" id="pr"></div>
+  <div class="timer hide" id="tm"><i></i></div>
+  <div class="bw" id="bw"><div class="board" id="board"></div></div>
+  <div class="blind hide" id="bl"><div><span>◐</span>Tahta kapalı, kafandan düşün</div></div>
+  <div class="opts" id="op"></div>
+  <div class="fb hide" id="fb"></div>
+</section>
+
+<section id="result" class="hide">
+  <h1>Antrenman bitti</h1>
+  <div class="card" style="text-align:center">
+    <div class="score" id="rs"></div>
+    <div id="ra" style="color:var(--muted)"></div>
+    <div id="rr" style="margin-top:8px"></div>
+  </div>
+  <div class="card" id="rb"></div>
+  <button class="btn" id="again">Tekrar oyna</button>
+  <div class="gap"></div>
+  <button class="btn sec" id="menu">Ana menü</button>
+</section>
+
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const FILES='abcdefgh';
+const N=(f,r)=>FILES[f]+(r+1);
+const P=s=>[FILES.indexOf(s[0]),+s[1]-1];
+const on=(f,r)=>f>=0&&f<8&&r>=0&&r<8;
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>[...new Set(a)];
+const ALL=[];for(let r=0;r<8;r++)for(let f=0;f<8;f++)ALL.push(N(f,r));
+const sortSq=a=>a.slice().sort();
+// Türkçe ekler: bir, iki, üç, dört, beş, altı, yedi, sekiz
+const SUF={de:["","'de","'de","'te","'te","'te","'da","'de","'de"],den:["","'den","'den","'ten","'ten","'ten","'dan","'den","'den"],e:["","'e","'ye","'e","'e","'e","'ya","'ye","'e"]};
+const loc=s=>s+SUF.de[s[1]],locki=s=>loc(s)+'ki',abl=s=>s+SUF.den[s[1]],dat=s=>s+SUF.e[s[1]];
+const NAME={K:'şah',Q:'vezir',R:'kale',B:'fil',N:'at',P:'piyon'};
+const GLYPH={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
+const COL={w:'beyaz',b:'siyah'};
+const cap=s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);
+const isLight=(f,r)=>(f+r)%2===1;
+const dist=(a,b)=>{const[x1,y1]=P(a),[x2,y2]=P(b);return Math.max(Math.abs(x1-x2),Math.abs(y1-y2))};
+const DIRS={R:[[1,0],[-1,0],[0,1],[0,-1]],B:[[1,1],[1,-1],[-1,1],[-1,-1]]};DIRS.Q=DIRS.R.concat(DIRS.B);
+const KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+function targets(t,c,sq,occ={}){
+  const[f,r]=P(sq),out=[];
+  if(t==='N'||t==='K')(t==='N'?KN:DIRS.Q).forEach(([dx,dy])=>{if(on(f+dx,r+dy))out.push(N(f+dx,r+dy))});
+  else if(t==='P'){const d=c==='w'?1:-1;[-1,1].forEach(dx=>{if(on(f+dx,r+d))out.push(N(f+dx,r+d))})}
+  else DIRS[t].forEach(([dx,dy])=>{let x=f+dx,y=r+dy;while(on(x,y)){const s=N(x,y);out.push(s);if(occ[s])break;x+=dx;y+=dy}});
+  return out;
+}
+const SPREAD=[40,14,8];
+function nearWrongs(origin,exclude,k,spread){
+  const c=shuffle(ALL.filter(s=>s!==origin&&!exclude.includes(s))).sort((a,b)=>dist(origin,a)-dist(origin,b));
+  return shuffle(c.slice(0,Math.max(spread,k))).slice(0,k);
+}
+function mc(text,correct,wrongs,explain,fixed){const opts=fixed||shuffle([correct,...wrongs]);return{kind:'mc',text,opts,ans:opts.indexOf(correct),explain}}
+
+/* ---------- Okuma soruları ---------- */
+function rMove(d,can){
+  const types=d===0?['N','R','B','K']:['N','R','B','Q','K'];
+  for(;;){
+    const t=pick(types),sq=pick(ALL),leg=targets(t,'w',sq);
+    if(!can&&leg.length<4)continue;
+    const ex=`${cap(NAME[t])} ${abl(sq)} şu karelere gidebilir: ${sortSq(leg).join(', ')}.`;
+    if(can){const v=Math.random()<.5?['hangisine','gidebilir']:['hangisini','tehdit eder'];
+      return mc(`${locki(sq)} ${NAME[t]}, aşağıdaki karelerden ${v[0]} ${v[1]}?`,pick(leg),nearWrongs(sq,leg,3,SPREAD[d]),ex)}
+    return mc(`${locki(sq)} ${NAME[t]}, aşağıdaki karelerden hangisine gidemez?`,nearWrongs(sq,leg,1,SPREAD[d])[0],shuffle(leg).slice(0,3),ex);
+  }
+}
+function rColor(){const sq=pick(ALL),[f,r]=P(sq),o=['Beyaz','Siyah'];
+  return mc(`${sq} hangi renk kare?`,isLight(f,r)?'Beyaz':'Siyah',[],`İpucu: a1 siyahtır. Harf sırası (a=1…h=8) + rakam çiftse kare siyah, tekse beyazdır.`,o)}
+function rSameColor(){const a=pick(ALL);let b;do b=pick(ALL);while(b===a);const[x,y]=P(a),[u,v]=P(b),same=isLight(x,y)===isLight(u,v);
+  return mc(`${a} ve ${b} aynı renk mi?`,same?'Evet':'Hayır',[],`${a} ${isLight(x,y)?'beyaz':'siyah'}, ${b} ${isLight(u,v)?'beyaz':'siyah'}.`,['Evet','Hayır'])}
+function rDiag(){const a=pick(ALL),dg=targets('B','w',a);let b;
+  if(Math.random()<.5)b=pick(dg);else{const[f,r]=P(a);const same=ALL.filter(s=>s!==a&&!dg.includes(s)&&(()=>{const[x,y]=P(s);return isLight(x,y)===isLight(f,r)})());b=pick(same)}
+  const yes=dg.includes(b);
+  return mc(`${a} ve ${b} aynı çapraz üzerinde mi?`,yes?'Evet':'Hayır',[],`${abl(a)} geçen çaprazlar: ${sortSq(dg).join(', ')}.`,['Evet','Hayır'])}
+function rPawn(){const c=pick(['w','b']);let sq;do sq=pick(ALL);while(sq[1]==='1'||sq[1]==='8');
+  const[f,r]=P(sq),d=c==='w'?1:-1,atk=targets('P',c,sq);
+  const cand=[[0,d],[0,2*d],[-1,-d],[1,-d],[-1,0],[1,0],[0,-d]].filter(([x,y])=>on(f+x,r+y)).map(([x,y])=>N(f+x,r+y));
+  let wr=shuffle(cand).slice(0,3);if(wr.length<3)wr=wr.concat(nearWrongs(sq,atk.concat(wr),3-wr.length,8));
+  return mc(`${locki(sq)} ${COL[c]} piyon, aşağıdaki karelerden hangisini tehdit eder?`,pick(atk),wr,`${cap(COL[c])} piyon ${c==='w'?'yukarı (8. sıraya doğru)':'aşağı (1. sıraya doğru)'} çapraz tehdit eder: ${sortSq(atk).join(', ')}. Düz ilerisini tehdit etmez.`)}
+function rBlock(){
+  for(let k=0;k<300;k++){
+    const t=pick(['Q','R','B']),sq=pick(ALL),empty=targets(t,'w',sq);
+    if(empty.length<7)continue;
+    const nb=2+rnd(2),occ={},list=[];
+    for(const s of shuffle(empty.filter(s=>dist(s,sq)<=4)).slice(0,nb)){
+      let pt=pick(['P','N','B','R']);if(pt==='P'&&(s[1]==='1'||s[1]==='8'))pt='N';
+      const p={t:pt,c:pick(['w','b'])};occ[s]=p;list.push([s,p]);
+    }
+    const leg=targets(t,'w',sq,occ).filter(s=>!occ[s]);
+    const shadow=empty.filter(s=>!leg.includes(s)&&!occ[s]);
+    if(!leg.length||shadow.length<2)continue;
+    const ns=Math.min(shadow.length,2+rnd(2));
+    const wr=shuffle(shadow).slice(0,ns).concat(nearWrongs(sq,empty,3-ns,8));
+    const others=list.map(([s,p])=>`${COL[p.c]} ${NAME[p.t]} ${loc(s)}`).join(', ');
+    return mc(`Beyaz ${NAME[t]} ${loc(sq)}. Diğer taşlar: ${others}. ${cap(NAME[t])} aşağıdaki boş karelerden hangisine gidebilir?`,pick(leg),wr,
+      `Taşlar hattı kesiyor. ${cap(NAME[t])} şu boş karelere gidebilir: ${sortSq(leg).join(', ')}.`);
+  }
+}
+function kPath(a,b){const par={[a]:null},q=[a];while(q.length){const s=q.shift();if(s===b)break;for(const n of targets('N','w',s))if(!(n in par)){par[n]=s;q.push(n)}}
+  const p=[];for(let s=b;s;s=par[s])p.unshift(s);return p}
+function rKnight(){let a,b,p;do{a=pick(ALL);b=pick(ALL);p=a===b?[a]:kPath(a,b)}while(p.length<3||p.length>5);
+  const o=['1','2','3','4','5'];return mc(`At ${abl(a)} ${dat(b)} en az kaç hamlede gider?`,String(p.length-1),[],`Örnek yol: ${p.join(' → ')}`,o)}
+function wpick(l){const tot=l.reduce((a,x)=>a+x[1],0);let r=Math.random()*tot;for(const[f,w]of l)if((r-=w)<0)return f();return l[0][0]()}
+const RPOOL=[
+  [[rColor,1],[rSameColor,.7],[()=>rMove(0,true),3]],
+  [[rColor,.4],[rSameColor,.4],[()=>rMove(1,true),2],[()=>rMove(1,false),1.5],[rPawn,1],[rDiag,1]],
+  [[()=>rMove(2,true),1.3],[()=>rMove(2,false),1],[rBlock,2],[rKnight,1.5],[rDiag,.6],[rPawn,.6]]];
+
+/* ---------- Koordinat ---------- */
+function genCoord(d){
+  if(d===2)S.orient=pick(['w','b']);
+  const sq=pick(ALL);
+  if(d===0||Math.random()<.55)return{kind:'tap',text:sq,target:sq,labels:d===0};
+  const[f,r]=P(sq),mir=N(7-f,7-r);
+  const pool=uniq([N(7-f,r),N(f,7-r),...shuffle(ALL.filter(s=>dist(s,sq)===1))]).filter(s=>s!==sq&&s!==mir);
+  const wr=(mir!==sq?[mir]:[]).concat(shuffle(pool)).slice(0,3);
+  const q=mc('İşaretli kare hangisi?',sq,wr,`Doğru cevap: ${sq}.`);
+  return Object.assign(q,{kind:'mcB',hl:sq,labels:false});
+}
+
+/* ---------- Hafıza ---------- */
+const MEM=[{n:3,t:4000},{n:5,t:3000},{n:7,t:2000}];
+const KINGS={e1:{t:'K',c:'w'},e8:{t:'K',c:'b'}};
+const desc=p=>cap(COL[p.c])+' '+NAME[p.t];
+function genMem(d){
+  const combos=shuffle(['w','b'].flatMap(c=>[...'QRBNP'].map(t=>({c,t})))).slice(0,MEM[d].n);
+  const pos={},free=shuffle(ALL.filter(s=>!KINGS[s]));
+  for(const p of combos){const s=free.find(s=>!pos[s]&&(p.t!=='P'||(s[1]!=='1'&&s[1]!=='8')));pos[s]=p}
+  const ent=Object.entries(pos),[sq,p]=pick(ent),base={pos,show:MEM[d].t,labels:d<2};
+  if(d===0||Math.random()<.6)return Object.assign(base,{kind:'memTap',target:sq,text:`${desc(p)} hangi karedeydi?`});
+  let wr=shuffle(ent.filter(([s])=>s!==sq).map(([,q])=>desc(q))).slice(0,3);
+  const absent=shuffle(['w','b'].flatMap(c=>[...'QRBNP'].map(t=>desc({c,t})))).filter(x=>x!==desc(p)&&!wr.includes(x));
+  while(wr.length<3)wr.push(absent.pop());
+  const q=mc(`${loc(sq)} hangi taş vardı?`,desc(p),wr,`${loc(sq)} ${desc(p).toLocaleLowerCase('tr')} vardı.`);
+  return Object.assign(base,q,{kind:'memMC',hl:sq});
+}
+
+/* ---------- Ayarlar ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cfg=store.get('kb_cfg',{types:['coord','read','mem'],d:1,n:20});
+const HINT=['Tahta yönü antrenman boyunca sabit · Temel taş hareketleri ve kare renkleri · 3 taş, 4 saniye',
+  'Tahta yönü antrenman boyunca sabit · Vezir, piyon tehdidi, "gidemez" ve çapraz soruları · 5 taş, 3 saniye',
+  'Tahta yönü her soruda değişebilir · Engelli hatlar, at mesafesi · 7 taş, 2 saniye'];
+const TNAME={coord:'Koordinat',read:'Okuma',mem:'Hafıza'};
+const bestKey=()=>`kb_best_${cfg.types.slice().sort().join('-')}_${cfg.d}_${cfg.n}`;
+function renderHome(){
+  document.querySelectorAll('.tog').forEach(b=>b.classList.toggle('on',cfg.types.includes(b.dataset.t)));
+  document.querySelectorAll('#diff button').forEach(b=>b.classList.toggle('on',+b.dataset.v===cfg.d));
+  document.querySelectorAll('#cnt button').forEach(b=>b.classList.toggle('on',+b.dataset.v===cfg.n));
+  $('#diffHint').textContent=HINT[cfg.d];
+  $('#go').disabled=!cfg.types.length;
+  const b=store.get(bestKey(),null);
+  $('#best').textContent=b?`Bu ayarlarla rekorun: ${b.s}/${cfg.n} · ${b.t.toFixed(1)} sn/soru`:'';
+  store.set('kb_cfg',cfg);
+}
+document.querySelectorAll('.tog').forEach(b=>b.onclick=()=>{const t=b.dataset.t;cfg.types=cfg.types.includes(t)?cfg.types.filter(x=>x!==t):cfg.types.concat(t);renderHome()});
+document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>{cfg.d=+b.dataset.v;renderHome()});
+document.querySelectorAll('#cnt button').forEach(b=>b.onclick=()=>{cfg.n=+b.dataset.v;renderHome()});
+const view=id=>['home','game','result'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id));
+
+/* ---------- Oyun ---------- */
+let S=null,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
+function start(){S={types:cfg.types.slice(),d:cfg.d,total:cfg.n,i:0,score:0,streak:0,maxStreak:0,orient:pick(['w','b']),log:[]};view('game');next()}
+function drawBoard(pos,o={}){
+  pos=Object.assign({},pos,KINGS);
+  const rows=S.orient==='w'?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],files=S.orient==='w'?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];
+  $('#board').innerHTML=rows.map((r,ri)=>files.map((f,fi)=>{const s=N(f,r),p=pos[s];
+    return `<div class="sq ${isLight(f,r)?'l':'d'}${o.hl===s?' hl':''}" data-s="${s}">${p?`<span class="pc ${p.c}">${GLYPH[p.t]}︎</span>`:''}</div>`}).join('')).join('');
+}
+const markSq=(s,c)=>{const e=document.querySelector(`#board [data-s="${s}"]`);if(e){e.classList.remove('hl');e.classList.add(c)}};
+function bar(){$('#pg').textContent=`${S.i}/${S.total}`;$('#sc').textContent=S.score;$('#sk').textContent=S.streak;$('#pb').style.width=(100*(S.i-1)/S.total)+'%'}
+function next(){
+  clearT();
+  if(S.i>=S.total)return finish();
+  S.i++;S.locked=false;S.accept=false;
+  S.type=pick(S.types);
+  const q=S.type==='coord'?genCoord(S.d):S.type==='read'?wpick(RPOOL[S.d]):genMem(S.d);
+  S.q=q;bar();
+  $('#tg').textContent=TNAME[S.type];
+  const boardy=S.type!=='read';
+  $('#or').textContent=boardy?(S.orient==='w'?'Beyaz tarafından':'Siyah tarafından'):'';
+  $('#bw').classList.toggle('hide',!boardy);$('#bl').classList.toggle('hide',boardy);
+  $('#fb').classList.add('hide');$('#op').innerHTML='';$('#tm').classList.add('hide');
+  const pr=$('#pr');pr.classList.toggle('big',q.kind==='tap');
+  if(q.kind==='tap'){pr.innerHTML=`${q.text}<small>Bu kareye dokun</small>`;drawBoard({},{labels:q.labels});ready()}
+  else if(q.kind==='mc'){pr.textContent=q.text;showOpts();ready()}
+  else if(q.kind==='mcB'){pr.textContent=q.text;drawBoard({},{hl:q.hl});showOpts();ready()}
+  else{ // hafıza
+    pr.textContent=`Pozisyonu ezberle… (${q.show/1000} sn)`;
+    drawBoard(q.pos,{labels:q.labels});
+    const tm=$('#tm'),bar=tm.firstElementChild;tm.classList.remove('hide');
+    bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;
+    bar.style.transition=`width ${q.show}ms linear`;bar.style.width='0%';
+    later(()=>{tm.classList.add('hide');pr.textContent=q.text;
+      drawBoard({},{labels:q.labels,hl:q.kind==='memMC'?q.hl:null});
+      if(q.kind==='memMC')showOpts();ready()},q.show);
+  }
+}
+function ready(){S.accept=true;S.t0=performance.now()}
+function showOpts(){const q=S.q,el=$('#op');el.className='opts'+(q.opts.length===5?' c5':'');
+  el.innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}
+$('#op').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||S.locked||!S.accept)return;
+  S.locked=true;const i=+b.dataset.i,q=S.q,ok=i===q.ans;
+  b.classList.add(ok?'ok':'no');$('#op').children[q.ans].classList.add('ok');
+  if(q.kind==='memMC'){drawBoard(q.pos,{labels:q.labels});markSq(q.hl,ok?'ok':'no')}
+  if(q.kind==='mcB')markSq(q.hl,'ok');
+  record(ok,q.explain)});
+$('#board').addEventListener('click',e=>{const sq=e.target.closest('.sq');if(!sq||!S||S.locked||!S.accept)return;
+  const q=S.q;if(q.kind!=='tap'&&q.kind!=='memTap')return;
+  S.locked=true;const s=sq.dataset.s,ok=s===q.target;
+  if(q.kind==='memTap')drawBoard(q.pos,{labels:q.labels});
+  if(!ok)markSq(s,'no');markSq(q.target,'ok');
+  record(ok,ok?'':`Doğru kare: ${q.target}. Sen ${s} seçtin.`)});
+function record(ok,msg){
+  const dt=(performance.now()-S.t0)/1000;
+  S.log.push({type:S.type,ok,dt});
+  if(ok){S.score++;S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak)}else{S.streak=0;try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+  bar();$('#pb').style.width=(100*S.i/S.total)+'%';
+  const fb=$('#fb');fb.className='fb '+(ok?'ok':'no');
+  if(ok){fb.innerHTML=`<b>✓ Doğru</b>${dt.toFixed(1)} sn`;later(next,S.type==='mem'?1300:750)}
+  else{fb.innerHTML=`<b>✗ Yanlış</b>${msg||''}<button class="btn" id="nx">Devam →</button>`;$('#nx').onclick=next}
+}
+function finish(){
+  clearT();view('result');
+  const n=S.log.length,avg=S.log.reduce((a,x)=>a+x.dt,0)/n;
+  $('#rs').textContent=`${S.score}/${n}`;
+  $('#ra').textContent=`%${Math.round(100*S.score/n)} doğru · ortalama ${avg.toFixed(1)} sn · en uzun seri ${S.maxStreak}`;
+  const k=bestKey(),b=store.get(k,null);
+  const better=!b||S.score>b.s||(S.score===b.s&&avg<b.t);
+  if(better)store.set(k,{s:S.score,t:avg});
+  $('#rr').innerHTML=better?'<span class="rec">Yeni rekor</span>':`Rekorun: ${b.s}/${n}`;
+  $('#rb').innerHTML='<h2>Egzersize göre</h2>'+S.types.map(t=>{const l=S.log.filter(x=>x.type===t);if(!l.length)return'';
+    const c=l.filter(x=>x.ok).length,a=l.reduce((s,x)=>s+x.dt,0)/l.length;
+    return `<div class="row"><span>${TNAME[t]}</span><span>${c}/${l.length} · ${a.toFixed(1)} sn</span></div>`}).join('')
+    +`<div class="row"><span>Zorluk</span><span>${['Kolay','Orta','Zor'][S.d]}</span></div>`;
+}
+$('#go').onclick=start;$('#again').onclick=start;
+$('#quit').onclick=()=>{clearT();S=null;view('home');renderHome()};
+$('#menu').onclick=()=>{view('home');renderHome()};
+renderHome();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
