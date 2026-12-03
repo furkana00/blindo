@@ -376,6 +376,20 @@ body.kidm{background:var(--k-bg)}
 .kd-tile:hover{filter:brightness(1.04);transform:translateY(-2px)}
 #kid .kd-btn:hover,.kd-big:hover,.kd-spk:hover{filter:brightness(1.05)}
 }
+/* çocuk oyunları: kartlı hafıza, gölge, yapboz */
+.kd-card .f svg{width:72%;height:72%}
+.kd-sh{display:inline-block;filter:brightness(0);opacity:.78;transition:filter .5s,opacity .5s}
+.kd-sh.lit{filter:none;opacity:1}
+.kd-lt{background:#F7F1E6!important}
+.kd-big1{--sz:min(170px,40vw);font-size:calc(var(--sz)*.62);cursor:default}
+.kd-frame{position:relative;display:grid;background:var(--k-soft);border-radius:14px;box-shadow:0 0 0 10px var(--k-soft)}
+.kd-frame .kd-hole{outline:2px dashed rgba(128,120,110,.45);outline-offset:-1px}
+.kd-frame .kd-hole.full{outline:0}
+.kd-jg{position:absolute;inset:0;display:grid;place-items:center;opacity:.16;pointer-events:none}
+.kd-jpcs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px;max-width:100%}
+.kd-jp{position:relative;overflow:hidden;border-radius:10px;background:var(--k-card);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.kd-jp .jz{position:absolute;display:grid;place-items:center}
+.kd-hole .kd-jp{border-radius:0;box-shadow:none}
 </style>
 </head>
 <body>
@@ -3129,12 +3143,12 @@ const MG={
 };
 
 /* ---------- çocuk oyunları: 2 yaş için, okuma gerektirmez; sesli yönerge, hayvan sesleri, kademeli zorluk ---------- */
-const KD_IDS=['hide','miss','pair','order','sound','shape','odd'];
-const KD_LOOK={hide:['📦','var(--k-peach)'],miss:['🙈','var(--k-lilac)'],pair:['🍎🍎','var(--k-mint)'],order:['🟡🔵','var(--k-sky)'],sound:['🔊','var(--k-sun)'],shape:['🔺🟦','var(--k-coral)'],odd:['🐱🐶','var(--k-rose)']};
+const KD_IDS=['hide','miss','pair','order','sound','shape','odd','where','shadow','jig'];
+const KD_LOOK={hide:['📦','var(--k-peach)'],miss:['🙈','var(--k-lilac)'],pair:['🍎🍎','var(--k-mint)'],order:['🟡🔵','var(--k-sky)'],sound:['🔊','var(--k-sun)'],shape:['🔺🟦','var(--k-coral)'],odd:['🐱🐶','var(--k-rose)'],where:['👀','var(--k-mint)'],shadow:['🦁<span class="kd-sh">🦁</span>','var(--k-peach)'],jig:['🧩','var(--k-lilac)']};
 const kCap=s=>s.charAt(0).toLocaleUpperCase(lg)+s.slice(1);
 const KT={tr:{
  tab:'Çocuk',back:'Ana sayfa',say:'Tekrar söyle',again:'Tekrar oyna',
- names:{hide:'Hayvanı Bul',miss:'Hangisi Eksildi?',pair:'Aynısını Bul',order:'Sıralamayı Hatırla',sound:'Sesi Bul',shape:'Şekil Eşleştirme',odd:'Farklı Olanı Bul'},
+ names:{hide:'Hayvanı Bul',miss:'Hangisi Eksildi?',pair:'Aynısını Bul',order:'Sıralamayı Hatırla',sound:'Sesi Bul',shape:'Şekil Eşleştirme',odd:'Farklı Olanı Bul',where:'Neredeydi?',shadow:'Gölgeyi Bul',jig:'Yapboz'},
  praise:['Aferin!','Harika!','Süpersin!','Bravo!','Çok güzel!','Buldun!'],
  retry:['Hımm, bir daha bakalım.','Neredeyse! Tekrar dene.','Hadi bir daha deneyelim.'],
  mini:['Evet!','Süper!','Güzel!'],
@@ -3144,11 +3158,14 @@ const KT={tr:{
  oWatch:'İzle!',oYou:'Şimdi sen yap! Aynı sırayla dokun.',oAgain:'Neredeyse! Bir daha izleyelim.',
  sListen:'Dinle!',sWho:'Bu ses kimin?',sYes:(a,o)=>`Evet! ${kCap(a)}. ${o}`,sNo:(a,o)=>`Bu ${a}. ${o} Bir daha dinle.`,
  shGo:'Şekilleri yerine taşı!',shPlace:'Şimdi yerine koy!',shNo:'Bu şekil oraya sığmadı. Başka yere dene!',
- oddGo:'Hangisi farklı? Farklı olanı bul!',
+ oddLook:'Bunlara iyi bak! Biri farklı.',oddWas:'Hangisi farklıydı? Karta dokun.',oddSame:'Bu da aynı. Başka karta bakalım!',
+ wLook:'Hayvanların yerine iyi bak!',wWhere:a=>`${kCap(a)} neredeydi?`,wNo:(a,b)=>`Bu ${a}. ${kCap(b)} nerede?`,
+ shdGo:'Bu resmin gölgesi hangisi?',shdRev:'Bu gölge hangisinin?',
+ jGo:'Parçaları yerine koy, resmi tamamla!',jNo:'Bu parça oraya değil. Başka yere dene!',
  end:'Harikasın! Hepsini yaptın!'
 },en:{
  tab:'Kids',back:'Home',say:'Say it again',again:'Play again',
- names:{hide:'Find the animal',miss:'What’s missing?',pair:'Find the match',order:'Remember the order',sound:'Find the sound',shape:'Shape match',odd:'Odd one out'},
+ names:{hide:'Find the animal',miss:'What’s missing?',pair:'Find the match',order:'Remember the order',sound:'Find the sound',shape:'Shape match',odd:'Odd one out',where:'Where was it?',shadow:'Find the shadow',jig:'Jigsaw'},
  praise:['Well done!','Great job!','Super!','Bravo!','Very nice!','You found it!'],
  retry:['Hmm, let’s look again.','Almost! Try again.','Let’s try once more.'],
  mini:['Yes!','Super!','Nice!'],
@@ -3158,7 +3175,10 @@ const KT={tr:{
  oWatch:'Watch!',oYou:'Your turn! Tap them in the same order.',oAgain:'Almost! Let’s watch again.',
  sListen:'Listen!',sWho:'Who makes this sound?',sYes:(a,o)=>`Yes! The ${a}. ${o}`,sNo:(a,o)=>`That’s the ${a}. ${o} Listen again.`,
  shGo:'Put the shapes in their places!',shPlace:'Now put it in its place!',shNo:'That one doesn’t fit there. Try another spot!',
- oddGo:'Which one is different? Find it!',
+ oddLook:'Look closely! One is different.',oddWas:'Which one was different? Tap a card.',oddSame:'This one is the same. Let’s try another card!',
+ wLook:'Look where the animals are!',wWhere:a=>`Where was the ${a}?`,wNo:(a,b)=>`That’s the ${a}. Where is the ${b}?`,
+ shdGo:'Which shadow belongs to this picture?',shdRev:'Whose shadow is this?',
+ jGo:'Put the pieces in place to finish the picture!',jNo:'That piece goes somewhere else. Try again!',
  end:'You’re amazing! You did them all!'
 }};
 const kt=(k,...a)=>{const v=KT[lg][k];return typeof v==='function'?v(...a):v};
@@ -3179,9 +3199,11 @@ const KO=['🍎','🍌','⚽','🚗','🎈','🧸','🌸','🍓','🚀','🥕','
 const KITEMS=KA.slice(0,12).map(a=>a.e).concat(KO);
 const KSIM=[['🐱','🐯'],['🐶','🐺'],['🐻','🐼'],['🍎','🍅'],['🦁','🐯'],['🐰','🐭'],['⚽','🏀'],['🐸','🐢']];
 const KCOL=['var(--k-coral)','var(--k-sky)','var(--k-sun)','var(--k-mint)','var(--k-lilac)'];
-const KSC={circle:'var(--k-coral)',square:'var(--k-sky)',triangle:'var(--k-sun)',star:'var(--k-mint)'};
+const KSC={circle:'var(--k-coral)',square:'var(--k-sky)',triangle:'var(--k-sun)',star:'var(--k-mint)',heart:'var(--k-rose)',diamond:'var(--k-lilac)'};
 const KSP={circle:'<circle cx="50" cy="50" r="40"/>',square:'<rect x="12" y="12" width="76" height="76" rx="10"/>',triangle:'<path d="M50 10 L91 86 H9 Z" stroke-linejoin="round"/>',
- star:'<path d="M50 7l12.6 26.8 29.4 3.6-21.6 20.3 5.5 29.1L50 72.4 24.1 86.8l5.5-29.1L8 37.7l29.4-3.6z" stroke-linejoin="round"/>'};
+ star:'<path d="M50 7l12.6 26.8 29.4 3.6-21.6 20.3 5.5 29.1L50 72.4 24.1 86.8l5.5-29.1L8 37.7l29.4-3.6z" stroke-linejoin="round"/>',
+ heart:'<path d="M50 88C20 68 8 51 8 34 8 20 18 11 30 11c9 0 16 5 20 13 4-8 11-13 20-13 12 0 22 9 22 23 0 17-12 34-42 54z" stroke-linejoin="round"/>',
+ diamond:'<path d="M50 6 90 50 50 94 10 50z" stroke-linejoin="round"/>'};
 const kShape=(s,fill,hole)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g style="${hole?(fill?`fill:${fill};fill-opacity:.25;stroke:${fill}`:'fill:currentColor;fill-opacity:.07;stroke:currentColor;stroke-opacity:.38')+';stroke-width:4;stroke-dasharray:9 7':`fill:${fill};stroke:rgba(0,0,0,.12);stroke-width:2`}">${KSP[s]}</g></svg>`;
 const KSV={home:'<svg viewBox="0 0 24 24"><path d="M3.5 11.2 12 4l8.5 7.2M6 9.6V20h12V9.6M10 20v-5.2h4V20"/></svg>',
  spk:'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
@@ -3271,16 +3293,38 @@ $('#kdBack').onclick=kdHome;
 $('#kdSay').onclick=()=>{if(!K)return;kS.tap();if(K.replay)K.replay();else if(K.say)kSay(K.say)};
 
 const KPADS=[{e:'🐱',c:'var(--k-coral)',f:523},{e:'🐶',c:'var(--k-sky)',f:659},{e:'🐸',c:'var(--k-mint)',f:784},{e:'🐥',c:'var(--k-sun)',f:440}];
+/* sürükle-bırak: parça hedefe (.kd-hole) sürüklenir; dokun-dokun da olur (önce parçaya, sonra hedefe) */
+function kDrag(st,o){const tg=[...st.querySelectorAll('.kd-hole')];let sel=null;
+  const unsel=()=>{if(sel)sel.classList.remove('sel');sel=null};
+  const back=p=>{p.classList.add('home');p.style.transform='';p._t=[0,0];kLater(()=>p.classList.remove('home'),380)};
+  const place=(p,h)=>{unsel();h.classList.add('full');p.classList.add('placed','home');const pr=p.getBoundingClientRect(),hr=h.getBoundingClientRect(),c=p._t||[0,0];
+    p.style.transform=`translate(${c[0]+hr.left-pr.left}px,${c[1]+hr.top-pr.top}px)`;kS.pop();
+    kLater(()=>{p.classList.remove('home','kd-in');p.style.transform='';h.appendChild(p);kAnim(p.querySelector('.pv'),'kd-pop');o.placed(p,h)},380)};
+  const drop=(p,h)=>{if(!h){unsel();return back(p)}if(o.ok(p,h))return place(p,h);unsel();back(p);kAnim(h,'kd-wig');o.wrong(p,h)};
+  st.querySelectorAll('.kd-piece').forEach(p=>{p._t=[0,0];
+    p.onpointerdown=e=>{if(K.lock||p.classList.contains('placed'))return;e.preventDefault();try{p.setPointerCapture(e.pointerId)}catch(_){}
+      const sx=e.clientX,sy=e.clientY,[tx,ty]=p._t;let moved=false;p.classList.remove('kd-in');p.classList.add('drag');
+      p.onpointermove=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>10)moved=true;p._t=[tx+dx,ty+dy];p.style.transform=`translate(${p._t[0]}px,${p._t[1]}px)`};
+      p.onpointerup=p.onpointercancel=()=>{p.onpointermove=p.onpointerup=p.onpointercancel=null;p.classList.remove('drag');
+        if(!moved){back(p);if(sel===p)return unsel();unsel();sel=p;p.classList.add('sel');kS.tap();kSay(kt('shPlace'));return}
+        const r=p.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+        const h=tg.find(q=>{if(q.classList.contains('full'))return false;const b=q.getBoundingClientRect(),m=Math.min(b.width,b.height)*.3;return cx>b.left-m&&cx<b.right+m&&cy>b.top-m&&cy<b.bottom+m});
+        drop(p,h)}}});
+  tg.forEach(h=>h.onclick=()=>{if(K.lock||!sel||h.classList.contains('full'))return;drop(sel,h)})}
+/* çevrilebilir kart (ön yüz içerik, arka yüz desen) */
+const kCard=(html,i,down)=>`<button class="kd-card kd-in${down?' down':''}" style="animation-delay:${i*.06}s" data-i="${i}"><span class="in"><span class="f kd-em">${html}</span><span class="b"></span></span></button>`;
+const kCols=n=>n<=3?n:n===4?2:3;
+
 const KG={
  /* 1. hayvanı bul: kutunun altına saklanan hayvan, kutular karışır */
- hide:{rounds:5,lv:[{n:2,sw:0},{n:2,sw:1},{n:3,sw:1},{n:3,sw:2,same:1},{n:3,sw:3,same:1,sp:.5},{n:3,sw:4,same:1,sp:.42}],
-  round(st,L){const a=kpick(KA.slice(0,12)),n=L.n,tgt=kr(n),cols=kshuf(['var(--k-coral)','var(--k-sky)','var(--k-mint)']),spd=L.sp||.65,sp=spd*1000;
+ hide:{rounds:5,lv:[{n:3,sw:2},{n:3,sw:3,same:1},{n:3,sw:4,same:1,sp:.55},{n:4,sw:4,same:1,sp:.55},{n:4,sw:6,same:1,sp:.45}],
+  round(st,L){const a=kpick(KA.slice(0,12)),n=L.n,tgt=kr(n),cols=kshuf(['var(--k-coral)','var(--k-sky)','var(--k-mint)','var(--k-lilac)']),spd=L.sp||.65,sp=spd*1000;
    st.innerHTML=`<div class="kd-cups" style="--n:${n};--sp:${spd}s">${Array.from({length:n},(_,i)=>`<button class="kd-cup" style="left:${i*100/n}%;--lc:${L.same?'var(--k-peach)':cols[i]}"><span class="an kd-em">${i===tgt?a.e:''}</span><span class="lid"></span></button>`).join('')}</div>`;
    const cups=[...st.querySelectorAll('.kd-cup')],slot=cups.map((_,i)=>i),tc=cups[tgt];
    kLater(()=>{tc.classList.add('open');kS.pop();kAnimal(a);kAsk(kt('hLook',a[lg]))},500);
    kLater(()=>tc.classList.remove('open'),3000);
-   let t=3700;if(L.sw){kLater(()=>kAsk(kt('hWatch')),3500);t=5600}
-   for(let s=0;s<L.sw;s++){kLater(()=>{let i,j;if(s===0&&n>2){i=tgt;j=kpick([...Array(n).keys()].filter(x=>x!==tgt))}else[i,j]=kshuf([...Array(n).keys()]);
+   kLater(()=>kAsk(kt('hWatch')),3500);let t=5600;
+   for(let s=0;s<L.sw;s++){kLater(()=>{let i,j;if(s===0){i=tgt;j=kpick([...Array(n).keys()].filter(x=>x!==tgt))}else[i,j]=kshuf([...Array(n).keys()]);
      const x=slot[i];slot[i]=slot[j];slot[j]=x;cups[i].style.left=slot[i]*100/n+'%';cups[j].style.left=slot[j]*100/n+'%';
      cups[i].classList.add('up');cups[j].classList.add('dn');kS.whoosh();kLater(()=>{cups[i].classList.remove('up');cups[j].classList.remove('dn')},sp/2)},t);t+=sp+300}
    kLater(()=>{K.lock=false;kAsk(kt('hWhere',a[lg]))},t+100);
@@ -3289,10 +3333,10 @@ const KG={
      else{K.lock=true;kOops(c,kt('hEmpty'));kLater(()=>{c.classList.remove('open');K.lock=false},1400)}})}},
 
  /* 2. hangisi eksildi: nesneleri göster, perde, biri eksik */
- miss:{rounds:5,lv:[{n:2,show:3500,ch:2},{n:3,show:3500,ch:2},{n:3,show:3000,ch:3},{n:4,show:3200,ch:3},{n:4,show:2600,ch:3,inSet:1,pack:1}],
+ miss:{rounds:5,lv:[{n:3,show:3200,ch:3},{n:4,show:3200,ch:3,inSet:1},{n:4,show:2600,ch:4,inSet:1,pack:1},{n:5,show:3200,ch:4,inSet:1,pack:1},{n:6,show:3200,ch:4,inSet:1,pack:1}],
   round(st,L){const pool=kshuf(KITEMS),set=pool.slice(0,L.n),gone=kr(L.n);
    let ch=[set[gone],...pool.slice(L.n,L.n+L.ch-1)];if(L.inSet)ch[ch.length-1]=kpick(set.filter((_,i)=>i!==gone));ch=kshuf(ch);
-   st.innerHTML=`<div class="kd-tray" style="--c:${L.n===4?2:L.n}">${set.map((e,i)=>`<div class="kd-it kd-em kd-in" data-i="${i}" style="animation-delay:${i*.12}s">${e}</div>`).join('')}</div><div class="kd-ch" style="--c:${L.ch}"></div>`;
+   st.innerHTML=`<div class="kd-tray" style="--c:${kCols(L.n)}">${set.map((e,i)=>`<div class="kd-it kd-em kd-in" data-i="${i}" style="animation-delay:${i*.12}s">${e}</div>`).join('')}</div><div class="kd-ch" style="--c:${L.ch}"></div>`;
    const tray=st.querySelector('.kd-tray'),row=st.querySelector('.kd-ch');
    kAsk(kt('mLook'));
    kLater(()=>{const c=document.createElement('div');c.className='kd-curtain kd-em';c.textContent='🙈';tray.appendChild(c);kS.whoosh();kSay(kt('mClose'))},L.show);
@@ -3305,28 +3349,26 @@ const KG={
        else{kOops(b);b.classList.add('kd-dim')}});
      K.lock=false;kAsk(kt('mWhich'))},L.show+1800)}},
 
- /* 3. aynısını bul: açık kartlarla eşleştir, sonra kapalı kartlarla hafıza */
- pair:{rounds:3,lv:[{p:2},{p:3},{p:2,peek:2600},{p:3,peek:2600},{p:3,peek:1700},{p:4,peek:2400}],
-  round(st,L){const em=kshuf(KITEMS).slice(0,L.p),cards=kshuf([...em,...em]),cols=L.p===2?2:L.p===3?3:4,closed=!!L.peek;
-   st.innerHTML=`<div class="kd-cards" style="--c:${cols};--rows:${cards.length/cols}">${cards.map((e,i)=>`<button class="kd-card kd-in" style="animation-delay:${i*.06}s" data-e="${e}"><span class="in"><span class="f kd-em">${e}</span><span class="b"></span></span></button>`).join('')}</div>`;
+ /* 3. aynısını bul: kapalı kartlarla hafıza */
+ pair:{rounds:3,lv:[{p:3,peek:2600},{p:4,peek:2600},{p:4,peek:1600},{p:6,peek:3200},{p:6,peek:2200}],
+  round(st,L){const em=kshuf(KITEMS).slice(0,L.p),cards=kshuf([...em,...em]),cols=L.p===3?3:4;
+   st.innerHTML=`<div class="kd-cards" style="--c:${cols};--rows:${cards.length/cols}">${cards.map((e,i)=>kCard(e,i).replace('data-i=',`data-e="${e}" data-i=`)).join('')}</div>`;
    const els=[...st.querySelectorAll('.kd-card')];let sel=null,left=L.p,err=0;
-   if(closed){kAsk(kt('pPeek'));kLater(()=>{els.forEach(c=>c.classList.add('down'));kS.whoosh();K.lock=false;kAsk(kt('pFind'))},L.peek+500)}
-   else{K.lock=false;kAsk(kt('pOpen'))}
-   els.forEach(c=>c.onclick=()=>{if(K.lock||c.classList.contains('done')||c===sel)return;kS.tap();
-     if(closed)c.classList.remove('down');
+   kAsk(kt('pPeek'));kLater(()=>{els.forEach(c=>c.classList.add('down'));kS.whoosh();K.lock=false;kAsk(kt('pFind'))},L.peek+500);
+   els.forEach(c=>c.onclick=()=>{if(K.lock||c.classList.contains('done')||c===sel)return;kS.tap();c.classList.remove('down');
      if(!sel){sel=c;c.classList.add('sel');return}
      const a=sel;sel=null;
      if(a.dataset.e===c.dataset.e){a.classList.remove('sel');[a,c].forEach(x=>{x.classList.add('done');kAnim(x,'kd-pop')});kS.pop();
-       if(--left===0){K.first=err<=(closed?L.p:0);kLater(()=>kWin(c),350)}else kSay(kpick(kt('mini')))}
+       if(--left===0){K.first=err<=L.p;kLater(()=>kWin(c),350)}else kSay(kpick(kt('mini')))}
      else{err++;K.lock=true;c.classList.add('sel');
-       kLater(()=>{[a,c].forEach(x=>kAnim(x,'kd-wig'));kS.hmm();if(!closed&&err<3)kSay(kpick(kt('retry')))},closed?600:150);
-       kLater(()=>{a.classList.remove('sel');c.classList.remove('sel');if(closed){a.classList.add('down');c.classList.add('down')}K.lock=false},closed?1400:750)}})}},
+       kLater(()=>{[a,c].forEach(x=>kAnim(x,'kd-wig'));kS.hmm()},600);
+       kLater(()=>{a.classList.remove('sel');c.classList.remove('sel');a.classList.add('down');c.classList.add('down');K.lock=false},1400)}})}},
 
  /* 4. sıralamayı hatırla: renkli hayvan düğmeleri sırayla yanar */
- order:{rounds:5,lv:[{p:2,len:2},{p:3,len:2},{p:3,len:3},{p:4,len:3},{p:4,len:4,fast:1}],
+ order:{rounds:5,lv:[{p:3,len:3},{p:4,len:3},{p:4,len:4},{p:4,len:5,fast:1},{p:4,len:6,fast:1}],
   round(st,L){const pads=kshuf(KPADS).slice(0,L.p),seq=[];while(seq.length<L.len){const x=kr(L.p);if(x!==seq[seq.length-1])seq.push(x)}
    st.innerHTML=`<div class="kd-dots">${seq.map(()=>'<i></i>').join('')}</div><div class="kd-pads" style="--c:${L.p===3?3:2}">${pads.map((p,i)=>`<button class="kd-pad kd-em kd-in" style="--pc:${p.c};animation-delay:${i*.1}s">${p.e}</button>`).join('')}</div>`;
-   const els=[...st.querySelectorAll('.kd-pad')],dots=[...st.querySelectorAll('.kd-dots i')],on=L.fast?650:850,gap=L.fast?300:450;let pos=0;
+   const els=[...st.querySelectorAll('.kd-pad')],dots=[...st.querySelectorAll('.kd-dots i')],on=L.fast?620:800,gap=L.fast?280:420;let pos=0;
    const lite=(i,ms)=>{const e=els[i];e.classList.add('lit');kS.note(pads[i].f);kLater(()=>e.classList.remove('lit'),ms)};
    const play=()=>{K.lock=true;pos=0;dots.forEach(d=>d.className='');kAsk(kt('oWatch'));let t=1300;seq.forEach(i=>{kLater(()=>lite(i,on),t);t+=on+gap});kLater(()=>{K.lock=false;kAsk(kt('oYou'))},t)};
    K.replay=()=>{if(!K.lock)play()};play();
@@ -3334,58 +3376,81 @@ const KG={
      if(i===seq[pos]){dots[pos].className='on';if(++pos===seq.length)kLater(()=>kWin(st.querySelector('.kd-dots')),300)}
      else{K.lock=true;kOops(e,kt('oAgain'));kLater(play,2400)}})}},
 
- /* 5. sesi bul: hayvan sesi çalar, doğru hayvanı seç */
- sound:{rounds:5,lv:[{n:2,set:4},{n:2,set:8},{n:3,set:4},{n:3,set:8},{n:4,set:8}],
-  round(st,L){const opts=kshuf(KSA.slice(0,L.set)).slice(0,L.n),a=kpick(opts);
-   st.innerHTML=`<button class="kd-spk kd-in" aria-label="${kt('say')}">${KSV.spk}</button><div class="kd-grid2" style="--c:${L.n===4?2:L.n};--mx:150px">${opts.map((o,i)=>`<button class="kd-it kd-em kd-in" style="animation-delay:${.15+i*.1}s" data-s="${o.s}">${o.e}</button>`).join('')}</div>`;
+ /* 5. sesi bul: gerçek hayvan sesi çalar, doğru hayvanı seç; üst seviyelerde sözlü ipucu yok */
+ sound:{rounds:5,lv:[{n:3},{n:4},{n:4,bare:1},{n:6,bare:1}],
+  round(st,L){const opts=kshuf(KSA).slice(0,L.n),a=kpick(opts);
+   st.innerHTML=`<button class="kd-spk kd-in" aria-label="${kt('say')}">${KSV.spk}</button><div class="kd-grid2" style="--c:${kCols(L.n)};--mx:140px">${opts.map((o,i)=>`<button class="kd-it kd-em kd-in" style="animation-delay:${.15+i*.1}s" data-s="${o.s}">${o.e}</button>`).join('')}</div>`;
    const spk=st.querySelector('.kd-spk'),ono=x=>x.o[lg==='tr'?0:1];
-   const play=intro=>{spk.classList.add('on');const go=()=>{kAnimal(a);kLater(()=>{spk.classList.remove('on');kSay(ono(a),()=>{if(intro)kAsk(kt('sWho'))})},KSDUR[a.s]*1000+150)};if(intro)kSay(kt('sListen'),go);else go()};
+   const play=intro=>{spk.classList.add('on');const go=()=>{kAnimal(a);kLater(()=>{spk.classList.remove('on');const after=()=>{if(intro)kAsk(kt('sWho'))};if(L.bare)after();else kSay(ono(a),after)},KSDUR[a.s]*1000+150)};if(intro)kSay(kt('sListen'),go);else go()};
    K.say=kt('sWho');K.replay=()=>play(false);spk.onclick=()=>{if(K.lock)return;kS.tap();play(false)};
    K.lock=false;kLater(()=>play(true),300);
    st.querySelectorAll('.kd-grid2 button').forEach(b=>b.onclick=()=>{if(K.lock)return;const o=KSA.find(x=>x.s===b.dataset.s);kClear();spk.classList.remove('on');
      if(o===a){K.lock=true;kAnimal(a);kAnim(b,'kd-pop');kLater(()=>kWin(b,kt('sYes',a[lg],ono(a)),3400),KSDUR[a.s]*1000)}
      else{K.first=false;K.lock=true;kAnim(b,'kd-wig');kAnimal(o);kLater(()=>{K.lock=false;kSay(kt('sNo',o[lg],ono(o)),()=>kLater(()=>play(false),300))},KSDUR[o.s]*1000+100)}})}},
 
- /* 6. şekil eşleştirme: şekilleri uygun boşluğa sürükle (dokun-dokun da olur) */
- shape:{rounds:4,lv:[{n:2,col:1},{n:3,col:1},{n:3},{n:4}],
-  round(st,L){const base=L.n<4?['circle','square','triangle']:['circle','square','triangle','star'],sh=kshuf(base).slice(0,L.n),holes=kshuf(sh);let pcs=kshuf(sh);
-   if(L.n>1)while(pcs.every((s,i)=>s===holes[i]))pcs=kshuf(sh);
-   st.innerHTML=`<div class="kd-board" style="--c:${L.n}">${holes.map(s=>`<div class="kd-hole" data-s="${s}">${kShape(s,L.col?KSC[s]:null,1)}</div>`).join('')}</div>
-     <div class="kd-pieces" style="--c:${L.n}">${pcs.map((s,i)=>`<div class="kd-piece kd-in" style="animation-delay:${i*.1}s" data-s="${s}"><div class="pv">${kShape(s,KSC[s])}</div></div>`).join('')}</div>`;
-   const holeEls=[...st.querySelectorAll('.kd-hole')];let left=L.n,sel=null,oops=0;
-   K.lock=false;kAsk(kt('shGo'));
-   const unsel=()=>{if(sel)sel.classList.remove('sel');sel=null};
-   const back=p=>{p.classList.add('home');p.style.transform='';p._t=[0,0];kLater(()=>p.classList.remove('home'),380)};
-   const place=(p,h)=>{unsel();h.classList.add('full');p.classList.add('placed','home');const pr=p.getBoundingClientRect(),hr=h.getBoundingClientRect(),c=p._t||[0,0];
-     p.style.transform=`translate(${c[0]+hr.left-pr.left}px,${c[1]+hr.top-pr.top}px)`;kS.pop();
-     kLater(()=>{p.classList.remove('home','kd-in');p.style.transform='';h.appendChild(p);kAnim(p.querySelector('.pv'),'kd-pop');
-       if(--left===0){K.first=oops===0;kLater(()=>kWin(st.querySelector('.kd-board')),250)}else kSay(kpick(kt('mini')))},380)};
-   const drop=(p,h)=>{if(!h){unsel();return back(p)}if(h.dataset.s===p.dataset.s)return place(p,h);
-     unsel();oops++;K.first=false;back(p);kAnim(h,'kd-wig');kSoft(null,oops<=2?kt('shNo'):null)};
-   st.querySelectorAll('.kd-piece').forEach(p=>{p._t=[0,0];
-     p.onpointerdown=e=>{if(K.lock||p.classList.contains('placed'))return;e.preventDefault();try{p.setPointerCapture(e.pointerId)}catch(_){}
-       const sx=e.clientX,sy=e.clientY,[tx,ty]=p._t;let moved=false;p.classList.remove('kd-in');p.classList.add('drag');
-       p.onpointermove=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>10)moved=true;p._t=[tx+dx,ty+dy];p.style.transform=`translate(${p._t[0]}px,${p._t[1]}px)`};
-       p.onpointerup=p.onpointercancel=()=>{p.onpointermove=p.onpointerup=p.onpointercancel=null;p.classList.remove('drag');
-         if(!moved){back(p);if(sel===p)return unsel();unsel();sel=p;p.classList.add('sel');kS.tap();kSay(kt('shPlace'));return}
-         const r=p.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-         const h=holeEls.find(q=>{if(q.classList.contains('full'))return false;const b=q.getBoundingClientRect(),m=b.width*.3;return cx>b.left-m&&cx<b.right+m&&cy>b.top-m&&cy<b.bottom+m});
-         drop(p,h)}};
-   });
-   holeEls.forEach(h=>h.onclick=()=>{if(K.lock||!sel||h.classList.contains('full'))return;drop(sel,h)})}},
+ /* 6. şekil eşleştirme: şekilleri uygun boşluğa sürükle; üst seviyede tüm parçalar aynı renk */
+ shape:{rounds:4,lv:[{n:3},{n:4},{n:5},{n:6},{n:6,mono:1}],
+  round(st,L){const base=L.n<4?['circle','square','triangle','star']:Object.keys(KSP),sh=kshuf(base).slice(0,L.n),holes=kshuf(sh);let pcs=kshuf(sh);
+   while(pcs.every((s,i)=>s===holes[i]))pcs=kshuf(sh);
+   const c=L.n<=4?L.n:3,col=s=>L.mono?'var(--k-lilac)':KSC[s];
+   st.innerHTML=`<div class="kd-board" style="--c:${c}">${holes.map(s=>`<div class="kd-hole" data-s="${s}">${kShape(s,null,1)}</div>`).join('')}</div>
+     <div class="kd-pieces" style="--c:${c}">${pcs.map((s,i)=>`<div class="kd-piece kd-in" style="animation-delay:${i*.1}s" data-s="${s}"><div class="pv">${kShape(s,col(s))}</div></div>`).join('')}</div>`;
+   let left=L.n,oops=0;K.lock=false;kAsk(kt('shGo'));
+   kDrag(st,{ok:(p,h)=>h.dataset.s===p.dataset.s,
+     placed:()=>{if(--left===0){K.first=oops===0;kLater(()=>kWin(st.querySelector('.kd-board')),250)}else kSay(kpick(kt('mini')))},
+     wrong:()=>{oops++;K.first=false;kSoft(null,oops<=2?kt('shNo'):null)}})}},
 
- /* 7. farklı olanı bul: 3 benzer 1 farklı */
- odd:{rounds:5,lv:[{k:'cat'},{k:'ani'},{k:'col'},{k:'shp'},{k:'sim'},{k:'sim',n:5}],
-  round(st,L){const n=L.n||4,em=e=>`<span class="kd-em">${e}</span>`,shp=['circle','square','triangle','star'];let a,b;
-   if(L.k==='cat'){a=em(kpick(KA.slice(0,12)).e);b=em(kpick(KO))}
-   else if(L.k==='ani'){const[x,y]=kshuf(KA.slice(0,12));a=em(x.e);b=em(y.e)}
+ /* 7. farklı olanı bul: kartlar gösterilir, kapanır, "hangisi farklıydı?" */
+ odd:{rounds:5,lv:[{k:'ani',show:3000},{k:'col',show:3000},{k:'sim',show:3500},{k:'shp',show:2500},{k:'sim',show:2500},{k:'sim',n:6,show:3500}],
+  round(st,L){const n=L.n||4,shp=Object.keys(KSP);let a,b;
+   if(L.k==='ani'){const[x,y]=kshuf(KA.slice(0,12));a=x.e;b=y.e}
    else if(L.k==='col'){const s=kpick(shp),[c1,c2]=kshuf(KCOL);a=kShape(s,c1);b=kShape(s,c2)}
    else if(L.k==='shp'){const[s1,s2]=kshuf(shp),c=kpick(KCOL);a=kShape(s1,c);b=kShape(s2,c)}
-   else{const[x,y]=kshuf(kpick(KSIM));a=em(x);b=em(y)}
-   const odd=kr(n);
-   st.innerHTML=`<div class="kd-grid2" style="--c:${n===4?2:3};--mx:150px">${Array.from({length:n},(_,i)=>`<button class="kd-it kd-in" style="animation-delay:${i*.08}s" data-i="${i}">${i===odd?b:a}</button>`).join('')}</div>`;
-   K.lock=false;kAsk(kt('oddGo'));
-   st.querySelectorAll('.kd-it').forEach(el=>el.onclick=()=>{if(K.lock)return;if(+el.dataset.i===odd)kWin(el);else kOops(el)})}}
+   else{const[x,y]=kshuf(kpick(KSIM));a=x;b=y}
+   const odd=kr(n),cols=n===4?2:3;
+   st.innerHTML=`<div class="kd-cards" style="--c:${cols};--rows:${n/cols};--mx:140px">${Array.from({length:n},(_,i)=>kCard(i===odd?b:a,i)).join('')}</div>`;
+   const els=[...st.querySelectorAll('.kd-card')];
+   kAsk(kt('oddLook'));
+   kLater(()=>{els.forEach(c=>c.classList.add('down'));kS.whoosh();K.lock=false;kAsk(kt('oddWas'))},L.show+500);
+   els.forEach((el,i)=>el.onclick=()=>{if(K.lock||!el.classList.contains('down'))return;el.classList.remove('down');kS.tap();
+     if(i===odd){K.lock=true;kLater(()=>{els.forEach(c=>c.classList.remove('down'));kWin(el)},450)}
+     else{K.lock=true;kLater(()=>kOops(el,kt('oddSame')),450);kLater(()=>{el.classList.add('down');K.lock=false},1900)}})}},
+
+ /* 8. neredeydi: hayvanların yerini hatırla, kartlar kapanınca istenen hayvanı bul */
+ where:{rounds:5,lv:[{n:3,show:3000},{n:4,show:3000},{n:4,show:2000},{n:6,show:3500},{n:6,show:3000,two:1}],
+  round(st,L){const an=kshuf(KA.slice(0,12)).slice(0,L.n),cols=kCols(L.n),ask=kshuf(an.map((_,i)=>i)).slice(0,L.two?2:1);let q=0;
+   st.innerHTML=`<div class="kd-cards" style="--c:${cols};--rows:${L.n/cols};--mx:140px">${an.map((a,i)=>kCard(a.e,i)).join('')}</div>`;
+   const els=[...st.querySelectorAll('.kd-card')];
+   const askNow=()=>{K.lock=false;kAsk(kt('wWhere',an[ask[q]][lg]))};
+   kAsk(kt('wLook'));
+   kLater(()=>{els.forEach(c=>c.classList.add('down'));kS.whoosh();askNow()},L.show+500);
+   els.forEach((el,i)=>el.onclick=()=>{if(K.lock||!el.classList.contains('down'))return;el.classList.remove('down');kS.tap();K.lock=true;
+     if(i===ask[q]){kAnimal(an[i]);if(++q<ask.length){kAnim(el,'kd-pop');kS.pop();kSay(kpick(kt('mini')),()=>askNow())}else kLater(()=>kWin(el),350)}
+     else{kLater(()=>kOops(el,kt('wNo',an[i][lg],an[ask[q]][lg])),400);kLater(()=>{el.classList.add('down');K.lock=false},2400)}})}},
+
+ /* 9. gölgeyi bul: renkli resmin gölgesini (ya da gölgenin resmini) seç */
+ shadow:{rounds:5,lv:[{n:3},{n:4},{n:4,sim:1},{n:4,sim:1,rev:1},{n:6,sim:1,rev:1}],
+  round(st,L){let a,opts;
+   if(L.sim){const pr=kpick(KSIM);a=pr[0];opts=[pr[0],pr[1]];const rest=kshuf(KITEMS.filter(e=>!pr.includes(e)));while(opts.length<L.n)opts.push(rest.pop())}
+   else{opts=kshuf(KITEMS).slice(0,L.n);a=opts[0]}
+   opts=kshuf(opts);const sil=e=>`<span class="kd-sh">${e}</span>`;
+   st.innerHTML=`<div class="kd-it kd-big1 kd-em kd-in${L.rev?' kd-lt':''}">${L.rev?sil(a):a}</div><div class="kd-grid2" style="--c:${kCols(L.n)};--mx:120px">${opts.map((e,i)=>`<button class="kd-it kd-em kd-in${L.rev?'':' kd-lt'}" style="animation-delay:${.15+i*.08}s" data-e="${e}">${L.rev?e:sil(e)}</button>`).join('')}</div>`;
+   K.lock=false;kAsk(kt(L.rev?'shdRev':'shdGo'));
+   st.querySelectorAll('.kd-grid2 button').forEach(b=>b.onclick=()=>{if(K.lock)return;
+     if(b.dataset.e===a){const s=b.querySelector('.kd-sh');if(s)s.classList.add('lit');const t=st.querySelector('.kd-big1 .kd-sh');if(t)t.classList.add('lit');kWin(b)}
+     else{kOops(b);b.classList.add('kd-dim')}})}},
+
+ /* 10. yapboz: resmi parçalardan tamamla */
+ jig:{rounds:4,lv:[{c:2,r:1,ghost:1},{c:2,r:2,ghost:1},{c:2,r:2},{c:3,r:2,ghost:1},{c:3,r:2}],
+  round(st,L){const e=kpick(KITEMS.slice(0,12).concat(['🚗','🚀','🍓','🧸'])),W=Math.round(Math.min(320,st.clientWidth-40,(innerHeight-240)/1.9)),H=Math.round(L.r===1?W:W*L.r/L.c),cw=W/L.c,ch=H/L.r,F=Math.min(W,H)*.92;
+   const cells=[];for(let y=0;y<L.r;y++)for(let x=0;x<L.c;x++)cells.push([x,y]);
+   const piece=([x,y],i)=>`<div class="kd-piece kd-in" style="width:${cw}px;height:${ch}px;animation-delay:${i*.08}s" data-s="${x}-${y}"><div class="pv kd-jp"><div class="kd-em jz" style="width:${W}px;height:${H}px;left:${-x*cw}px;top:${-y*ch}px;font-size:${F}px">${e}</div></div></div>`;
+   st.innerHTML=`<div class="kd-frame" style="width:${W}px;height:${H}px;grid-template-columns:repeat(${L.c},${cw}px);grid-template-rows:repeat(${L.r},${ch}px)">${L.ghost?`<div class="kd-em kd-jg" style="font-size:${F}px">${e}</div>`:''}${cells.map(([x,y])=>`<div class="kd-hole" data-s="${x}-${y}"></div>`).join('')}</div>
+     <div class="kd-jpcs">${kshuf(cells).map(piece).join('')}</div>`;
+   let left=cells.length,oops=0;K.lock=false;kAsk(kt('jGo'));
+   kDrag(st,{ok:(p,h)=>h.dataset.s===p.dataset.s,
+     placed:()=>{if(--left===0){K.first=oops<=1;const f=st.querySelector('.kd-frame');kLater(()=>{f.classList.add('done');kWin(f)},250)}},
+     wrong:()=>{oops++;kSoft(null,oops<=2?kt('jNo'):null)}})}}
 };
 
 renderHome();
