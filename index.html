@@ -3230,7 +3230,11 @@ const kS={
  whoosh(){kNoise({d:.4,f:[300,1800],q:.8,v:.07})},
  note(f){kv({type:'triangle',d:.4,f:[[0,f]],v:.18,a:.01,r:.3})},
  party(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>kv({type:'triangle',at:i*.11,d:.26,f:[[0,f]],v:.15,a:.01,r:.16}))}};
-const kAnimal=a=>{if(KSND[a.s])KSND[a.s]()};
+/* gerçek hayvan kayıtları (CC0, kaynaklar sounds/CREDITS.md); yüklenemezse sentez sese düşer */
+const KFILE={cat:'cat',dog:'dog',cow:'cow',bird:'chick',duck:'duck',sheep:'sheep',frog:'frog',horse:'horse'},KBUF={};let kLoaded=false;
+function kLoadSounds(){const c=kAc();if(!c||kLoaded)return;kLoaded=true;
+  Object.entries(KFILE).forEach(([k,f])=>fetch('sounds/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(buf=>{KBUF[k]=buf;KSDUR[k]=buf.duration}).catch(()=>{}))}
+const kAnimal=a=>{const c=kAc(),b=KBUF[a.s];if(c&&b){try{const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start();return}catch(e){}}if(KSND[a.s])KSND[a.s]()};
 
 /* görsel geri bildirim */
 const kAnim=(el,c)=>{if(!el)return;el.classList.remove('kd-in','kd-pop','kd-wig');void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),650)};
@@ -3246,7 +3250,7 @@ const kLv=id=>Math.max(0,Math.min(DB.kid[id]||0,KG[id].lv.length-1));
 function kdList(){$('#kdList').innerHTML=KD_IDS.map(id=>{const[em,c]=KD_LOOK[id],n=KG[id].lv.length,l=kLv(id);
   return `<button class="kd-tile" data-k="${id}" style="--c:${c}"><span class="em kd-em">${em}</span><b>${kt('names')[id]}</b><span class="lv">${Array.from({length:n},(_,i)=>`<i${i<=l?' class="on"':''}></i>`).join('')}</span></button>`}).join('')}
 $('#kdList').addEventListener('click',e=>{const b=e.target.closest('.kd-tile');if(b)kdOpen(b.dataset.k)});
-function kdOpen(id){kAc();kClear();K={id,round:0,total:KG[id].rounds,streak:0,miss:0};view_('kid');
+function kdOpen(id){kAc();kLoadSounds();kClear();K={id,round:0,total:KG[id].rounds,streak:0,miss:0};view_('kid');
   $('#kdBack').innerHTML=KSV.home;$('#kdBack').setAttribute('aria-label',kt('back'));$('#kdSay').innerHTML=KSV.spk;$('#kdSay').setAttribute('aria-label',kt('say'));kNext()}
 function kStars(){$('#kdProg').innerHTML=Array.from({length:K.total},(_,i)=>`<i${i<K.round?' class="on"':''}></i>`).join('')}
 function kNext(){kClear();if(!K)return;kStars();if(K.round>=K.total)return kEnd();

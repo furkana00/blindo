@@ -1,5 +1,5 @@
-const CACHE='blindo-v33';
-const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','knight-open.png','knight-blind.png','fonts/dmsans-latin.woff2','fonts/dmsans-latin-ext.woff2','fonts/inter-latin.woff2','fonts/inter-latin-ext.woff2'];
+const CACHE='blindo-v34';
+const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','knight-open.png','knight-blind.png','sounds/cat.mp3','sounds/dog.mp3','sounds/cow.mp3','sounds/chick.mp3','sounds/duck.mp3','sounds/sheep.mp3','sounds/frog.mp3','sounds/horse.mp3','fonts/dmsans-latin.woff2','fonts/dmsans-latin-ext.woff2','fonts/inter-latin.woff2','fonts/inter-latin-ext.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
