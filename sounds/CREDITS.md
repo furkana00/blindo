@@ -13,3 +13,7 @@ Dosyalar, [boopbox](https://github.com/Hobo-Ware/boopbox) projesinin tek sese k�
 | `horse.mp3` | At kişnemesi | 3bagbrew | https://freesound.org/people/3bagbrew/sounds/59569/ |
 | `frog.mp3` | Kurbağa | egomassive (Craig Smith'in CC0 kaydından) | https://freesound.org/people/egomassive/sounds/536759/ |
 | `chick.mp3` | Civciv cıvıltısı (oyunda "kuş" sesi) | TheKingOfGeeks360 | https://freesound.org/people/TheKingOfGeeks360/sounds/826677/ |
+
+# Sesli yönergeler / Voice prompts
+
+`voice/tr/*.mp3`: Türkçe yönergeler ElevenLabs ile üretildi (model `eleven_v3`, hazır ses "Jessica"), Furkan'ın ElevenLabs hesabıyla. Hangi dosyanın hangi cümle olduğu `index.html` içindeki `VO_TR` tablosunda. İngilizce yönergeler cihazın konuşma motoruyla okunur.

@@ -3156,10 +3156,10 @@ const KT={tr:{
  mLook:'Bunlara iyi bak!',mClose:'Gözlerini kapat!',mWhich:'Hangisi kayboldu?',
  pOpen:'Aynı resimleri bul!',pPeek:'Resimlere iyi bak!',pFind:'Şimdi aynılarını bul!',
  oWatch:'İzle!',oYou:'Şimdi sen yap! Aynı sırayla dokun.',oAgain:'Neredeyse! Bir daha izleyelim.',
- sListen:'Dinle!',sWho:'Bu ses kimin?',sYes:(a,o)=>`Evet! ${kCap(a)}. ${o}`,sNo:(a,o)=>`Bu ${a}. ${o} Bir daha dinle.`,
+ sListen:'Dinle!',sWho:'Bu ses kimin?',sYes:(a,o)=>[`Evet! ${kCap(a)}.`,o],sNo:(a,o)=>[`Bu ${a}.`,o,'Bir daha dinle.'],
  shGo:'Şekilleri yerine taşı!',shPlace:'Şimdi yerine koy!',shNo:'Bu şekil oraya sığmadı. Başka yere dene!',
  oddLook:'Bunlara iyi bak! Biri farklı.',oddWas:'Hangisi farklıydı? Karta dokun.',oddSame:'Bu da aynı. Başka karta bakalım!',
- wLook:'Hayvanların yerine iyi bak!',wWhere:a=>`${kCap(a)} neredeydi?`,wNo:(a,b)=>`Bu ${a}. ${kCap(b)} nerede?`,
+ wLook:'Hayvanların yerine iyi bak!',wWhere:a=>`${kCap(a)} hangi kartta?`,wNo:(a,b)=>[`Bu ${a}.`,`${kCap(b)} nerede?`],
  shdGo:'Bu resmin gölgesi hangisi?',shdRev:'Bu gölge hangisinin?',
  jGo:'Parçaları yerine koy, resmi tamamla!',jNo:'Bu parça oraya değil. Başka yere dene!',
  end:'Harikasın! Hepsini yaptın!'
@@ -3173,14 +3173,16 @@ const KT={tr:{
  mLook:'Look at these!',mClose:'Close your eyes!',mWhich:'Which one is gone?',
  pOpen:'Find the same pictures!',pPeek:'Look at the pictures!',pFind:'Now find the pairs!',
  oWatch:'Watch!',oYou:'Your turn! Tap them in the same order.',oAgain:'Almost! Let’s watch again.',
- sListen:'Listen!',sWho:'Who makes this sound?',sYes:(a,o)=>`Yes! The ${a}. ${o}`,sNo:(a,o)=>`That’s the ${a}. ${o} Listen again.`,
+ sListen:'Listen!',sWho:'Who makes this sound?',sYes:(a,o)=>[`Yes! The ${a}.`,o],sNo:(a,o)=>[`That’s the ${a}.`,o,'Listen again.'],
  shGo:'Put the shapes in their places!',shPlace:'Now put it in its place!',shNo:'That one doesn’t fit there. Try another spot!',
  oddLook:'Look closely! One is different.',oddWas:'Which one was different? Tap a card.',oddSame:'This one is the same. Let’s try another card!',
- wLook:'Look where the animals are!',wWhere:a=>`Where was the ${a}?`,wNo:(a,b)=>`That’s the ${a}. Where is the ${b}?`,
+ wLook:'Look where the animals are!',wWhere:a=>`Which card is the ${a}?`,wNo:(a,b)=>[`That’s the ${a}.`,`Where is the ${b}?`],
  shdGo:'Which shadow belongs to this picture?',shdRev:'Whose shadow is this?',
  jGo:'Put the pieces in place to finish the picture!',jNo:'That piece goes somewhere else. Try again!',
  end:'You’re amazing! You did them all!'
 }};
+/* Türkçe yönerge ses dosyaları: metin -> voice/tr/<no>.mp3 (ElevenLabs eleven_v3, ses: Jessica) */
+const VO_TR={"Bunlara iyi bak!":0,"Gözlerini kapat!":1,"Hangisi kayboldu?":2,"Şimdi izle! Kutular karışıyor.":3,"Burada yok. Başka kutuya bakalım!":4,"Resimlere iyi bak!":5,"Şimdi aynılarını bul!":6,"İzle!":7,"Şimdi sen yap! Aynı sırayla dokun.":8,"Neredeyse! Bir daha izleyelim.":9,"Dinle!":10,"Bu ses kimin?":11,"Şekilleri yerine taşı!":12,"Şimdi yerine koy!":13,"Bu şekil oraya sığmadı. Başka yere dene!":14,"Bunlara iyi bak! Biri farklı.":15,"Hangisi farklıydı? Karta dokun.":16,"Bu da aynı. Başka karta bakalım!":17,"Hayvanların yerine iyi bak!":18,"Bu resmin gölgesi hangisi?":19,"Bu gölge hangisinin?":20,"Parçaları yerine koy, resmi tamamla!":21,"Bu parça oraya değil. Başka yere dene!":22,"Harikasın! Hepsini yaptın!":23,"Aferin!":24,"Harika!":25,"Süpersin!":26,"Bravo!":27,"Çok güzel!":28,"Buldun!":29,"Hımm, bir daha bakalım.":30,"Neredeyse! Tekrar dene.":31,"Hadi bir daha deneyelim.":32,"Evet!":33,"Süper!":34,"Güzel!":35,"Bir daha dinle.":36,"Miyav, miyav!":37,"Evet! Kedi.":38,"Hav hav!":39,"Evet! Köpek.":40,"Mööö!":41,"Evet! İnek.":42,"Cik cik cik!":43,"Evet! Kuş.":44,"Vak vak!":45,"Evet! Ördek.":46,"Meee!":47,"Evet! Koyun.":48,"Vırak vırak!":49,"Evet! Kurbağa.":50,"İhihihi!":51,"Evet! At.":52,"Bak, kedi burada!":53,"Kedi nerede? Kutuya dokun.":54,"Kedi hangi kartta?":55,"Bu kedi.":56,"Kedi nerede?":57,"Bak, köpek burada!":58,"Köpek nerede? Kutuya dokun.":59,"Köpek hangi kartta?":60,"Bu köpek.":61,"Köpek nerede?":62,"Bak, inek burada!":63,"İnek nerede? Kutuya dokun.":64,"İnek hangi kartta?":65,"Bu inek.":66,"İnek nerede?":67,"Bak, kuş burada!":68,"Kuş nerede? Kutuya dokun.":69,"Kuş hangi kartta?":70,"Bu kuş.":71,"Kuş nerede?":72,"Bak, ördek burada!":73,"Ördek nerede? Kutuya dokun.":74,"Ördek hangi kartta?":75,"Bu ördek.":76,"Ördek nerede?":77,"Bak, koyun burada!":78,"Koyun nerede? Kutuya dokun.":79,"Koyun hangi kartta?":80,"Bu koyun.":81,"Koyun nerede?":82,"Bak, kurbağa burada!":83,"Kurbağa nerede? Kutuya dokun.":84,"Kurbağa hangi kartta?":85,"Bu kurbağa.":86,"Kurbağa nerede?":87,"Bak, at burada!":88,"At nerede? Kutuya dokun.":89,"At hangi kartta?":90,"Bu at.":91,"At nerede?":92,"Bak, tavşan burada!":93,"Tavşan nerede? Kutuya dokun.":94,"Tavşan hangi kartta?":95,"Bu tavşan.":96,"Tavşan nerede?":97,"Bak, ayı burada!":98,"Ayı nerede? Kutuya dokun.":99,"Ayı hangi kartta?":100,"Bu ayı.":101,"Ayı nerede?":102,"Bak, maymun burada!":103,"Maymun nerede? Kutuya dokun.":104,"Maymun hangi kartta?":105,"Bu maymun.":106,"Maymun nerede?":107,"Bak, aslan burada!":108,"Aslan nerede? Kutuya dokun.":109,"Aslan hangi kartta?":110,"Bu aslan.":111,"Aslan nerede?":112};
 const kt=(k,...a)=>{const v=KT[lg][k];return typeof v==='function'?v(...a):v};
 /* hayvanlar: ilk 8'inin sesi var (s) */
 const KA=[
@@ -3213,11 +3215,26 @@ const kr=n=>Math.floor(Math.random()*n),kpick=a=>a[kr(a.length)],kshuf=a=>{a=a.s
 /* ses: konuşma (Web Speech) ve basit sentezlenmiş sesler (Web Audio) */
 let K=null,kT=[],kGen=0,KAC=null;
 const kLater=(f,ms)=>kT.push(setTimeout(f,ms));
-const kClear=()=>{kT.forEach(clearTimeout);kT=[];kGen++;try{TTS&&speechSynthesis.cancel()}catch(e){}};
-function kSay(txt,done){const g=++kGen;let fired=false;const fin=()=>{if(fired||g!==kGen)return;fired=true;if(done)done()};
-  if(!TTS||!txt){if(done)kLater(fin,txt?900:0);return}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt),L=lg==='tr'?'tr':'en',v=speechSynthesis.getVoices().find(x=>(x.lang||'').toLowerCase().startsWith(L));
-    if(v)u.voice=v;u.lang=lg==='tr'?'tr-TR':'en-US';u.rate=.9;u.pitch=1.15;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);if(done)kLater(fin,2200+txt.length*95)}catch(e){fin()}}
+const kClear=()=>{kT.forEach(clearTimeout);kT=[];kGen++;kStopVo()};
+/* yönergeler: Türkçede önceden seslendirilmiş doğal ses dosyaları (voice/tr), yoksa cihazın konuşma motoru; txt bir dizi olabilir (parça parça çalınır) */
+let kSrc=null,kvLoading=false;const KVB={};
+const kStopVo=()=>{if(kSrc){try{kSrc.onended=null;kSrc.stop()}catch(e){}kSrc=null}try{TTS&&speechSynthesis.cancel()}catch(e){}};
+function kvLoad(){if(kvLoading||lg!=='tr'||typeof VO_TR==='undefined')return;const c=kAc();if(!c)return;kvLoading=true;const items=Object.entries(VO_TR);let i=0;
+  const next=()=>{if(i>=items.length)return;const[t,n]=items[i++];fetch(`voice/tr/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(buf=>{KVB[t]=buf}).catch(()=>{}).then(next)};
+  for(let k=0;k<4;k++)next()}
+function kSay(txt,done,w){const g=++kGen;let fired=false;const fin=()=>{if(fired||g!==kGen)return;fired=true;if(done)done()};
+  kStopVo();const parts=(Array.isArray(txt)?txt:[txt]).filter(Boolean);
+  if(!parts.length){if(done)kLater(fin,0);return}
+  const want=lg==='tr'&&typeof VO_TR!=='undefined'&&parts.every(p=>p in VO_TR);
+  if(want&&kvLoading&&(w||0)<8&&!parts.every(p=>KVB[p])){const t0=kGen;setTimeout(()=>{if(t0===kGen)kSay(txt,done,(w||0)+1)},180);return}/* dosyalar daha yükleniyor: kısa bekle */
+  const c=want&&parts.every(p=>KVB[p])?kAc():null;
+  if(c){let i=0;const step=()=>{if(g!==kGen)return;if(i>=parts.length)return fin();const s=c.createBufferSource();s.buffer=KVB[parts[i++]];s.connect(c.destination);
+      s.onended=()=>{if(kSrc===s)kSrc=null;if(g===kGen)kLater(step,110)};kSrc=s;s.start()};step();
+    if(done)kLater(fin,parts.reduce((a,p)=>a+KVB[p].duration*1000+200,0)+1500);return}
+  const t=parts.join(' ');
+  if(!TTS){if(done)kLater(fin,900);return}
+  try{const u=new SpeechSynthesisUtterance(t),L=lg==='tr'?'tr':'en',v=speechSynthesis.getVoices().find(x=>(x.lang||'').toLowerCase().startsWith(L));
+    if(v)u.voice=v;u.lang=lg==='tr'?'tr-TR':'en-US';u.rate=.9;u.pitch=1.15;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);if(done)kLater(fin,2200+t.length*95)}catch(e){fin()}}
 const kAc=()=>{try{if(!KAC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;KAC=new C()}if(KAC.state==='suspended')KAC.resume()}catch(e){return null}return KAC};
 /* tek ses: f ve flt [oran,frekans] noktaları; vib [hız,derinlik] */
 function kv(o){const c=kAc();if(!c)return;const t0=c.currentTime+.03+(o.at||0),d=o.d||.3;
@@ -3269,10 +3286,10 @@ function kSoft(el,txt){kS.hmm();if(el)kAnim(el,'kd-wig');if(txt!==null)kSay(txt|
 /* oturum: kısa turlar; ilk denemede iki doğru = bir seviye yukarı, iki tur üst üste zorlanma = bir seviye aşağı */
 if(!DB.kid||typeof DB.kid!=='object')DB.kid={};
 const kLv=id=>Math.max(0,Math.min(DB.kid[id]||0,KG[id].lv.length-1));
-function kdList(){$('#kdList').innerHTML=KD_IDS.map(id=>{const[em,c]=KD_LOOK[id],n=KG[id].lv.length,l=kLv(id);
+function kdList(){if(DB.tab==='kid')kvLoad();$('#kdList').innerHTML=KD_IDS.map(id=>{const[em,c]=KD_LOOK[id],n=KG[id].lv.length,l=kLv(id);
   return `<button class="kd-tile" data-k="${id}" style="--c:${c}"><span class="em kd-em">${em}</span><b>${kt('names')[id]}</b><span class="lv">${Array.from({length:n},(_,i)=>`<i${i<=l?' class="on"':''}></i>`).join('')}</span></button>`}).join('')}
 $('#kdList').addEventListener('click',e=>{const b=e.target.closest('.kd-tile');if(b)kdOpen(b.dataset.k)});
-function kdOpen(id){kAc();kLoadSounds();kClear();K={id,round:0,total:KG[id].rounds,streak:0,miss:0};view_('kid');
+function kdOpen(id){kAc();kLoadSounds();kvLoad();kClear();K={id,round:0,total:KG[id].rounds,streak:0,miss:0};view_('kid');
   $('#kdBack').innerHTML=KSV.home;$('#kdBack').setAttribute('aria-label',kt('back'));$('#kdSay').innerHTML=KSV.spk;$('#kdSay').setAttribute('aria-label',kt('say'));kNext()}
 function kStars(){$('#kdProg').innerHTML=Array.from({length:K.total},(_,i)=>`<i${i<K.round?' class="on"':''}></i>`).join('')}
 function kNext(){kClear();if(!K)return;kStars();if(K.round>=K.total)return kEnd();
