@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blindo · Widget</title>
+<meta name="theme-color" content="#14231B">
+<link rel="icon" href="../icon-192.png">
+<style>
+@font-face{font-family:"DM Sans";font-weight:400 800;font-display:swap;src:url(../fonts/dmsans-latin.woff2) format("woff2"),url(../fonts/dmsans-latin-ext.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#14231B;--panel:#1C2E24;--line:#2C4236;--ink:#F4EFE7;--muted:#ABA597;--gold:#D9A42A;--copper:#C98E68}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--gold)}
+h1{font-size:30px;letter-spacing:-.02em;line-height:1.1;margin:8px 0 6px}
+h2{font-size:19px;margin:32px 0 8px}
+.sub{color:var(--muted);margin:0 0 22px}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.wg{width:170px;height:170px;border-radius:38px;background:#0C1612 center/cover;display:flex;align-items:flex-end;padding:14px 14px 16px;box-shadow:0 10px 30px #0008;font-weight:700;font-size:15px;line-height:1.2;flex:none}
+.ic{width:74px;height:74px;border-radius:50%;background:center/cover;box-shadow:0 6px 16px #0008;flex:none}
+.when{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.grid img{width:100%;border-radius:22%}
+ol{padding-left:20px}li{margin:4px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 18px 14px;margin-top:12px}
+button{font:inherit;font-weight:700;background:var(--gold);color:#1F2120;border:0;border-radius:12px;padding:10px 16px;cursor:pointer}
+code{background:#0C1612;border-radius:6px;padding:1px 6px}
+.note{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <a href="../">← Blindo</a>
+  <h1>Blindo widget</h1>
+  <p class="sub">Ana ekranında göz bağlı bir taş. Sabah, öğle, akşam ve gece değişir; her seferinde rastgele bir taş ve seni körleme oynamaya iten bir cümleyle.</p>
+  <div class="hero">
+    <div class="wg" id="wg"></div>
+    <div><div class="ic" id="ic"></div><p class="when" id="when"></p></div>
+  </div>
+
+  <h2>Tüm ikonlar</h2>
+  <div class="grid" id="grid"></div>
+
+  <h2>iPhone</h2>
+  <div class="card">
+    <ol>
+      <li>App Store'dan ücretsiz <b>Scriptable</b> uygulamasını indir.</li>
+      <li>Aşağıdaki düğmeyle betiği kopyala. Scriptable'da <b>+</b> ile yeni betik aç, yapıştır, adını <code>Blindo</code> koy.</li>
+      <li>Ana ekrana uzun bas → <b>+</b> → Scriptable → <b>Küçük</b> widget ekle. Widget'a uzun basıp <b>Düzenle</b> → Script: <code>Blindo</code>.</li>
+      <li>Kilit ekranı için: kilit ekranını özelleştir → Scriptable'ın <b>yuvarlak</b> (1x1) widget'ı → Script: <code>Blindo</code>.</li>
+    </ol>
+    <button id="copy">Betiği kopyala</button> <span class="note" id="copied"></span>
+  </div>
+
+  <h2>Windows 11</h2>
+  <div class="card">
+    <ol>
+      <li>Blindo'yu Edge'de aç ve adres çubuğundaki <b>Uygulamayı yükle</b> ile kur.</li>
+      <li><b>Win + W</b> ile Widget panosunu aç → <b>+</b> → <b>Blindo · Körleme meydan okuması</b>.</li>
+    </ol>
+  </div>
+
+  <h2>Android</h2>
+  <div class="card">
+    <p class="note">Android tarayıcıları web uygulamalarına henüz ana ekran widget'ı izni vermiyor. Blindo'yu ana ekrana eklediğinde uygulama ikonu çalışır; gerçek Android widget'ı için Blindo'nun Play Store sürümü gerekir.</p>
+  </div>
+</main>
+<script src="pick.js"></script>
+<script>
+(async()=>{
+  const d=await (await fetch('data.json')).json(),p=BlindoWidget.pick(d),u=x=>'../'+x;
+  const wg=document.getElementById('wg');wg.style.backgroundImage=`url(${u(p.card)})`;wg.textContent=p.msg;
+  document.getElementById('ic').style.backgroundImage=`url(${u(p.icon)})`;
+  const ad={sabah:'Sabah',ogle:'Öğle',aksam:'Akşam',gece:'Gece'}[p.slot];
+  document.getElementById('when').textContent=`${ad} dilimi · ${p.next.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})} itibarıyla değişir`;
+  document.getElementById('grid').innerHTML=['sabah','ogle','aksam','gece'].flatMap(s=>d.pieces.map(pc=>`<img loading="lazy" src="icons/${s}-${pc}.png" alt="${s} ${pc}">`)).join('');
+  document.getElementById('copy').onclick=async()=>{const t=await (await fetch('blindo-widget.js')).text();await navigator.clipboard.writeText(t);document.getElementById('copied').textContent='Kopyalandı.'};
+})();
+</script>
+</body>
+</html>

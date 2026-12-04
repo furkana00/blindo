@@ -1,0 +1,12 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "backgroundImage": {"url": "${bg}", "fillMode": "cover"},
+  "minHeight": "120px",
+  "verticalContentAlignment": "Bottom",
+  "selectAction": {"type": "Action.OpenUrl", "url": "${url}"},
+  "body": [
+    {"type": "TextBlock", "text": "${msg}", "wrap": true, "weight": "Bolder", "size": "Small", "color": "Light", "maxLines": 2}
+  ]
+}

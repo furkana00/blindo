@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "slots": [
+    {"id": "gece",  "from": 0,  "to": 6},
+    {"id": "sabah", "from": 6,  "to": 12},
+    {"id": "ogle",  "from": 12, "to": 17},
+    {"id": "aksam", "from": 17, "to": 21},
+    {"id": "gece",  "from": 21, "to": 24}
+  ],
+  "pieces": ["at", "fil", "kale", "piyon", "sah", "vezir"],
+  "messages": {
+    "sabah": [
+      "Uyandın mı? Şimdi gözlerini kapat.",
+      "Kahveden önce bir körleme?",
+      "Günaydın. e4 nerede? Bakmadan.",
+      "Sabah zihni en keskin. Kanıtla.",
+      "Tahta yok. Sadece sen ve hafızan.",
+      "Bugün gözlerin dinlensin. Beynin değil.",
+      "Güne 5 dakika körlemeyle başla."
+    ],
+    "ogle": [
+      "Öğle arası = 5 dk körleme.",
+      "f7 hangi renk? Bakmak yasak.",
+      "Kafandaki tahta paslanıyor.",
+      "Göz bağı hazır. Sen hazır mısın?",
+      "Atın bir hamlesi. Gözler kapalı.",
+      "Ekrana bakıp duruyorsun. Kapat gözlerini.",
+      "Yarım günü tahtasız geçirdin."
+    ],
+    "aksam": [
+      "Bugün hiç körleme yaptın mı?",
+      "Ustalar bakmadan oynar. Sen?",
+      "Göz bağın seni bekliyor.",
+      "Bir tur daha. Bakmak yok.",
+      "Akşam oldu, tahta hâlâ kafanda mı?",
+      "Bugünkü serini bozma.",
+      "Dizi sonra. Önce körleme."
+    ],
+    "gece": [
+      "Uyumadan önce: d5 hangi renk?",
+      "Işıklar kapalı. Tam körleme saati.",
+      "Gözlerin zaten kapanıyor. Oyna.",
+      "Karanlıkta tahta daha net görünür.",
+      "Yatmadan tek bir tur. Söz.",
+      "Bugün tahtasız geçti. Kabul etme.",
+      "Rüyanda bile e4 de."
+    ]
+  }
+}
