@@ -418,6 +418,16 @@ body.mtm{overflow:hidden;overscroll-behavior:none}
 .mt-pad button small{font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
 .mt-pad button.off{opacity:.25;cursor:default}
 .mt-a.dim{color:var(--muted);font-size:22px;font-weight:500;letter-spacing:.02em}
+.mt-tut{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;overscroll-behavior:contain}
+.mt-tin{max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px 48px}
+.mt-tut .top .x{margin-left:auto}
+.mt-tut h1{font-size:28px;margin:4px 0 6px}.mt-tut h2{font-size:19px;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.mt-tut p{margin:8px 0}.mt-kv{font:500 13.5px var(--mono);color:var(--gold)}
+.mt-tb{width:100%;border-collapse:collapse;font-size:15px}.mt-tb td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}.mt-tb td:first-child{color:var(--muted);width:38%;padding-right:10px}
+.mt-ol{margin:6px 0;padding-left:22px}.mt-ol li{margin:3px 0}
+.mt-ex p{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+#mtList .qc.nudge{animation:mtNudge .3s ease}@keyframes mtNudge{50%{transform:translateX(14px)}}
+#mtList .qc{touch-action:pan-y}
 .mt-set{text-align:left;padding:4px 0 12px}.mt-set h1{font-size:30px;margin:4px 0 4px}.mt-set h3{font:700 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}.mt-set .seg{margin-top:6px}.mt-set .seg button{font-size:14px}
 .mt-be{margin:16px 0 0;font-weight:600;color:var(--gold)}
 .mt-end{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
@@ -567,6 +577,46 @@ const imgs=[...el.querySelectorAll('img')];let n=0;imgs.forEach(i=>{if(i.complet
   </div>
  </div>
 </section>
+
+<div id="mtTut" class="mt-tut hide" role="dialog" aria-modal="true">
+ <div class="mt-tin">
+  <div class="top"><button class="x" id="mtTutX">✕</button></div>
+  <h1>Takvim günü: Kıyamet Günü yöntemi</h1>
+  <p class="hint">Conway'in yöntemi. Her yıl, aşağıdaki "kıyamet günü" tarihlerinin hepsi haftanın aynı gününe denk gelir. O günü bulursan istediğin tarihi birkaç adımda hesaplarsın.</p>
+  <p class="mt-kv">0 Pazar · 1 Pazartesi · 2 Salı · 3 Çarşamba · 4 Perşembe · 5 Cuma · 6 Cumartesi</p>
+
+  <h2>1. Ayların kıyamet günleri</h2>
+  <table class="mt-tb"><tr><td>Çift aylar</td><td>4/4 · 6/6 · 8/8 · 10/10 · 12/12</td></tr>
+  <tr><td>"9-5'te 7-11"</td><td>9/5 · 5/9 · 7/11 · 11/7 <small>(gün/ay)</small></td></tr>
+  <tr><td>Mart</td><td>14 Mart (Pi günü); 0 Mart da olur = Şubat'ın son günü</td></tr>
+  <tr><td>Şubat</td><td>Şubat'ın son günü (28, artık yılda 29)</td></tr>
+  <tr><td>Ocak</td><td>3 Ocak (artık yılda 4 Ocak)</td></tr></table>
+  <p class="hint">İpucu: Geriye 3 günden fazla sayacaksan ileri say: geri n gün = ileri 7 − n gün. Uzak tarihlerde 7'nin katlarıyla atla (5 Aralık → 26 Aralık aynı gün).</p>
+
+  <h2>2. Yılın kıyamet günü</h2>
+  <p>Yüzyıl çapası: <b>1900'ler = Çarşamba (3)</b>, <b>2000'ler = Salı (2)</b>.</p>
+  <table class="mt-tb"><tr><td>1600'ler</td><td>Salı (2)</td></tr><tr><td>1700'ler</td><td>Pazar (0)</td></tr><tr><td>1800'ler</td><td>Cuma (5)</td></tr><tr><td>1900'ler</td><td>Çarşamba (3)</td></tr><tr><td>2000'ler</td><td>Salı (2)</td></tr><tr><td>2100'ler</td><td>Pazar (0)</td></tr><tr><td>2200'ler</td><td>Cuma (5)</td></tr><tr><td>2300'ler</td><td>Çarşamba (3)</td></tr></table>
+  <p class="hint">Çapalar 400 yılda bir tekrar eder: Salı, Pazar, Cuma, Çarşamba.</p>
+  <p>y = yılın son iki hanesi.</p>
+  <ol class="mt-ol"><li>a = y ÷ 12 (bölüm)</li><li>b = y ÷ 12'den kalan</li><li>c = b ÷ 4 (bölüm, aşağı yuvarla)</li><li>Yılın günü = (çapa + a + b + c) mod 7</li></ol>
+
+  <h2>3. Birleştir</h2>
+  <p>Tarihin ayındaki kıyamet gününü al, o gün yılın kıyamet günüdür. Oradan tarihe kadar ileri ya da geri say.</p>
+  <p class="hint">Artık yıl: 4'e bölünen yıllar; 100'e bölünüp 400'e bölünmeyenler hariç (1900 artık değil, 2000 artık). Artık yılda Ocak için 4 Ocak, Şubat için 29 Şubat kullan.</p>
+
+  <h2>Cevap anahtarı: örnekler</h2>
+  <div class="mt-ex">
+   <p><b>2026</b> → 26 = 12×2 + 2, 2÷4 = 0 → 2+2+0 = 4 → Salı + 4 = <b>Cumartesi (6)</b></p>
+   <p><b>4 Aralık 2026</b> → 12/12 Cumartesi → 5 Aralık Cumartesi → 4 Aralık <b>Cuma (5)</b></p>
+   <p><b>1987</b> → 87 = 12×7 + 3, 3÷4 = 0 → 10 → Çarşamba + 10 = <b>Cumartesi (6)</b></p>
+   <p><b>2019</b> → 19 = 12×1 + 7, 7÷4 = 1 → 9 → Salı + 9 = <b>Perşembe (4)</b></p>
+   <p><b>1969</b> → 69 = 12×5 + 9, 9÷4 = 2 → 16 → Çarşamba + 16 = <b>Cuma (5)</b></p>
+   <p><b>1 Ocak 2024</b> → 2024: 2+0+0 = 2 → Perşembe; artık yıl, 4 Ocak Perşembe → 1 Ocak <b>Pazartesi (1)</b></p>
+   <p><b>20 Temmuz 1969</b> → 1969 Cuma; 11 Temmuz Cuma → 18 Temmuz Cuma → 20 Temmuz <b>Pazar (0)</b></p>
+   <p><b>29 Şubat 2000</b> → 2000: y = 0 → Salı; Şubat'ın son günü → <b>Salı (2)</b></p>
+  </div>
+ </div>
+</div>
 
 <section id="stats" class="hide">
   <div class="top"><button class="x" id="stBack"></button></div>
@@ -3020,6 +3070,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const m=document.querySelector('.modal:not(.hide)');
   if(m){if(e.key==='Escape'){const n=m.querySelector('.btn.sec');if(n){e.preventDefault();n.click()}}return}
   if(!$('#kid').classList.contains('hide')){if(k==='Escape'){e.preventDefault();$('#kdBack').click()}return}
+  if(!$('#mtTut').classList.contains('hide')){if(k==='Escape'){e.preventDefault();mtTut(false)}return}
   if(!$('#mt').classList.contains('hide')){e.preventDefault();if(k==='Escape')mtHome();else if(/^[0-9]$/.test(k))mtKey(k);else if(k==='Backspace')mtKey('b');else if(k===' '||k==='Enter')mtKey('s');return}
   if(!$('#mg').classList.contains('hide')){if(k==='Escape'){e.preventDefault();$('#mgBack').click();return}
     if(/^[1-9]$/.test(k)&&!$('#mgOp').classList.contains('hide')&&!$('#mgPlay').classList.contains('hide')){const b=$('#mgOp').children[+k-1];if(b&&!b.disabled){e.preventDefault();b.click()}}return}
@@ -3640,6 +3691,16 @@ function mtEnd(){X.on=false;mtClear();$('#mtTm').textContent='0';$('#mtBar').sty
   const e=$('#mtEnd');e.querySelectorAll('button').forEach(b=>b.disabled=true);mtLater(()=>e.querySelectorAll('button').forEach(b=>b.disabled=false),700)}
 function mtHome(){mtClear();X=null;view_('home');renderHome()}
 $('#mtPad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('off'))return;e.preventDefault();b.classList.add('dn');setTimeout(()=>b.classList.remove('dn'),110);mtKey(b.dataset.k)});
+
+/* gizli: Takvim günü kartını iki kez sağa kaydırınca yöntem sayfası açılır */
+{let sx=0,sy=0,el=null,cnt=0,last=0,blockClick=0;const L=$('#mtList');
+ L.addEventListener('pointerdown',e=>{const b=e.target.closest('.qc');el=b&&b.dataset.m==='day'?b:null;sx=e.clientX;sy=e.clientY});
+ L.addEventListener('pointerup',e=>{if(!el)return;const dx=e.clientX-sx,dy=Math.abs(e.clientY-sy),b=el;el=null;
+   if(dx>50&&dy<40){blockClick=Date.now();const n=Date.now();cnt=n-last<3000?cnt+1:1;last=n;
+     if(cnt>=2){cnt=0;mtTut(true)}else{b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge')}}});
+ L.addEventListener('click',e=>{if(Date.now()-blockClick<400){e.stopImmediatePropagation();e.preventDefault()}},true)}
+function mtTut(on){show('#mtTut',on);document.body.classList.toggle('mtm',on||!$('#mt').classList.contains('hide'));if(on)$('#mtTut').scrollTop=0}
+$('#mtTutX').onclick=()=>mtTut(false);
 $('#mtPad').addEventListener('contextmenu',e=>e.preventDefault());
 $('#mtBack').onclick=mtHome;$('#mtMenu').onclick=mtHome;$('#mtAg').onclick=()=>{if(X)mtStart()};
 
