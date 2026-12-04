@@ -404,7 +404,8 @@ body.mtm{overflow:hidden;overscroll-behavior:none}
 .mt-bar{height:3px;background:var(--line);overflow:hidden;flex:none}
 .mt-bar i{display:block;height:100%;background:var(--copper);transform-origin:left;transform:scaleX(1)}
 .mt-mid{flex:1 1 auto;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.mt-q{font:700 clamp(84px,28vw,150px)/1 var(--sans);letter-spacing:-.03em;height:1em;display:flex;align-items:center}
+.mt-q{font:700 clamp(84px,28vw,150px)/1 var(--sans);letter-spacing:-.03em;height:clamp(100px,30vw,160px);display:flex;align-items:center;white-space:nowrap}
+.mt-q[data-l=m]{font-size:clamp(48px,14vw,84px)}.mt-q[data-l=s]{font-size:clamp(30px,8.6vw,48px);letter-spacing:-.01em}
 .mt-q.cd{color:var(--muted)}
 .mt-a{margin-top:18px;width:min(100%,260px);height:64px;border-bottom:2px solid var(--line);font:600 48px/64px var(--sans);text-align:center;letter-spacing:.04em;color:var(--ink);overflow:hidden}
 .mt-a.no{color:var(--bad);border-bottom-color:var(--bad)}
@@ -413,6 +414,12 @@ body.mtm{overflow:hidden;overscroll-behavior:none}
 .mt-pad button{height:clamp(54px,9.4svh,78px);border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 28px var(--sans);cursor:pointer;padding:0;touch-action:none}
 .mt-pad button.fn{font-size:16px;font-weight:600;color:var(--muted);background:none}
 .mt-pad button.dn{background:var(--panel2);border-color:var(--ink)}
+.mt-pad button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.mt-pad button small{font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.mt-pad button.off{opacity:.25;cursor:default}
+.mt-a.dim{color:var(--muted);font-size:22px;font-weight:500;letter-spacing:.02em}
+.mt-set{text-align:left;padding:4px 0 12px}.mt-set h1{font-size:30px;margin:4px 0 4px}.mt-set h3{font:700 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}.mt-set .seg{margin-top:6px}.mt-set .seg button{font-size:14px}
+.mt-be{margin:16px 0 0;font-weight:600;color:var(--gold)}
 .mt-end{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
 .mt-end .btn{margin:0}
 .mt-sum{position:absolute;inset:0;background:var(--bg);overflow:auto;touch-action:pan-y;text-align:center;padding-top:8px}
@@ -3532,45 +3539,109 @@ const KG={
      wrong:()=>{oops++;kSoft(null,oops<=2?kt('jNo'):null)}})}}
 };
 
-/* ---------- matematik: 60 saniyede kareler (10-99) ---------- */
-const MTX={tr:{sq:'Kare alma',sqS:'60 saniyede 10–99 arası sayıların karesi',best:n=>`Rekor: ${n} doğru`,none:'Henüz oynanmadı',skip:'Pas',again:'Tekrar',menu:'Menü',unit:'doğru',newRec:'Yeni rekor!',recWas:n=>`Rekor: ${n}`,miss:'Kaçanlar'},
-  en:{sq:'Squares',sqS:'Square numbers from 10–99 in 60 seconds',best:n=>`Best: ${n} correct`,none:'Not played yet',skip:'Skip',again:'Again',menu:'Menu',unit:'correct',newRec:'New record!',recWas:n=>`Best: ${n}`,miss:'Missed'}};
+/* ---------- matematik: 60 saniyelik hesap oyunları ---------- */
+const MT_IDS=['sq','mul','sqrt','day','chain','mod'],MT_MD=['sum','pm','pasat'];
+const MTX={tr:{g:{sq:['Kare alma','Sayının karesini yaz'],mul:['Çarpma','İki sayıyı çarp'],sqrt:['Karekök','Tam karenin kökünü yaz'],day:['Takvim günü','Tarih haftanın hangi günü? 0 Pazar … 6 Cumartesi'],chain:['Zincir toplama','Sayılar tek tek yanıp söner, sonucu yaz'],mod:['Kalan','Bölümden kalanı yaz']},
+    dd:{sq:['10–40','10–99','50–150'],mul:['2 basamak × 1 basamak','2 basamak × 2 basamak','3 basamak × 2 basamak'],sqrt:['√ 100 – 1600','√ 100 – 9801','√ 10000 – 90000'],day:[y=>`${y} yılı`,'1900–2099','1600–2399'],mod:['3 basamak, bölen 2–9','4 basamak, bölen 3–13','5 basamak, bölen 7–19']},
+    md:{sum:['Toplama','Yanıp sönen sayıların hepsini topla'],pm:['Artı-eksi','Sayıları işaretleriyle topla'],pasat:['Ardışık','Her yeni sayıyı bir öncekiyle topla, hemen yaz']},
+    mdd:{sum:['5 sayı, 1–9','7 sayı, 10–49','9 sayı, 10–99, hızlı'],pm:['5 sayı, ±1–9','7 sayı, ±2–30','9 sayı, ±10–99, hızlı'],pasat:['Son 2 sayı, 1–9','Son 2 sayı, 1–19','Son 3 sayı, 1–9']},
+    mode:'Mod',diff:'Zorluk',start:'Başla',best:n=>`Rekor: ${n}`,none:'Henüz oynanmadı',skip:'Pas',again:'Tekrar',menu:'Menü',unit:'doğru',newRec:'Yeni rekor!',recWas:n=>`Rekor: ${n}`,miss:'Kaçanlar',mem:'aklında tut',
+    days:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'],mon:['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık']},
+  en:{g:{sq:['Squares','Type the square'],mul:['Multiply','Multiply the two numbers'],sqrt:['Square root','Type the root of the perfect square'],day:['Day of the week','Which weekday was it? 0 Sunday … 6 Saturday'],chain:['Chain sum','Numbers flash one by one, type the result'],mod:['Remainder','Type the remainder']},
+    dd:{sq:['10–40','10–99','50–150'],mul:['2 digits × 1 digit','2 digits × 2 digits','3 digits × 2 digits'],sqrt:['√ 100 – 1600','√ 100 – 9801','√ 10000 – 90000'],day:[y=>`Year ${y}`,'1900–2099','1600–2399'],mod:['3 digits, divisor 2–9','4 digits, divisor 3–13','5 digits, divisor 7–19']},
+    md:{sum:['Sum','Add up all the flashing numbers'],pm:['Plus-minus','Add the numbers with their signs'],pasat:['Running','Add each new number to the previous one, type it right away']},
+    mdd:{sum:['5 numbers, 1–9','7 numbers, 10–49','9 numbers, 10–99, fast'],pm:['5 numbers, ±1–9','7 numbers, ±2–30','9 numbers, ±10–99, fast'],pasat:['Last 2 numbers, 1–9','Last 2 numbers, 1–19','Last 3 numbers, 1–9']},
+    mode:'Mode',diff:'Difficulty',start:'Start',best:n=>`Best: ${n}`,none:'Not played yet',skip:'Skip',again:'Again',menu:'Menu',unit:'correct',newRec:'New record!',recWas:n=>`Best: ${n}`,miss:'Missed',mem:'remember it',
+    days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mon:['January','February','March','April','May','June','July','August','September','October','November','December']}};
 const xt=(k,...a)=>{const v=MTX[lg][k];return typeof v==='function'?v(...a):v};
-const mtDB=()=>DB.mt||(DB.mt={best:0,n:0});
+const mtDB=()=>{let d=DB.mt;if(!d||typeof d.best!=='object')d=DB.mt={best:d&&d.best?{sq_1:d.best}:{},df:{},md:'sum'};d.df=d.df||{};d.md=d.md||'sum';return d};
+const mtDf=id=>{const v=mtDB().df[id];return v==null?1:v};
+const mtKeyOf=(id,d,md)=>id==='chain'?`chain_${md}_${d}`:`${id}_${d}`;
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const ri10=(a,b)=>{let n;do n=ri(a,b);while(n%10===0);return n};
+const MINUS='−';
 let X=null;
-function mtList(){const d=mtDB();$('#mtList').innerHTML=`<button class="qc" id="mtGo"><b>${xt('sq')}</b><small>${d.n?xt('best',d.best):xt('sqS')}</small></button>`;$('#mtGo').onclick=mtStart}
-function mtClear(){if(X){X.tm.forEach(clearTimeout);cancelAnimationFrame(X.raf)}}
-function mtStart(){mtClear();view_('mt');
-  $('#mtBack').textContent=t('back');$('#mtSkip').textContent=xt('skip');$('#mtAg').textContent=xt('again');$('#mtMenu').textContent=xt('menu');
-  show('#mtEnd',false);show('#mtSum',false);$('#mtPad').style.visibility='';$('#mtA').textContent='';$('#mtA').classList.remove('no');$('#mtSc').textContent='0';$('#mtTm').textContent='60';$('#mtBar').style.transform='scaleX(1)';
-  X={on:false,buf:'',score:0,deck:[],miss:[],tm:[],raf:0,n:0};
-  const q=$('#mtQ');q.classList.add('cd');let c=3;q.textContent=c;
-  const step=()=>{if(--c>0){q.textContent=c;X.tm.push(setTimeout(step,550))}else{q.classList.remove('cd');X.on=true;X.end=performance.now()+60000;mtNext();mtTick()}};
-  X.tm.push(setTimeout(step,550))}
-function mtNext(){if(!X.deck.length)X.deck=shuffle(Array.from({length:90},(_,i)=>i+10)).filter(n=>n!==X.n);X.n=X.deck.pop();X.ans=String(X.n*X.n);$('#mtQ').textContent=X.n}
+function mtList(){const d=mtDB();
+  $('#mtList').innerHTML=MT_IDS.map(id=>{const df=mtDf(id),b=d.best[mtKeyOf(id,df,d.md)];
+    const lab=(id==='chain'?xt('md')[d.md][0]+' · ':'')+t('diffs')[df];
+    return `<button class="qc" data-m="${id}"><b>${xt('g')[id][0]}</b><small>${b!=null?xt('best',`${lab} ${b}`):xt('g')[id][1]}</small></button>`}).join('')}
+$('#mtList').addEventListener('click',e=>{const b=e.target.closest('.qc');if(b)mtOpen(b.dataset.m)});
+function mtClear(){if(X){X.tm.forEach(clearTimeout);X.tm=[];cancelAnimationFrame(X.raf)}}
+const mtLater=(f,ms)=>X.tm.push(setTimeout(f,ms));
+function mtQ(s,cls){const q=$('#mtQ');q.textContent=s;q.dataset.l=String(s).length<=3?'b':String(s).length<=9?'m':'s';q.classList.toggle('cd',!!cls)}
+function mtA(s,cls){const a=$('#mtA');a.textContent=s;a.className='mt-a'+(cls?' '+cls:'')}
+function mtPadSet(id){document.querySelectorAll('#mtPad [data-k]').forEach(b=>{const k=b.dataset.k;if(!/\d/.test(k))return;
+  const day=id==='day';b.classList.toggle('off',day&&+k>6);b.innerHTML=day&&+k<=6?`${k}<small>${xt('days')[+k]}</small>`:k})}
+function mtChrome(){$('#mtBack').textContent=t('back');$('#mtSkip').textContent=xt('skip');$('#mtMenu').textContent=xt('menu');
+  $('#mtSc').textContent='0';$('#mtTm').textContent='60';$('#mtBar').style.transform='scaleX(1)'}
+function mtPanel(html,btn){const m=$('#mtSum');m.innerHTML=html;show('#mtSum',true);m.scrollTop=0;$('#mtPad').style.visibility='hidden';$('#mtAg').textContent=btn;show('#mtEnd',true)}
+/* oyun ayarı: zorluk (ve zincirde mod) */
+function mtOpen(id){mtClear();view_('mt');mtChrome();X={id,on:false,tm:[],raf:0};mtQ('');mtA('');
+  const g=xt('g')[id],d=mtDB();
+  const draw=()=>{const df=mtDf(id),md=d.md,dd=id==='chain'?xt('mdd')[md]:xt('dd')[id],b=d.best[mtKeyOf(id,df,md)],h=dd[df];
+    mtPanel(`<div class="mt-set"><h1>${g[0]}</h1><p class="hint">${g[1]}</p>`+
+      (id==='chain'?`<h3>${xt('mode')}</h3><div class="seg" id="mtMd">${MT_MD.map(m=>`<button data-v="${m}"${m===md?' class="on"':''}>${xt('md')[m][0]}</button>`).join('')}</div><p class="hint">${xt('md')[md][1]}</p>`:'')+
+      `<h3>${xt('diff')}</h3><div class="seg" id="mtDf">${t('diffs').map((x,i)=>`<button data-v="${i}"${i===df?' class="on"':''}>${x}</button>`).join('')}</div>
+      <p class="hint">${typeof h==='function'?h(new Date().getFullYear()):h}</p><p class="mt-be">${b!=null?xt('best',b):xt('none')}</p></div>`,xt('start'));
+    $('#mtSum').querySelectorAll('#mtDf button').forEach(x=>x.onclick=()=>{d.df[id]=+x.dataset.v;save();draw()});
+    $('#mtSum').querySelectorAll('#mtMd button').forEach(x=>x.onclick=()=>{d.md=x.dataset.v;save();draw()})};
+  draw();$('#mtEnd').querySelectorAll('button').forEach(b=>b.disabled=false)}
+function mtStart(){const id=X.id;mtClear();mtChrome();show('#mtEnd',false);show('#mtSum',false);$('#mtPad').style.visibility='';mtPadSet(id);mtA('');
+  X={id,d:mtDf(id),md:mtDB().md,on:false,buf:'',score:0,miss:[],tm:[],raf:0,recent:[],ph:'',hist:[]};
+  let c=3;mtQ(c,1);
+  const step=()=>{if(--c>0){mtQ(c,1);mtLater(step,550)}else{X.on=true;X.end=performance.now()+60000;mtNext();mtTick()}};
+  mtLater(step,550)}
+/* soru üreticiler: {q, ans, miss} */
+const MGEN={
+  sq:d=>{const n=[()=>ri(10,40),()=>ri(10,99),()=>ri10(50,150)][d]();return{k:n,q:String(n),ans:n*n,miss:`${n}² = <b>${n*n}</b>`}},
+  mul:d=>{const[a,b]=[()=>[ri10(12,99),ri(3,9)],()=>[ri10(12,99),ri10(12,99)],()=>[ri10(102,999),ri10(12,99)]][d]();return{k:a+'x'+b,q:`${a} × ${b}`,ans:a*b,miss:`${a} × ${b} = <b>${a*b}</b>`}},
+  sqrt:d=>{const r=[()=>ri(10,40),()=>ri(10,99),()=>ri(100,300)][d]();return{k:r,q:`√${r*r}`,ans:r,miss:`√${r*r} = <b>${r}</b>`}},
+  day:d=>{const yr=new Date().getFullYear(),y=[()=>yr,()=>ri(1900,2099),()=>ri(1600,2399)][d](),m=ri(0,11),dim=new Date(Date.UTC(2000,m+1,0)).getUTCDate(),leap=(y%4===0&&y%100!==0)||y%400===0,dd=ri(1,m===1?(leap?29:28):dim);
+    const dt=new Date(Date.UTC(2000,m,dd));dt.setUTCFullYear(y);const w=dt.getUTCDay(),s=lg==='en'?`${xt('mon')[m]} ${dd}, ${y}`:`${dd} ${xt('mon')[m]} ${y}`;
+    return{k:s,q:s,ans:w,miss:`${s} = <b>${w} ${xt('days')[w]}</b>`}},
+  mod:d=>{const[n,m]=[()=>[ri(100,999),ri(2,9)],()=>[ri(1000,9999),ri(3,13)],()=>[ri(10000,99999),ri(7,19)]][d]();return{k:n+'m'+m,q:`${n} mod ${m}`,ans:n%m,miss:`${n} mod ${m} = <b>${n%m}</b>`}}};
+const MCH={sum:[[5,1,9,900],[7,10,49,800],[9,10,99,650]],pm:[[5,1,9,900],[7,2,30,800],[9,10,99,650]],pasat:[[2,1,9],[2,1,19],[3,1,9]]};
+function mtNext(){if(!X.on)return;X.buf='';
+  if(X.id!=='chain'){let c,i=0;do c=MGEN[X.id](X.d);while(X.recent.includes(c.k)&&++i<30);X.recent.push(c.k);if(X.recent.length>15)X.recent.shift();
+    X.cur=c;X.ans=String(c.ans);X.ph='ask';mtQ(c.q);mtA('');return}
+  const[n,lo,hi,ms]=MCH[X.md][X.d];
+  if(X.md==='pasat'){X.hist.push(ri(lo,hi));const v=X.hist[X.hist.length-1];
+    if(X.hist.length<n){X.ph='flash';mtQ(v);mtA(xt('mem'),'dim');mtLater(()=>{mtQ('');mtLater(mtNext,150)},900);return}
+    X.ans=String(X.hist.slice(-n).reduce((a,b)=>a+b,0));X.ph='ask';mtQ('');mtLater(()=>{if(X.ph==='ask')mtQ(v)},90);mtA('');return}
+  /* toplama / artı-eksi: dizi yanıp söner, sonra cevap */
+  const seq=[];let tot=0;
+  for(let i=0;i<n;i++){let v=ri(lo,hi);if(X.md==='pm'&&i>0&&Math.random()<.5&&tot-v>=0)v=-v;if(X.md==='pm'&&i===0)v=ri(Math.ceil((lo+hi)/2),hi);seq.push(v);tot+=v}
+  X.ans=String(tot);X.ph='flash';X.cur={seq};mtQ('');
+  seq.forEach((v,i)=>{mtLater(()=>{mtQ(X.md==='pm'&&i>0?(v<0?MINUS+(-v):'+'+v):String(v));mtA(`${i+1}/${n}`,'dim')},150+i*ms);mtLater(()=>mtQ(''),150+i*ms+ms-130)});
+  mtLater(()=>{X.ph='ask';mtQ('?',1);mtA('')},150+n*ms)}
 function mtTick(){if(!X||!X.on)return;const left=X.end-performance.now();
   if(left<=0)return mtEnd();
   $('#mtTm').textContent=Math.ceil(left/1000);$('#mtBar').style.transform=`scaleX(${left/60000})`;X.raf=requestAnimationFrame(mtTick)}
-function mtKey(k){if(!X||!X.on)return;const a=$('#mtA');
-  if(a.classList.contains('no')){a.classList.remove('no');a.textContent=''}
-  if(k==='b'){X.buf=X.buf.slice(0,-1);a.textContent=X.buf;return}
-  if(k==='s'){if(!X.miss.includes(X.n))X.miss.push(X.n);X.buf='';a.textContent='';mtNext();return}
-  if(X.buf.length>=4)return;
+const mtBuzz=()=>{try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}};
+function mtMiss(){if(X.id!=='chain'&&X.cur&&!X.miss.includes(X.cur.miss))X.miss.push(X.cur.miss);if(X.id==='chain')X.missN=(X.missN||0)+1}
+/* zincirde yanlışta doğru cevabı kısa göster, sonra yeni dizi */
+function mtReveal(){X.ph='show';mtA(X.ans,'no');mtLater(()=>{mtA('');mtNext()},900)}
+function mtKey(k){if(!X||!X.on||X.ph!=='ask')return;const a=$('#mtA');
+  if(a.classList.contains('no')){X.buf='';mtA('')}
+  if(k==='b'){X.buf=X.buf.slice(0,-1);mtA(X.buf);return}
+  if(k==='s'){mtMiss();if(X.id==='chain'&&X.md!=='pasat')return mtReveal();return mtNext()}
+  if(X.buf.length>=6)return;
   X.buf+=k;
-  if(X.buf===X.ans){X.score++;$('#mtSc').textContent=X.score;X.buf='';a.textContent='';mtNext();return}
-  a.textContent=X.buf;
-  if(X.buf.length>=X.ans.length){if(!X.miss.includes(X.n))X.miss.push(X.n);a.classList.add('no');X.buf='';try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}}
-function mtEnd(){X.on=false;cancelAnimationFrame(X.raf);$('#mtTm').textContent='0';$('#mtBar').style.transform='scaleX(0)';
-  const d=mtDB(),old=d.best,sc=X.score,rec=sc>old;d.n++;if(rec)d.best=sc;save();
-  const m=$('#mtSum');m.innerHTML=`<div class="score">${sc}</div><div class="unit">${xt('unit')}</div><div style="margin-top:10px">${rec&&old?`<span class="rec">${xt('newRec')}</span>`:old?xt('recWas',old):''}</div>`+
-    (X.miss.length?`<h2 style="margin:22px 0 0">${xt('miss')}</h2><div class="mt-miss">${X.miss.map(n=>`<span>${n}² = <b>${n*n}</b></span>`).join('')}</div>`:'');
-  show('#mtSum',true);m.scrollTop=0;$('#mtPad').style.visibility='hidden';
+  if(X.buf===X.ans){X.score++;$('#mtSc').textContent=X.score;mtA('');return mtNext()}
+  mtA(X.buf);
+  if(X.buf.length>=X.ans.length){const w=X.buf;mtMiss();mtBuzz();X.buf='';a.classList.add('no');
+    if(X.id==='chain'){if(X.md==='pasat'){mtNext();mtA(w,'no')}else mtReveal()}}}
+function mtEnd(){X.on=false;mtClear();$('#mtTm').textContent='0';$('#mtBar').style.transform='scaleX(0)';mtQ('');mtA('');
+  const db=mtDB(),key=mtKeyOf(X.id,X.d,X.md),old=db.best[key],sc=X.score,rec=old==null||sc>old;if(rec)db.best[key]=sc;save();
+  const lab=(X.id==='chain'?xt('md')[X.md][0]+' · ':'')+t('diffs')[X.d];
+  mtPanel(`<div class="score">${sc}</div><div class="unit">${xt('unit')} · ${xt('g')[X.id][0]} · ${lab}</div><div style="margin-top:10px">${rec&&old!=null&&sc>old?`<span class="rec">${xt('newRec')}</span>`:old!=null?xt('recWas',old):''}</div>`+
+    (X.miss.length?`<h2 style="margin:22px 0 0">${xt('miss')}</h2><div class="mt-miss">${X.miss.map(s=>`<span>${s}</span>`).join('')}</div>`:''),xt('again'));
   /* son tuşlamalar yanlışlıkla düğmeye basmasın */
-  const e=$('#mtEnd');e.querySelectorAll('button').forEach(b=>b.disabled=true);show('#mtEnd',true);X.tm.push(setTimeout(()=>e.querySelectorAll('button').forEach(b=>b.disabled=false),700))}
+  const e=$('#mtEnd');e.querySelectorAll('button').forEach(b=>b.disabled=true);mtLater(()=>e.querySelectorAll('button').forEach(b=>b.disabled=false),700)}
 function mtHome(){mtClear();X=null;view_('home');renderHome()}
-$('#mtPad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();b.classList.add('dn');setTimeout(()=>b.classList.remove('dn'),110);mtKey(b.dataset.k)});
+$('#mtPad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('off'))return;e.preventDefault();b.classList.add('dn');setTimeout(()=>b.classList.remove('dn'),110);mtKey(b.dataset.k)});
 $('#mtPad').addEventListener('contextmenu',e=>e.preventDefault());
-$('#mtBack').onclick=mtHome;$('#mtMenu').onclick=mtHome;$('#mtAg').onclick=mtStart;
+$('#mtBack').onclick=mtHome;$('#mtMenu').onclick=mtHome;$('#mtAg').onclick=()=>{if(X)mtStart()};
 
 renderHome();
 }
